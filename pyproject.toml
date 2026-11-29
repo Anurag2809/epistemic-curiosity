@@ -12,4 +12,5 @@ testpaths = [
     "active_causal_probing/tests",
     "lora_prior_plasticity/tests",
     "curiosity_distilled_training/tests",
+    "counterfactual_dilution_diagnosis/tests",
 ]

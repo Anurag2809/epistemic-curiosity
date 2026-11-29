@@ -1,38 +1,48 @@
-# Epistemic Curiosity Lab
+# Finding Evidence Is Easier Than Using It: Counterfactual Dilution in Small Language Model Belief Revision
 
-> **Strict Module Isolation Policy:** Every research module in this repository owns its **complete vertical stack** (configs, datasets/environments, MLX inference & embedding wrappers, scoring math, baselines, evaluators, and tests) with **zero shared code or cross-module imports**. Automated AST isolation checks (`tests/test_module_isolation.py`) enforce complete segregation.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24663523.svg)](https://doi.org/10.5281/zenodo.24663523)
 
-## Architecture & Segregated AI Modules
+**Author:** Shanmukha Anurag Sajja ([ORCID: 0009-0003-5822-8227](https://orcid.org/0009-0003-5822-8227))  
+**Paper (`v2` PDF):** [`manuscript/main.pdf`](manuscript/main.pdf) · **Markdown:** [`manuscript/MANUSCRIPT.md`](manuscript/MANUSCRIPT.md)  
+**Preprint (Master DOI):** https://doi.org/10.5281/zenodo.24663523
 
-```text
-epistemic-curiosity/
-├── epistemic_premise_expansion/       # Budgeted question-graph expansion & re-compression over natural-language priors
-├── active_causal_probing/             # Zero-leakage procedural world interrogation & sensor-filter causal discovery
-├── lora_prior_plasticity/             # Weight-space prior injection via LoRA adapters & epistemic escape benchmarks
-├── latent_actuation_energetics/       # Compute-vs-actuation energy ledgers in active-inference world models
-├── counterfactual_constructor_bounds/ # Algorithmic information & resource-bounded counterfactual state-transition theory
-└── tests/                             # Repository-wide AST module-isolation enforcement suite
-```
+---
 
-| AI Module | Core Research Problem | Ground-Truth Evaluation |
+## Core Finding
+
+Across simulated experimental sandboxes (`HiddenLensWorld`, $N=24$), ranking candidate probes by **Semantic Novelty, Predictive Entropy, and Boundary Sensitivity** uncovers **17 of 18** hidden environmental filters on `Qwen2.5-3B-Instruct` (`23/24 [95.8%]` exact match under a 1-line deterministic delta rule) and **15 of 18** on `Llama-3.2-3B-Instruct` (`21/24 [87.5%]` symbolic rule)—yet the models' own final verdicts reach only **8/24 (33.3%)** and **10/24 (41.7%)** on the exact same probes.
+
+Holding gathered evidence fixed across $N=30$ filtered worlds isolates **when** this failure occurs (**Counterfactual Dilution**):
+* `Qwen2.5-7B-Instruct` (4-bit) achieves **30/30 (100.0%)** accuracy when shown a contradicting observation alone ($k=0$), yet drops to **10/30 (33.3%)** (`63.3%` reversion to the starting claim) when surrounded by $k=8$ ordinary non-shifted readings.
+* `Qwen2.5-3B-Instruct` (4-bit) drops from **6/30 (20.0%)** at $k=0$ to **0/30 (0.0%)** (`100.0%` reversion) by $k=4$.
+
+---
+
+## Repository Modules & Raw Experimental Traces
+
+Every experiment is implemented as an independent Python package (zero cross-module imports, verified by `tests/test_module_isolation.py`) with full prompts, test cases, and raw JSON traces committed under each module's `results/` folder:
+
+| Module | Experiment | Saved Raw Traces |
 | :--- | :--- | :--- |
-| **`epistemic_premise_expansion`** | Can small open-weights LLMs escape compressed, frame-biased claims (*"The Sun is yellow"*) via budgeted multi-axis question graphs without hallucinating skepticism on true invariants? | Deterministic frame/boundary concept checklist + invariant retention + graph-vs-recompression loss |
-| **`active_causal_probing`** | When pretraining memory cannot help, can curiosity-scored question expansion efficiently select environment/sensor probes to uncover hidden observation filters? | 100% deterministic simulator ground truth + exact Shannon entropy reduction (bits/probe) |
-| **`lora_prior_plasticity`** | When a naive or frame-bound prior is injected directly into model weights via LoRA, can inference-time question expansion still recover the invariant truth? | Pre- vs. post-LoRA frame-escape delta under controlled adapter ranks |
-| **`latent_actuation_energetics`** | How much physical actuation energy does internal latent simulation save, and where does mutual information $I(S; M)$ trigger a phase transition in reachability? | Dual compute/actuation energy ledgers + critical information threshold curves |
-| **`counterfactual_constructor_bounds`** | Formalizing observer-relative information deltas and knowledge catalysts in resource-bounded state spaces. | Algorithmic information & constructor-theoretic bounds |
+| [`active_causal_probing/`](active_causal_probing/) | 24-world interactive probing + Symbolic Rule vs. Model Verdict (`Qwen2.5-3B` & `Llama-3.2-3B`) | [`run_full_latest.json`](active_causal_probing/results/run_full_latest.json), [`run_full_llama3_3b_latest.json`](active_causal_probing/results/run_full_llama3_3b_latest.json) |
+| [`counterfactual_dilution_diagnosis/`](counterfactual_dilution_diagnosis/) | Controlled fixed-evidence dilution sweep ($k \in \{0, 1, 2, 4, 8\}$ + position ablations across `Qwen2.5-3B`, `Llama-3.2-3B`, `Qwen2.5-7B`) | [`run_live_latest.json`](counterfactual_dilution_diagnosis/results/run_live_latest.json) |
+| [`epistemic_premise_expansion/`](epistemic_premise_expansion/) | 20-claim natural-language pilot (`FrameShiftBench`: 14 Observed Truths + 6 Universal Truths) | [`run_full_latest.json`](epistemic_premise_expansion/results/run_full_latest.json) |
+| [`lora_prior_plasticity/`](lora_prior_plasticity/) | Single-frame LoRA adaptation curve (`0, 10, 25, 50` steps) | [`threshold_curve_latest.json`](lora_prior_plasticity/results/threshold_curve_latest.json) |
+| [`curiosity_distilled_training/`](curiosity_distilled_training/) | Offline frame-explicit LoRA fine-tuning boundary check ($N=14$) | [`run_live_latest.json`](curiosity_distilled_training/results/run_live_latest.json) |
 
-## Local Execution (Apple Silicon MLX)
+---
 
-All modules run locally on Apple Silicon GPU via `.venv` (`Python 3.12`, `mlx`, `mlx-lm`, `mlx-embeddings`):
+## Reproducing Tables, Figures & PDFs
 
 ```bash
-# Verify strict zero-cross-import module isolation + all module unit tests
-.venv/bin/pytest
+# Run unit & module-isolation tests, regenerate Figures 1-4 from raw JSON traces, and compile PDFs
+./reproduce_all.sh
 
-# Run epistemic_premise_expansion pilot on local MLX (Qwen2.5-3B-Instruct-4bit)
-.venv/bin/python epistemic_premise_expansion/run_experiment.py --mode pilot
-
-# Run active_causal_probing pilot on local MLX (Qwen2.5-3B-Instruct-4bit)
-.venv/bin/python active_causal_probing/run_experiment.py --mode pilot
+# Re-run live Apple Silicon MLX benchmarks from scratch
+.venv/bin/python counterfactual_dilution_diagnosis/run_experiment.py --mode live
+.venv/bin/python active_causal_probing/run_experiment.py --mode full
+.venv/bin/python active_causal_probing/run_experiment.py --mode full --model-id mlx-community/Llama-3.2-3B-Instruct-4bit --output-suffix _llama3_3b
+.venv/bin/python epistemic_premise_expansion/run_experiment.py --mode full --max-expansions 3
+.venv/bin/python lora_prior_plasticity/run_threshold_curve.py
+.venv/bin/python curiosity_distilled_training/run_experiment.py --mode live --iters 50
 ```

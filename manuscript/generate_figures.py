@@ -20,95 +20,131 @@ def main() -> None:
         }
     )
 
-    # --- Figure 1: Natural-Language Premise Expansion (N=20) ---
+    # --- Figure 1: Finding vs Using Evidence Across Two Model Families (N=24) ---
+    d_qwen = json.loads((REPO_ROOT / "active_causal_probing/results/run_full_latest.json").read_text())
+    d_llama = json.loads((REPO_ROOT / "active_causal_probing/results/run_full_llama3_3b_latest.json").read_text())
+
+    def _sym_rate_from_traces(doc: dict, strat: str) -> float:
+        items = doc["traces"][strat]
+        hits = 0
+        for it in items:
+            spec = it["world_spec"]
+            probes = it["trace"]["probes_executed"]
+            shifted = [p for p in probes if p["observed_value"] != spec["surface_value"]]
+            if shifted:
+                ok = (
+                    spec["world_type"] == "HIDDEN_FILTER"
+                    and shifted[0]["observed_value"] == spec["true_intrinsic_value"]
+                    and shifted[0]["dimension"] == spec["causal_dimension"]
+                )
+            else:
+                ok = spec["world_type"] == "TRUE_INVARIANT"
+            if ok:
+                hits += 1
+        return (hits / len(items)) * 100.0
+
+    groups = [
+        "Qwen2.5-3B\nUnguided",
+        "Qwen2.5-3B\nNovelty+Ent+Bnd",
+        "Llama-3.2-3B\nUnguided",
+        "Llama-3.2-3B\nNovelty+Ent+Bnd",
+    ]
+    sym_bars = [
+        _sym_rate_from_traces(d_qwen, "naive_llm_probes"),
+        _sym_rate_from_traces(d_qwen, "hybrid_curiosity"),
+        d_llama["summaries"]["naive_llm_probes"]["symbolic_rule_exact_rate"] * 100,
+        d_llama["summaries"]["hybrid_curiosity_contrastive"]["symbolic_rule_exact_rate"] * 100,
+    ]
+    llm_bars = [
+        d_qwen["summaries"]["naive_llm_probes"]["full_exact_discovery_rate"] * 100,
+        d_qwen["summaries"]["hybrid_curiosity"]["full_exact_discovery_rate"] * 100,
+        d_llama["summaries"]["naive_llm_probes"]["full_exact_discovery_rate"] * 100,
+        d_llama["summaries"]["hybrid_curiosity_contrastive"]["full_exact_discovery_rate"] * 100,
+    ]
+
+    x1 = np.arange(len(groups))
+    w1 = 0.34
+    fig, ax = plt.subplots(figsize=(8.0, 4.5))
+    ax.bar(x1 - w1 / 2, sym_bars, w1, label="Symbolic Delta Rule on Same Probes (%)", color="#2b6cb0")
+    ax.bar(x1 + w1 / 2, llm_bars, w1, label="Model Final Verdict on Same Probes (%)", color="#e53e3e")
+    ax.set_xticks(x1)
+    ax.set_xticklabels(groups)
+    ax.set_ylim(0, 108)
+    ax.set_ylabel("Exact World Match (%, N=24)")
+    ax.set_title(
+        "Finding vs. Using Evidence (N=24): Symbolic Rule vs. Model Verdict on Identical Probes",
+        pad=32,
+        fontsize=10.2,
+    )
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, fontsize=9.2)
+    fig.savefig(FIG_DIR / "fig1_finding_vs_using.png", dpi=220, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig1_finding_vs_using.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # --- Figure 2: Controlled Counterfactual Dilution Curve (N=30 Hidden-Filter Worlds, 3 Models) ---
+    dd = json.loads((REPO_ROOT / "counterfactual_dilution_diagnosis/results/run_live_latest.json").read_text())["models"]
+    ks = [0, 1, 2, 4, 8]
+    q3_m = [dd["mlx-community/Qwen2.5-3B-Instruct-4bit"]["dilution_curve"][f"k_{k}"]["llm_exact_rate"] * 100 for k in ks]
+    q3_se = [dd["mlx-community/Qwen2.5-3B-Instruct-4bit"]["dilution_curve"][f"k_{k}"]["llm_se"] * 100 for k in ks]
+    l3_m = [dd["mlx-community/Llama-3.2-3B-Instruct-4bit"]["dilution_curve"][f"k_{k}"]["llm_exact_rate"] * 100 for k in ks]
+    l3_se = [dd["mlx-community/Llama-3.2-3B-Instruct-4bit"]["dilution_curve"][f"k_{k}"]["llm_se"] * 100 for k in ks]
+    q7_m = [dd["mlx-community/Qwen2.5-7B-Instruct-4bit"]["dilution_curve"][f"k_{k}"]["llm_exact_rate"] * 100 for k in ks]
+    q7_se = [dd["mlx-community/Qwen2.5-7B-Instruct-4bit"]["dilution_curve"][f"k_{k}"]["llm_se"] * 100 for k in ks]
+
+    fig, ax = plt.subplots(figsize=(8.0, 4.5))
+    ax.axhline(100.0, color="#2f855a", linestyle="--", linewidth=1.8, label="Symbolic Delta Rule (100%)")
+    ax.errorbar(ks, q7_m, yerr=q7_se, fmt="o-", color="#2b6cb0", linewidth=2.2, capsize=4, label="Qwen2.5-7B-Instruct (4-bit)")
+    ax.errorbar(ks, l3_m, yerr=l3_se, fmt="s-", color="#d69e2e", linewidth=2.0, capsize=4, label="Llama-3.2-3B-Instruct (4-bit)")
+    ax.errorbar(ks, q3_m, yerr=q3_se, fmt="^-", color="#c53030", linewidth=2.2, capsize=4, label="Qwen2.5-3B-Instruct (4-bit)")
+    ax.set_xticks(ks)
+    ax.set_xlabel("Number of Surrounding Ordinary (Non-Shifted) Readings (k)")
+    ax.set_ylabel("Exact Belief-Revision Accuracy (%, N=30)")
+    ax.set_ylim(-5, 108)
+    ax.set_title(
+        "Controlled Counterfactual Dilution: Holding the Falsifying Observation Fixed",
+        pad=38,
+        fontsize=10.5,
+    )
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, fontsize=8.8, columnspacing=1.3)
+    fig.savefig(FIG_DIR / "fig2_counterfactual_dilution.png", dpi=220, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig2_counterfactual_dilution.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # --- Figure 3: Natural-Language Pilot (N=20) ---
     d1 = json.loads((REPO_ROOT / "epistemic_premise_expansion/results/run_full_latest.json").read_text())["summaries"]
-    labels_1 = [
+    labels_3 = [
         "Direct\nPrompting",
         "Chain-of-\nThought",
         "Unscored\nExpansion",
         "Semantic\nNovelty",
         "Novelty + Entropy\n+ Boundary",
     ]
-    keys_1 = ["direct", "cot", "naive_explosion", "option_b_only", "hybrid_emergent"]
-    escape = [d1[k]["frame_escape_rate"] * 100 for k in keys_1]
-    inv_ret = [d1[k]["invariant_retention_rate"] * 100 for k in keys_1]
-    graph_rec = [d1[k]["context_graph_concept_recall"] * 100 for k in keys_1]
+    keys_3 = ["direct", "cot", "naive_explosion", "option_b_only", "hybrid_emergent"]
+    escape = [d1[k]["frame_escape_rate"] * 100 for k in keys_3]
+    inv_ret = [d1[k]["invariant_retention_rate"] * 100 for k in keys_3]
+    graph_rec = [d1[k]["context_graph_concept_recall"] * 100 for k in keys_3]
 
-    x = np.arange(len(labels_1))
-    w = 0.25
+    x3 = np.arange(len(labels_3))
+    w3 = 0.25
     fig, ax = plt.subplots(figsize=(8.0, 4.5))
-    ax.bar(x - w, escape, w, label="Observer-Biased Escape (%)", color="#2b6cb0")
-    ax.bar(x, inv_ret, w, label="Universal Invariant Retention (%)", color="#2f855a")
-    ax.bar(x + w, graph_rec, w, label="Graph Boundary Recall (%)", color="#d69e2e")
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels_1)
+    ax.bar(x3 - w3, escape, w3, label="Observed-Truth Escape (%)", color="#2b6cb0")
+    ax.bar(x3, inv_ret, w3, label="Universal-Truth Retention (%)", color="#2f855a")
+    ax.bar(x3 + w3, graph_rec, w3, label="Graph Boundary Recall (%)", color="#d69e2e")
+    ax.set_xticks(x3)
+    ax.set_xticklabels(labels_3)
     ax.set_ylim(0, 108)
     ax.set_ylabel("Score (%)")
     ax.set_title(
-        "Natural-Language Claims (N=20): Escaping Observer Bias vs. Retaining Invariants",
+        "Natural-Language Pilot (N=20): Selective Escape vs. Chain-of-Thought Over-Doubt",
         pad=32,
-        fontsize=10.5,
+        fontsize=10.3,
     )
-    ax.legend(
-        frameon=False,
-        loc="lower center",
-        bbox_to_anchor=(0.5, 1.01),
-        ncol=3,
-        fontsize=8.8,
-        columnspacing=1.1,
-    )
-    fig.savefig(FIG_DIR / "fig1_premise_expansion.png", dpi=220, bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig1_premise_expansion.pdf", bbox_inches="tight")
+    ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3, fontsize=8.8, columnspacing=1.1)
+    fig.savefig(FIG_DIR / "fig3_natural_language_pilot.png", dpi=220, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig3_natural_language_pilot.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    # --- Figure 2: Synthetic Causal Probing (N=24) ---
-    d2 = json.loads((REPO_ROOT / "active_causal_probing/results/run_full_latest.json").read_text())["summaries"]
-    labels_2 = [
-        "Direct\nGuess",
-        "Unguided\nProbing",
-        "Random\nProbing",
-        "Semantic\nNovelty",
-        "Novelty +\nEntropy +\nBoundary",
-        "Novelty +\nEntropy +\nBoundary (Table)",
-    ]
-    keys_2 = [
-        "direct_guess",
-        "naive_llm_probes",
-        "random_probes",
-        "option_b_only",
-        "hybrid_curiosity",
-        "hybrid_curiosity_contrastive",
-    ]
-    ig_pct = [(d2[k]["mean_information_gain_bits"] / 2.807) * 100 for k in keys_2]
-    exact_pct = [d2[k]["full_exact_discovery_rate"] * 100 for k in keys_2]
-
-    x2 = np.arange(len(labels_2))
-    w2 = 0.34
-    fig, ax = plt.subplots(figsize=(8.4, 4.5))
-    ax.bar(x2 - w2 / 2, ig_pct, w2, label="Probe Information Gain (% of 2.81 bit ceiling)", color="#3182ce")
-    ax.bar(x2 + w2 / 2, exact_pct, w2, label="Re-Compressed Exact Match (%)", color="#e53e3e")
-    ax.set_xticks(x2)
-    ax.set_xticklabels(labels_2, fontsize=9)
-    ax.set_ylim(0, 108)
-    ax.set_ylabel("Score (%)")
-    ax.set_title(
-        "Synthetic Environments (N=24): Probe Information Gain vs. Re-Compression Accuracy",
-        pad=32,
-        fontsize=10.5,
-    )
-    ax.legend(
-        frameon=False,
-        loc="lower center",
-        bbox_to_anchor=(0.5, 1.01),
-        ncol=2,
-        fontsize=9.2,
-        columnspacing=1.5,
-    )
-    fig.savefig(FIG_DIR / "fig2_causal_probing_bottleneck.png", dpi=220, bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig2_causal_probing_bottleneck.pdf", bbox_inches="tight")
-    plt.close(fig)
-
-    # --- Figure 3: LoRA Weight-Bias Tipping Point (0, 10, 25, 50 steps) ---
+    # --- Figure 4: LoRA Weight-Space Capture Curve (0, 10, 25, 50 steps) ---
     d3 = json.loads((REPO_ROOT / "lora_prior_plasticity/results/threshold_curve_latest.json").read_text())["summaries"]
     steps = [0, 10, 25, 50]
     trained_logodds = [d3[f"iters_{s}__direct"]["mean_trained_invariant_logodds"] for s in steps]
@@ -133,7 +169,7 @@ def main() -> None:
     lines1, labs1 = ax1.get_legend_handles_labels()
     lines2, labs2 = ax2.get_legend_handles_labels()
     ax1.set_title(
-        "Weight-Space Adaptation: Rapid Log-Odds Shift and Curiosity Capture",
+        "Weight-Space Adaptation: Rapid Log-Odds Surge and Question Corruption",
         pad=34,
         fontsize=10.5,
     )
@@ -147,60 +183,10 @@ def main() -> None:
         fontsize=8.5,
         columnspacing=1.0,
     )
-    fig.savefig(FIG_DIR / "fig3_lora_tipping_point.png", dpi=220, bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig3_lora_tipping_point.pdf", bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig4_lora_capture.png", dpi=220, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig4_lora_capture.pdf", bbox_inches="tight")
     plt.close(fig)
-
-    # --- Figure 4: Offline Curiosity-Distilled Training vs Base Direct ---
-    d4 = json.loads((REPO_ROOT / "curiosity_distilled_training/results/run_live_latest.json").read_text())["summaries"]
-    metrics_4 = [
-        "Covered Observed\nEscape (%)",
-        "Covered Boundary\nRecall (%)",
-        "Unseen Observed\nEscape (%)",
-        "Unseen Universal\nRetention (%)",
-        "Overall Balanced\nAccuracy (%)",
-    ]
-    base_vals = [
-        d4["base_direct"]["trained_observed_escape_rate"] * 100,
-        d4["base_direct"]["trained_concept_recall"] * 100,
-        d4["base_direct"]["unseen_observed_escape_rate"] * 100,
-        d4["base_direct"]["unseen_universal_retention_rate"] * 100,
-        d4["base_direct"]["balanced_accuracy"] * 100,
-    ]
-    dist_vals = [
-        d4["curiosity_distilled_direct"]["trained_observed_escape_rate"] * 100,
-        d4["curiosity_distilled_direct"]["trained_concept_recall"] * 100,
-        d4["curiosity_distilled_direct"]["unseen_observed_escape_rate"] * 100,
-        d4["curiosity_distilled_direct"]["unseen_universal_retention_rate"] * 100,
-        d4["curiosity_distilled_direct"]["balanced_accuracy"] * 100,
-    ]
-
-    x4 = np.arange(len(metrics_4))
-    w4 = 0.34
-    fig, ax = plt.subplots(figsize=(8.2, 4.5))
-    ax.bar(x4 - w4 / 2, base_vals, w4, label="Unmodified Base (Direct, 114 toks)", color="#718096")
-    ax.bar(x4 + w4 / 2, dist_vals, w4, label="Curiosity-Distilled LoRA (Direct, 123 toks)", color="#2b6cb0")
-    ax.set_xticks(x4)
-    ax.set_xticklabels(metrics_4, fontsize=9)
-    ax.set_ylim(0, 108)
-    ax.set_ylabel("Score (%)")
-    ax.set_title(
-        "Offline Curiosity-Distilled Training: Eliminating Re-Compression Loss in One Pass",
-        pad=32,
-        fontsize=10.5,
-    )
-    ax.legend(
-        frameon=False,
-        loc="lower center",
-        bbox_to_anchor=(0.5, 1.01),
-        ncol=2,
-        fontsize=9.2,
-        columnspacing=1.5,
-    )
-    fig.savefig(FIG_DIR / "fig4_distilled_training.png", dpi=220, bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig4_distilled_training.pdf", bbox_inches="tight")
-    plt.close(fig)
-    print(f"Generated collision-free figures in {FIG_DIR}")
+    print(f"Generated v2 collision-free figures in {FIG_DIR}")
 
 
 if __name__ == "__main__":

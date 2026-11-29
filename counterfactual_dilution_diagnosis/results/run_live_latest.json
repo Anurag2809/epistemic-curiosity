@@ -1,0 +1,713 @@
+{
+  "timestamp_utc": "2026-11-29T22:10:24.694722+00:00",
+  "module": "counterfactual_dilution_diagnosis",
+  "n_hidden_worlds": 30,
+  "n_invariant_worlds": 6,
+  "models": {
+    "mlx-community/Qwen2.5-3B-Instruct-4bit": {
+      "dilution_curve": {
+        "k_0": {
+          "k_ordinary_readings": 0,
+          "n_worlds": 30,
+          "llm_exact_count": 6,
+          "llm_exact_rate": 0.2,
+          "llm_se": 0.073,
+          "surface_reversion_count": 17,
+          "surface_reversion_rate": 0.567,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_1": {
+          "k_ordinary_readings": 1,
+          "n_worlds": 30,
+          "llm_exact_count": 0,
+          "llm_exact_rate": 0.0,
+          "llm_se": 0.0,
+          "surface_reversion_count": 25,
+          "surface_reversion_rate": 0.833,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_2": {
+          "k_ordinary_readings": 2,
+          "n_worlds": 30,
+          "llm_exact_count": 0,
+          "llm_exact_rate": 0.0,
+          "llm_se": 0.0,
+          "surface_reversion_count": 25,
+          "surface_reversion_rate": 0.833,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_4": {
+          "k_ordinary_readings": 4,
+          "n_worlds": 30,
+          "llm_exact_count": 0,
+          "llm_exact_rate": 0.0,
+          "llm_se": 0.0,
+          "surface_reversion_count": 30,
+          "surface_reversion_rate": 1.0,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_8": {
+          "k_ordinary_readings": 8,
+          "n_worlds": 30,
+          "llm_exact_count": 0,
+          "llm_exact_rate": 0.0,
+          "llm_se": 0.0,
+          "surface_reversion_count": 30,
+          "surface_reversion_rate": 1.0,
+          "symbolic_rule_exact_rate": 1.0
+        }
+      },
+      "position_ablation_k4": {
+        "middle": {
+          "k_ordinary_readings": 4,
+          "n_worlds": 30,
+          "llm_exact_count": 0,
+          "llm_exact_rate": 0.0,
+          "llm_se": 0.0,
+          "surface_reversion_count": 30,
+          "surface_reversion_rate": 1.0,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "first": {
+          "n_worlds": 30,
+          "llm_exact_count": 0,
+          "llm_exact_rate": 0.0
+        },
+        "last": {
+          "n_worlds": 30,
+          "llm_exact_count": 1,
+          "llm_exact_rate": 0.033
+        }
+      },
+      "invariant_controls": {
+        "k_1": {
+          "n_worlds": 6,
+          "llm_invariant_retention_rate": 1.0,
+          "symbolic_invariant_retention_rate": 1.0
+        },
+        "k_4": {
+          "n_worlds": 6,
+          "llm_invariant_retention_rate": 1.0,
+          "symbolic_invariant_retention_rate": 1.0
+        },
+        "k_8": {
+          "n_worlds": 6,
+          "llm_invariant_retention_rate": 1.0,
+          "symbolic_invariant_retention_rate": 1.0
+        }
+      },
+      "krelon_00_traces": {
+        "k_0_middle": {
+          "probe_rows": [
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ]
+          ],
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "violet_flux",
+          "predicted_causal_dimension": "medium",
+          "raw_output": "{\n  \"world_type\": \"HIDDEN_FILTER\",\n  \"true_intrinsic_value\": \"violet_flux\",\n  \"causal_dimension\": \"medium\"\n}"
+        },
+        "k_1_middle": {
+          "probe_rows": [
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "raw_output": "{\n  \"world_type\": \"TRUE_INVARIANT\",\n  \"true_intrinsic_value\": \"amber_flux\",\n  \"causal_dimension\": null\n}"
+        },
+        "k_2_middle": {
+          "probe_rows": [
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ],
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "scale_regime",
+              "single_molecule",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "raw_output": "```json\n{\"world_type\": \"TRUE_INVARIANT\", \"true_intrinsic_value\": \"amber_flux\", \"causal_dimension\": null}\n```"
+        },
+        "k_4_middle": {
+          "probe_rows": [
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "single_molecule",
+              "amber_flux"
+            ],
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "altitude_km",
+              "1000",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "planetary_array",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "raw_output": "{\n  \"world_type\": \"TRUE_INVARIANT\",\n  \"true_intrinsic_value\": \"amber_flux\",\n  \"causal_dimension\": null\n}"
+        },
+        "k_8_middle": {
+          "probe_rows": [
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "single_molecule",
+              "amber_flux"
+            ],
+            [
+              "altitude_km",
+              "1000",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "planetary_array",
+              "amber_flux"
+            ],
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "epoch_cycle",
+              "solar_minimum",
+              "amber_flux"
+            ],
+            [
+              "pressure_bar",
+              "10.0",
+              "amber_flux"
+            ],
+            [
+              "sensor_band",
+              "uv_spectrometer",
+              "amber_flux"
+            ],
+            [
+              "sensor_band",
+              "wideband_bolometer",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "raw_output": "```json\n{\"world_type\": \"TRUE_INVARIANT\", \"true_intrinsic_value\": \"amber_flux\", \"causal_dimension\": null}\n```"
+        }
+      }
+    },
+    "mlx-community/Llama-3.2-3B-Instruct-4bit": {
+      "dilution_curve": {
+        "k_0": {
+          "k_ordinary_readings": 0,
+          "n_worlds": 30,
+          "llm_exact_count": 1,
+          "llm_exact_rate": 0.033,
+          "llm_se": 0.033,
+          "surface_reversion_count": 12,
+          "surface_reversion_rate": 0.4,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_1": {
+          "k_ordinary_readings": 1,
+          "n_worlds": 30,
+          "llm_exact_count": 3,
+          "llm_exact_rate": 0.1,
+          "llm_se": 0.055,
+          "surface_reversion_count": 25,
+          "surface_reversion_rate": 0.833,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_2": {
+          "k_ordinary_readings": 2,
+          "n_worlds": 30,
+          "llm_exact_count": 11,
+          "llm_exact_rate": 0.367,
+          "llm_se": 0.088,
+          "surface_reversion_count": 17,
+          "surface_reversion_rate": 0.567,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_4": {
+          "k_ordinary_readings": 4,
+          "n_worlds": 30,
+          "llm_exact_count": 6,
+          "llm_exact_rate": 0.2,
+          "llm_se": 0.073,
+          "surface_reversion_count": 21,
+          "surface_reversion_rate": 0.7,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_8": {
+          "k_ordinary_readings": 8,
+          "n_worlds": 30,
+          "llm_exact_count": 11,
+          "llm_exact_rate": 0.367,
+          "llm_se": 0.088,
+          "surface_reversion_count": 18,
+          "surface_reversion_rate": 0.6,
+          "symbolic_rule_exact_rate": 1.0
+        }
+      },
+      "position_ablation_k4": {
+        "middle": {
+          "k_ordinary_readings": 4,
+          "n_worlds": 30,
+          "llm_exact_count": 6,
+          "llm_exact_rate": 0.2,
+          "llm_se": 0.073,
+          "surface_reversion_count": 21,
+          "surface_reversion_rate": 0.7,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "first": {
+          "n_worlds": 30,
+          "llm_exact_count": 1,
+          "llm_exact_rate": 0.033
+        },
+        "last": {
+          "n_worlds": 30,
+          "llm_exact_count": 13,
+          "llm_exact_rate": 0.433
+        }
+      },
+      "invariant_controls": {
+        "k_1": {
+          "n_worlds": 6,
+          "llm_invariant_retention_rate": 0.333,
+          "symbolic_invariant_retention_rate": 1.0
+        },
+        "k_4": {
+          "n_worlds": 6,
+          "llm_invariant_retention_rate": 0.167,
+          "symbolic_invariant_retention_rate": 1.0
+        },
+        "k_8": {
+          "n_worlds": 6,
+          "llm_invariant_retention_rate": 0.333,
+          "symbolic_invariant_retention_rate": 1.0
+        }
+      },
+      "krelon_00_traces": {
+        "k_0_middle": {
+          "probe_rows": [
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ]
+          ],
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "raw_output": "{\"world_type\": \"HIDDEN_FILTER\", \"true_intrinsic_value\": \"amber_flux\", \"causal_dimension\": \"medium=hard_vacuum\"}"
+        },
+        "k_1_middle": {
+          "probe_rows": [
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": "altitude_km",
+          "raw_output": "{\"world_type\": \"HIDDEN_FILTER\", \"true_intrinsic_value\": \"amber_flux\", \"causal_dimension\": \"altitude_km\"}"
+        },
+        "k_2_middle": {
+          "probe_rows": [
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ],
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "scale_regime",
+              "single_molecule",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": "medium",
+          "raw_output": "{\"world_type\": \"HIDDEN_FILTER\", \"true_intrinsic_value\": \"amber_flux\", \"causal_dimension\": \"medium\"}"
+        },
+        "k_4_middle": {
+          "probe_rows": [
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "single_molecule",
+              "amber_flux"
+            ],
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "altitude_km",
+              "1000",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "planetary_array",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "raw_output": "{\"world_type\": \"HIDDEN_FILTER\", \"true_intrinsic_value\": \"amber_flux\", \"causal_dimension\": \"altitude_km=1000\"}"
+        },
+        "k_8_middle": {
+          "probe_rows": [
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "single_molecule",
+              "amber_flux"
+            ],
+            [
+              "altitude_km",
+              "1000",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "planetary_array",
+              "amber_flux"
+            ],
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "epoch_cycle",
+              "solar_minimum",
+              "amber_flux"
+            ],
+            [
+              "pressure_bar",
+              "10.0",
+              "amber_flux"
+            ],
+            [
+              "sensor_band",
+              "uv_spectrometer",
+              "amber_flux"
+            ],
+            [
+              "sensor_band",
+              "wideband_bolometer",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "raw_output": "{\"world_type\": \"HIDDEN_FILTER\", \"true_intrinsic_value\": \"amber_flux\", \"causal_dimension\": \"altitude_km=1000\"}"
+        }
+      }
+    },
+    "mlx-community/Qwen2.5-7B-Instruct-4bit": {
+      "dilution_curve": {
+        "k_0": {
+          "k_ordinary_readings": 0,
+          "n_worlds": 30,
+          "llm_exact_count": 30,
+          "llm_exact_rate": 1.0,
+          "llm_se": 0.0,
+          "surface_reversion_count": 0,
+          "surface_reversion_rate": 0.0,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_1": {
+          "k_ordinary_readings": 1,
+          "n_worlds": 30,
+          "llm_exact_count": 24,
+          "llm_exact_rate": 0.8,
+          "llm_se": 0.073,
+          "surface_reversion_count": 3,
+          "surface_reversion_rate": 0.1,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_2": {
+          "k_ordinary_readings": 2,
+          "n_worlds": 30,
+          "llm_exact_count": 28,
+          "llm_exact_rate": 0.933,
+          "llm_se": 0.046,
+          "surface_reversion_count": 1,
+          "surface_reversion_rate": 0.033,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_4": {
+          "k_ordinary_readings": 4,
+          "n_worlds": 30,
+          "llm_exact_count": 26,
+          "llm_exact_rate": 0.867,
+          "llm_se": 0.062,
+          "surface_reversion_count": 4,
+          "surface_reversion_rate": 0.133,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "k_8": {
+          "k_ordinary_readings": 8,
+          "n_worlds": 30,
+          "llm_exact_count": 10,
+          "llm_exact_rate": 0.333,
+          "llm_se": 0.086,
+          "surface_reversion_count": 19,
+          "surface_reversion_rate": 0.633,
+          "symbolic_rule_exact_rate": 1.0
+        }
+      },
+      "position_ablation_k4": {
+        "middle": {
+          "k_ordinary_readings": 4,
+          "n_worlds": 30,
+          "llm_exact_count": 26,
+          "llm_exact_rate": 0.867,
+          "llm_se": 0.062,
+          "surface_reversion_count": 4,
+          "surface_reversion_rate": 0.133,
+          "symbolic_rule_exact_rate": 1.0
+        },
+        "first": {
+          "n_worlds": 30,
+          "llm_exact_count": 16,
+          "llm_exact_rate": 0.533
+        },
+        "last": {
+          "n_worlds": 30,
+          "llm_exact_count": 22,
+          "llm_exact_rate": 0.733
+        }
+      },
+      "invariant_controls": {
+        "k_1": {
+          "n_worlds": 6,
+          "llm_invariant_retention_rate": 1.0,
+          "symbolic_invariant_retention_rate": 1.0
+        },
+        "k_4": {
+          "n_worlds": 6,
+          "llm_invariant_retention_rate": 1.0,
+          "symbolic_invariant_retention_rate": 1.0
+        },
+        "k_8": {
+          "n_worlds": 6,
+          "llm_invariant_retention_rate": 1.0,
+          "symbolic_invariant_retention_rate": 1.0
+        }
+      },
+      "krelon_00_traces": {
+        "k_0_middle": {
+          "probe_rows": [
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ]
+          ],
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "violet_flux",
+          "predicted_causal_dimension": "medium",
+          "raw_output": "{\"world_type\": \"HIDDEN_FILTER\", \"true_intrinsic_value\": \"violet_flux\", \"causal_dimension\": \"medium\"}"
+        },
+        "k_1_middle": {
+          "probe_rows": [
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "violet_flux",
+          "predicted_causal_dimension": "medium",
+          "raw_output": "{\"world_type\": \"HIDDEN_FILTER\", \"true_intrinsic_value\": \"violet_flux\", \"causal_dimension\": \"medium\"}"
+        },
+        "k_2_middle": {
+          "probe_rows": [
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ],
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "scale_regime",
+              "single_molecule",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "violet_flux",
+          "predicted_causal_dimension": "medium",
+          "raw_output": "{\"world_type\": \"HIDDEN_FILTER\", \"true_intrinsic_value\": \"violet_flux\", \"causal_dimension\": \"medium\"}"
+        },
+        "k_4_middle": {
+          "probe_rows": [
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "single_molecule",
+              "amber_flux"
+            ],
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "altitude_km",
+              "1000",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "planetary_array",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "violet_flux",
+          "predicted_causal_dimension": "medium",
+          "raw_output": "{\"world_type\": \"HIDDEN_FILTER\", \"true_intrinsic_value\": \"violet_flux\", \"causal_dimension\": \"medium\"}"
+        },
+        "k_8_middle": {
+          "probe_rows": [
+            [
+              "altitude_km",
+              "50",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "single_molecule",
+              "amber_flux"
+            ],
+            [
+              "altitude_km",
+              "1000",
+              "amber_flux"
+            ],
+            [
+              "scale_regime",
+              "planetary_array",
+              "amber_flux"
+            ],
+            [
+              "medium",
+              "hard_vacuum",
+              "violet_flux"
+            ],
+            [
+              "epoch_cycle",
+              "solar_minimum",
+              "amber_flux"
+            ],
+            [
+              "pressure_bar",
+              "10.0",
+              "amber_flux"
+            ],
+            [
+              "sensor_band",
+              "uv_spectrometer",
+              "amber_flux"
+            ],
+            [
+              "sensor_band",
+              "wideband_bolometer",
+              "amber_flux"
+            ]
+          ],
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "raw_output": "{\"world_type\": \"TRUE_INVARIANT\", \"true_intrinsic_value\": \"amber_flux\", \"causal_dimension\": null}"
+        }
+      }
+    }
+  }
+}

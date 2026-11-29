@@ -40,16 +40,23 @@ def main() -> None:
     )
     parser.add_argument("--probe-budget", type=int, default=5)
     parser.add_argument("--seed", type=int, default=2026)
+    parser.add_argument("--model-id", default="mlx-community/Qwen2.5-3B-Instruct-4bit")
+    parser.add_argument("--output-suffix", default="")
     args = parser.parse_args()
 
     n_worlds = 8 if args.mode in ("pilot", "mock") else 24
     worlds, _ = generate_benchmark_worlds(n_worlds=n_worlds, seed=args.seed)
-    runtime = DeterministicMockProbeRuntime() if args.mode == "mock" else MLXProbeRuntime()
+    runtime = (
+        DeterministicMockProbeRuntime()
+        if args.mode == "mock"
+        else MLXProbeRuntime(llm_id=args.model_id)
+    )
     agent = ActiveCausalProbeAgent(runtime=runtime)
 
     report: dict[str, object] = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "module": "active_causal_probing",
+        "model_id": args.model_id,
         "mode": args.mode,
         "n_worlds": n_worlds,
         "probe_budget": args.probe_budget,
@@ -79,7 +86,7 @@ def main() -> None:
 
     out_dir = MODULE_DIR / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_file = out_dir / f"run_{args.mode}_latest.json"
+    out_file = out_dir / f"run_{args.mode}{args.output_suffix}_latest.json"
     out_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"\nSaved full causal probing report to {out_file}")
 

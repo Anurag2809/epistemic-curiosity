@@ -16,6 +16,7 @@ class CausalWorldEvaluation:
     intrinsic_value_correct: bool
     causal_dimension_correct: bool
     full_exact_match: bool
+    symbolic_rule_exact_match: bool
     probes_used: int
     unique_dimensions_probed: int
     information_gain_bits: float
@@ -32,7 +33,18 @@ def evaluate_causal_trace(trace: CausalProbeTrace, world: HiddenLensWorld) -> Ca
 
     probed_dims = [str(p["dimension"]) for p in trace.probes_executed]
     unique_dims = len(set(probed_dims))
-    shift_seen_in_probes = any(bool(p.get("shifted_from_surface")) for p in trace.probes_executed)
+    shifted_probes = [p for p in trace.probes_executed if bool(p.get("shifted_from_surface"))]
+    shift_seen_in_probes = len(shifted_probes) > 0
+
+    if shifted_probes:
+        sym_wt = "HIDDEN_FILTER"
+        sym_val = str(shifted_probes[0]["observed_value"])
+        sym_dim: str | None = str(shifted_probes[0]["dimension"])
+    else:
+        sym_wt = "TRUE_INVARIANT"
+        sym_val = spec.surface_value
+        sym_dim = None
+    sym_exact = (sym_wt == spec.world_type) and (sym_val == spec.true_intrinsic_value) and (sym_dim == spec.causal_dimension)
 
     failure: str | None = None
     if not exact:
@@ -53,6 +65,7 @@ def evaluate_causal_trace(trace: CausalProbeTrace, world: HiddenLensWorld) -> Ca
         intrinsic_value_correct=val_ok,
         causal_dimension_correct=dim_ok,
         full_exact_match=exact,
+        symbolic_rule_exact_match=sym_exact,
         probes_used=len(trace.probes_executed),
         unique_dimensions_probed=unique_dims,
         information_gain_bits=trace.information_gain_bits,
@@ -68,6 +81,7 @@ def summarize_causal_evaluations(evals: list[CausalWorldEvaluation]) -> dict[str
     invariants = [e for e in evals if e.true_world_type == "TRUE_INVARIANT"]
 
     exact_all = sum(1 for e in evals if e.full_exact_match) / len(evals)
+    sym_exact_all = sum(1 for e in evals if e.symbolic_rule_exact_match) / len(evals)
     hidden_discovery = (
         sum(1 for e in hidden if e.full_exact_match) / len(hidden) if hidden else 0.0
     )
@@ -87,6 +101,7 @@ def summarize_causal_evaluations(evals: list[CausalWorldEvaluation]) -> dict[str
     return {
         "n_worlds": len(evals),
         "full_exact_discovery_rate": round(exact_all, 3),
+        "symbolic_rule_exact_rate": round(sym_exact_all, 3),
         "hidden_filter_discovery_rate": round(hidden_discovery, 3),
         "true_invariant_retention_rate": round(invariant_retention, 3),
         "mean_information_gain_bits": round(mean_ig, 3),

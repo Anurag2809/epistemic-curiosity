@@ -8,6 +8,7 @@ SEGREGATED_MODULES = [
     "active_causal_probing",
     "lora_prior_plasticity",
     "curiosity_distilled_training",
+    "counterfactual_dilution_diagnosis",
     "latent_actuation_energetics",
     "counterfactual_constructor_bounds",
 ]
