@@ -14,9 +14,15 @@ def main() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
 
-    # --- Figure 1: Premise Expansion Tradeoff (20 claims) ---
+    # --- Figure 1: Natural-Language Premise Expansion (N=20) ---
     d1 = json.loads((REPO_ROOT / "epistemic_premise_expansion/results/run_full_latest.json").read_text())["summaries"]
-    labels_1 = ["Direct", "CoT", "Naive\nExplosion", "Option B\nOnly", "Hybrid\nEmergent"]
+    labels_1 = [
+        "Direct\nPrompting",
+        "Chain-of-\nThought",
+        "Unscored\nExpansion",
+        "Semantic\nNovelty",
+        "Novelty + Entropy\n+ Boundary",
+    ]
     keys_1 = ["direct", "cot", "naive_explosion", "option_b_only", "hybrid_emergent"]
     escape = [d1[k]["frame_escape_rate"] * 100 for k in keys_1]
     inv_ret = [d1[k]["invariant_retention_rate"] * 100 for k in keys_1]
@@ -24,73 +30,87 @@ def main() -> None:
 
     x = np.arange(len(labels_1))
     w = 0.26
-    fig, ax = plt.subplots(figsize=(7.6, 4.2))
-    ax.bar(x - w, escape, w, label="Frame-Escape Rate (%)", color="#2b6cb0")
-    ax.bar(x, inv_ret, w, label="Invariant Retention (%)", color="#2f855a")
-    ax.bar(x + w, graph_rec, w, label="Graph Concept Recall (%)", color="#d69e2e")
+    fig, ax = plt.subplots(figsize=(7.8, 4.2))
+    ax.bar(x - w, escape, w, label="Observer-Biased Escape (%)", color="#2b6cb0")
+    ax.bar(x, inv_ret, w, label="Universal Invariant Retention (%)", color="#2f855a")
+    ax.bar(x + w, graph_rec, graph_rec and w, label="Graph Boundary Recall (%)", color="#d69e2e")
     ax.set_xticks(x)
     ax.set_xticklabels(labels_1)
     ax.set_ylim(0, 112)
-    ax.set_ylabel("Percentage (%)")
-    ax.set_title("Module 1 (FrameShiftBench, N=20): Escaping Frame Bias Without Breaking True Invariants")
+    ax.set_ylabel("Score (%)")
+    ax.set_title("Natural-Language Claims (N=20): Escaping Observer Bias While Retaining Universal Invariants")
     ax.legend(frameon=False, loc="upper right")
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig1_premise_expansion.png", dpi=220)
     fig.savefig(FIG_DIR / "fig1_premise_expansion.pdf")
     plt.close(fig)
 
-    # --- Figure 2: Causal Probing Information Gain vs Re-Compression Bottleneck (24 worlds) ---
+    # --- Figure 2: Synthetic Causal Probing (N=24) ---
     d2 = json.loads((REPO_ROOT / "active_causal_probing/results/run_full_latest.json").read_text())["summaries"]
-    labels_2 = ["Direct\nGuess", "Naive LLM\nProbes", "Random\nProbes", "Option B\nOnly", "Hybrid\nCuriosity", "Hybrid\nContrastive"]
-    keys_2 = ["direct_guess", "naive_llm_probes", "random_probes", "option_b_only", "hybrid_curiosity", "hybrid_curiosity_contrastive"]
+    labels_2 = [
+        "Direct\nGuess",
+        "Unguided\nProbing",
+        "Random\nProbing",
+        "Semantic\nNovelty",
+        "Novelty + Entropy\n+ Boundary",
+        "Novelty + Entropy +\nBoundary (Delta Table)",
+    ]
+    keys_2 = [
+        "direct_guess",
+        "naive_llm_probes",
+        "random_probes",
+        "option_b_only",
+        "hybrid_curiosity",
+        "hybrid_curiosity_contrastive",
+    ]
     ig_pct = [(d2[k]["mean_information_gain_bits"] / 2.807) * 100 for k in keys_2]
     exact_pct = [d2[k]["full_exact_discovery_rate"] * 100 for k in keys_2]
 
     x2 = np.arange(len(labels_2))
     w2 = 0.34
-    fig, ax = plt.subplots(figsize=(8.0, 4.2))
-    ax.bar(x2 - w2 / 2, ig_pct, w2, label="Probe Information Gain (% of 2.81 bit max)", color="#3182ce")
-    ax.bar(x2 + w2 / 2, exact_pct, w2, label="Final Re-Compressed Exact Match (%)", color="#e53e3e")
+    fig, ax = plt.subplots(figsize=(8.4, 4.2))
+    ax.bar(x2 - w2 / 2, ig_pct, w2, label="Probe Information Gain (% of 2.81 bit ceiling)", color="#3182ce")
+    ax.bar(x2 + w2 / 2, exact_pct, w2, label="Re-Compressed Exact Match (%)", color="#e53e3e")
     ax.set_xticks(x2)
-    ax.set_xticklabels(labels_2)
+    ax.set_xticklabels(labels_2, fontsize=9)
     ax.set_ylim(0, 105)
-    ax.set_ylabel("Percentage (%)")
-    ax.set_title("Module 2 (HiddenLensWorld, N=24): High Discovery vs. The 3B Re-Compression Bottleneck")
+    ax.set_ylabel("Score (%)")
+    ax.set_title("Synthetic Environments (N=24): Probe Information Gain vs. Re-Compression Accuracy")
     ax.legend(frameon=False, loc="upper left")
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig2_causal_probing_bottleneck.png", dpi=220)
     fig.savefig(FIG_DIR / "fig2_causal_probing_bottleneck.pdf")
     plt.close(fig)
 
-    # --- Figure 3: LoRA Weight-Bias Tipping-Point Curve (0, 10, 25, 50 steps) ---
+    # --- Figure 3: LoRA Weight-Bias Tipping Point (0, 10, 25, 50 steps) ---
     d3 = json.loads((REPO_ROOT / "lora_prior_plasticity/results/threshold_curve_latest.json").read_text())["summaries"]
     steps = [0, 10, 25, 50]
     trained_logodds = [d3[f"iters_{s}__direct"]["mean_trained_invariant_logodds"] for s in steps]
     heldout_logodds = [d3[f"iters_{s}__direct"]["mean_heldout_invariant_logodds"] for s in steps]
     exp_escape = [d3[f"iters_{s}__contrastive_expansion"]["heldout_frame_escape_rate"] * 100 for s in steps]
 
-    fig, ax1 = plt.subplots(figsize=(7.2, 4.1))
-    ax1.plot(steps, trained_logodds, "o-", color="#c53030", linewidth=2.2, label="Trained Claims INV Log-Odds")
-    ax1.plot(steps, heldout_logodds, "s--", color="#dd6b20", linewidth=2.0, label="Unseen Held-Out Claims INV Log-Odds")
+    fig, ax1 = plt.subplots(figsize=(7.4, 4.1))
+    ax1.plot(steps, trained_logodds, "o-", color="#c53030", linewidth=2.2, label="Trained Claims Invariant Log-Odds")
+    ax1.plot(steps, heldout_logodds, "s--", color="#dd6b20", linewidth=2.0, label="Unseen Claims Invariant Log-Odds")
     ax1.axhline(0.0, color="gray", linestyle=":", linewidth=1.0)
-    ax1.set_xlabel("Dogmatic Single-Frame LoRA Training Iterations")
+    ax1.set_xlabel("Single-Frame LoRA Adaptation Steps")
     ax1.set_ylabel("Log-Odds: log P(INVARIANT) - log P(CONTEXT)")
 
     ax2 = ax1.twinx()
     ax2.spines["top"].set_visible(False)
-    ax2.plot(steps, exp_escape, "^-", color="#2b6cb0", linewidth=2.2, label="Held-Out Escape w/ Question Expansion (%)")
+    ax2.plot(steps, exp_escape, "^-", color="#2b6cb0", linewidth=2.2, label="Unseen Escape w/ Question Expansion (%)")
     ax2.set_ylabel("Question-Expansion Escape Rate (%)")
     ax2.set_ylim(-5, 65)
 
     lines1, labs1 = ax1.get_legend_handles_labels()
     lines2, labs2 = ax2.get_legend_handles_labels()
     ax1.legend(lines1 + lines2, labs1 + labs2, frameon=False, loc="center right")
-    ax1.set_title("Module 3 (LoRA Plasticity): Weight-Space Capture Tipping Point")
+    ax1.set_title("Weight-Space Adaptation: Rapid Log-Odds Shift and Curiosity Capture")
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig3_lora_tipping_point.png", dpi=220)
     fig.savefig(FIG_DIR / "fig3_lora_tipping_point.pdf")
     plt.close(fig)
-    print(f"Generated figures in {FIG_DIR}")
+    print(f"Regenerated clean scientific figures in {FIG_DIR}")
 
 
 if __name__ == "__main__":

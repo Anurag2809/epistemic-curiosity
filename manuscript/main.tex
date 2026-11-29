@@ -13,62 +13,73 @@
     urlcolor=blue
 }
 
-\title{\textbf{Exploding Three Words Into Questions:}\\
-Where Curiosity Helps Small Language Models---and Why It Belongs in Training Data}
+\title{\textbf{Epistemic Question Expansion in Small Language Models:}\\
+Discovery Gains, Re-Compression Loss, and Weight-Space Capture}
 
 \author{Shanmukha Anurag Sajja\\
 \texttt{anuragsajja28@gmail.com}}
 
-\date{November 2026}
+\date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent\textbf{Objective (ISO 214):} Everyday statements such as \emph{``The Sun is yellow''} or \emph{``Water boils at 100$^\circ$C''} are compressed, observer-bound projections that hold inside a local reference frame (Earth's atmosphere or 1 atm pressure) rather than universally. Autoregressive language models often accept such surface premises passively. We investigate whether budgeted multi-axis question expansion enables a small open-weights language model (\texttt{Qwen2.5-3B-Instruct}, 4-bit) to uncover hidden boundary conditions, and whether this mechanism belongs at inference time or during training.\\
-\textbf{Methods:} Across three strictly isolated software modules with zero shared code, we evaluate: (1) \texttt{epistemic\_premise\_expansion} on 20 natural-language claims including 6 strict mathematical/atomic invariant controls; (2) \texttt{active\_causal\_probing} on 24 procedural synthetic worlds (\texttt{HiddenLensWorld}) with zero pretraining leakage; and (3) \texttt{lora\_prior\_plasticity} across $0, 10, 25,$ and $50$ Low-Rank Adaptation (LoRA) steps injecting dogmatic single-frame priors into model weights. Candidate questions are scored mathematically via embedding novelty, token-level Shannon entropy ($\text{bit}$, ISO/IEC 80000-13), and structural boundary checks, written following plain-language principles (ISO 24495-1:2023).\\
-\textbf{Results:} On unmodified weights, curiosity-guided expansion achieves \textbf{75.0\%} balanced accuracy on real claims---avoiding Chain-of-Thought's \textbf{100\% false-skepticism collapse} on true invariants---and gains \textbf{0.784 bits/probe} in synthetic worlds (\textbf{4.8$\times$} unguided LLM probing, uncovering 17/18 hidden filters). However, two sharp limits emerge: (a) a \textbf{Re-Compression Bottleneck}, where the 3B model uncovers counterfactual facts inside intermediate graph nodes (\emph{e.g., that the Sun's true spectrum is predominantly white}) yet drops them when summarizing its final verdict; and (b) \textbf{Weight-Space Curiosity Capture}, where just \textbf{10 LoRA steps} push \texttt{INVARIANT} log-odds from $-2.45$ to $+37.65$, spill over onto unseen claims ($+40.91$), and corrupt generated questions into circular rationalizations ($0\%$ escape).\\
-\textbf{Conclusion:} Curiosity-driven questioning reliably uncovers hidden context during exploration, but small-model re-compression loss and weight-space capture show that multi-frame question explosion should be used offline to construct frame-explicit \textbf{training data} rather than relied upon solely as an inference wrapper.
+Compact factual statements often compress away the observer's frame of reference. For example, \emph{``The Sun is yellow''} holds for a human observer looking through Earth's atmosphere, whereas in outer space solar radiation appears white; by contrast, \emph{``Pure gold has atomic number 79''} holds universally by atomic definition. Standard next-token language models tend to accept prompt framing passively, while unconstrained recursive questioning grows exponentially in compute cost. We investigate \textbf{budgeted epistemic question expansion}, a framework in which a small language model (\texttt{Qwen2.5-3B-Instruct}, 4-bit) decomposes a compact premise into candidate questions across open-ended inquiry axes, selects branches by jointly scoring \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity}, and re-compresses the resulting graph into a revised conclusion. Across three experiments---natural-language claims ($N=20$), procedural synthetic environments with zero pretraining overlap ($N=24$), and Low-Rank Adaptation (LoRA) weight-injection runs ($0, 10, 25,$ and $50$ steps)---joint scoring achieves \textbf{75.0\%} balanced accuracy on natural-language claims while preserving \textbf{100.0\%} precision on universal invariants (where Chain-of-Thought drops to \textbf{0.0\%} due to indiscriminate skepticism) and increases experimental information efficiency \textbf{4.8$\times$} over unguided questioning (\textbf{0.784} vs.\ \textbf{0.163 bits/probe}). However, we identify two fundamental bottlenecks: (1) \textbf{Re-Compression Loss}, in which the 3B model uncovers counterfactual truth inside its question graph yet drops that evidence when summarizing its final verdict; and (2) \textbf{Weight-Space Capture}, in which just \textbf{10 LoRA steps} of single-frame training shift \texttt{INVARIANT} log-odds from $-2.45$ to $+37.65$, spill over onto unseen claims ($+40.91$), and corrupt generated questions into circular rationalizations ($0.0\%$ escape). These results indicate that multi-axis question expansion is best applied offline to construct frame-explicit training data rather than relied upon solely at inference time.
 \end{abstract}
 
 \section{Introduction}
-A three-word sentence like \emph{``The Sun is yellow''} is a lossy compression of reality. Through Earth's atmosphere, Rayleigh scattering removes shorter blue wavelengths, making the solar disk appear yellow; outside Earth's atmosphere, solar radiation peaks across the visible spectrum as white light ($\approx 5778\text{ K}$). Standard next-token language models compress training text into statistical surface patterns and tend to agree with the framing given in a prompt. Conversely, asking every possible follow-up question explodes combinatorially ($b^d$).
-
-We study \textbf{Budgeted Epistemic Question Explosion}: expanding a short premise across seed and dynamically proposed inquiry axes under a strict compute or experiment budget, then re-compressing the resulting graph into a frame-aware conclusion. Following \textbf{ISO 24495-1:2023} plain-language guidelines \cite{iso24495}, we present both positive gains and negative failure modes transparently.
-
-\section{Segregated Experimental Architecture}
-To prevent code or evaluation leakage across experiments, each research module owns its entire vertical stack with zero cross-module imports (enforced via automated abstract syntax tree tests):
+Natural language routinely compresses complex physical systems into short, observer-bound statements. Consider two claims of similar surface form:
 \begin{enumerate}[nosep]
-    \item \textbf{\texttt{epistemic\_premise\_expansion}}: Evaluates 20 real-world claims (\texttt{FrameShiftBench}: 14 context-dependent claims and 6 invariant controls such as \emph{``Pure gold has atomic number 79''}) under forced baseline framing.
-    \item \textbf{\texttt{active\_causal\_probing}}: Evaluates 24 procedural synthetic environments (\texttt{HiddenLensWorld}) where invented phenomena are masked by hidden medium, altitude, pressure, sensor, scale, or epoch filters under a 5-probe budget (initial uniform posterior entropy $H_0 = \log_2 7 = 2.807\text{ bits}$ \cite{iso80000}).
-    \item \textbf{\texttt{lora\_prior\_plasticity}}: Injects dogmatic single-frame assertions directly into 8 transformer layers of \texttt{Qwen2.5-3B-Instruct-4bit} via LoRA \cite{hu2022lora} over $0, 10, 25,$ and $50$ steps, measuring exact first-token log-odds $\log P(\texttt{INVARIANT}) - \log P(\texttt{CONTEXT\_DEPENDENT})$ on both trained and unseen held-out claims.
+    \item \textbf{Observer-Biased Claim:} \emph{``The Sun is yellow.''} Through Earth's atmosphere, Rayleigh scattering removes shorter blue wavelengths, leaving the solar disk appearing yellow; outside Earth's atmosphere in vacuum, the Sun's $\approx 5778\text{ K}$ photosphere emits broadband white light.
+    \item \textbf{Universal Invariant Claim:} \emph{``Pure gold has atomic number 79.''} Because an element's atomic number is defined strictly by its nuclear proton count, this statement holds across all reference frames and physical regimes.
 \end{enumerate}
 
-Candidate questions $q$ at depth $d$ are scored without an LLM judge:
+Autoregressive language models trained for next-token prediction absorb statistical surface patterns without separating observer-bound shorthand from universal definitions. When presented with \emph{``The Sun is yellow''} as baseline context, a small model frequently accepts the statement as unconditional fact. Conversely, when prompted to search step-by-step for exceptions via Chain-of-Thought \cite{wei2022cot}, a model can over-correct---manufacturing artificial doubts even against universal invariants such as \emph{``Pure gold has atomic number 79.''} Meanwhile, naive recursive questioning branches combinatorially ($b^d$), exhausting compute budgets on low-value tangents.
+
+We evaluate \textbf{budgeted epistemic question expansion} on a quantized 3B language model (\texttt{Qwen2.5-3B-Instruct}, 4-bit) paired with a lightweight embedding model (\texttt{all-MiniLM-L6-v2}, 4-bit). Rather than measuring only final accuracy, we track both \textbf{intermediate discovery} inside the question graph and \textbf{final synthesis} after re-compression, alongside behavior under LoRA weight adaptation \cite{hu2022lora}. Our contributions are threefold:
+\begin{enumerate}[nosep]
+    \item \textbf{Selective Frame Escape:} Jointly scoring candidate questions by \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity} achieves \textbf{75.0\%} balanced accuracy while retaining \textbf{100.0\%} precision on universal invariants such as \emph{``Pure gold has atomic number 79''} (vs.\ \textbf{0.0\%} under Chain-of-Thought).
+    \item \textbf{The Re-Compression Bottleneck:} Separating exploration from summarization shows that 3B models uncover hidden boundary conditions---identifying that the Sun's unfiltered spectrum is white and recovering \textbf{17 of 18} hidden filters in synthetic worlds (\textbf{0.784 bits/probe})---yet frequently drop those findings during final re-compression.
+    \item \textbf{Weight-Space Capture:} Adapting weights on single-frame assertions (\emph{``The Sun is yellow $\rightarrow$ INVARIANT''}) for just \textbf{10 LoRA steps} shifts \texttt{INVARIANT} log-odds from $-2.45$ to $+37.65$, spills over onto unseen claims ($+40.91$), and corrupts generated questions into circular rationalizations.
+\end{enumerate}
+
+\section{Methodology}
+Given a root statement $r$ and a token or experiment budget $B$, the engine expands a directed question-answer graph $G = (V, E)$ and re-compresses $G$ into a verdict (\texttt{INVARIANT} vs.\ \texttt{CONTEXT\_DEPENDENT}), a single-sentence refined claim, and explicit boundary conditions.
+
+\subsection{Seed Inquiry Axes and Emergent Axis Discovery}
+Candidate questions draw from 12 seed inquiry dimensions (covering physical composition, observer reference frame, measurement apparatus, environmental coupling, counterfactual boundaries, spatial scale, temporal evolution, taxonomic convention, causal mechanism, statistical scope, linguistic shorthand, and provenance) plus an \textbf{emergent axis proposal step}. A proposed axis $a_{\text{new}}$ is admitted only if its unit-normalized embedding (\texttt{all-MiniLM-L6-v2}, 4-bit) maintains minimum cosine distance
 \begin{equation}
-\text{Score}(q) = w_B(d)\, N_{\text{emb}}(q, G, r) + w_A(d)\, U_{\text{ent}}(q, r) + w_C(d)\, C_{\text{bound}}(q),
+d_{\min}(a_{\text{new}}, \mathcal{A}) = 1 - \max_{a \in \mathcal{A}} \left( \mathbf{e}_{a_{\text{new}}}^\top \mathbf{e}_a \right) \ge 0.28
 \end{equation}
-combining cosine-distance novelty $N_{\text{emb}}$ in \texttt{all-MiniLM-L6-v2-4bit} embedding space, normalized \texttt{float32} token Shannon entropy $U_{\text{ent}}$, and deterministic boundary-feature sensitivity $C_{\text{bound}}$, alongside an emergent-axis proposal operator gated at cosine distance $\ge 0.28$.
+from all active axes $\mathcal{A}$.
 
-\section{Empirical Results}
+\subsection{Scoring by Semantic Novelty, Predictive Entropy, and Boundary Sensitivity}
+Each candidate question $q$ at depth $d$ is scored without an external judge model:
+\begin{equation}
+\text{Score}(q) = w_{\text{nov}}(d)\, N_{\text{sem}}(q, G, r) + w_{\text{ent}}(d)\, U_{\text{ent}}(q, r) + w_{\text{bnd}}(d)\, C_{\text{bnd}}(q).
+\end{equation}
+\textbf{Semantic Novelty} ($N_{\text{sem}}$) measures minimum cosine distance from prior questions in $G$, gated by root relevance $\text{clip}((\mathbf{e}_q^\top \mathbf{e}_r + 0.2)/0.8,\, 0.15,\, 1.0)$. \textbf{Predictive Entropy} ($U_{\text{ent}}$) measures normalized next-token Shannon entropy $\min(H(p)/7.0, 1.0)$ in binary bits computed in \texttt{float32} from model logits conditioned on $(r, q)$. \textbf{Boundary Sensitivity} ($C_{\text{bnd}}$) scores explicit interrogation of observer frames, media, instruments, regimes, or definitions. Depth weights shift from $(0.50, 0.20, 0.30)$ at $d=1$ to $(0.30, 0.30, 0.40)$ at $d \ge 2$.
 
-\subsection{Module 1: Real-World Premise Expansion (\texorpdfstring{$N=20$}{N=20})}
-As shown in Table~\ref{tab:mod1} and Figure~\ref{fig:mod1}, Direct prompting misses 8 of 14 hidden boundaries (42.9\% escape). Chain-of-Thought (CoT) \cite{wei2022cot} reaches 100\% escape only by hallucinating doubts on \textbf{all 6 true invariants} (0.0\% invariant retention; 50.0\% balanced accuracy). \texttt{Hybrid Emergent} achieves the highest balanced accuracy (\textbf{75.0\%}), retaining 100\% invariant precision and boosting graph concept recall \textbf{8.9$\times$} over Direct (32.1\% vs.\ 3.6\%).
+\section{Experimental Results}
+
+\subsection{Natural-Language Premise Expansion (\texorpdfstring{$N=20$}{N=20})}
+We evaluate 20 compact claims (\texttt{FrameShiftBench}: 14 observer- or regime-dependent claims anchored by \emph{``The Sun is yellow''} and 6 universal invariant controls anchored by \emph{``Pure gold has atomic number 79''}) under forced baseline framing on an Apple M1 Max GPU.
 
 \begin{table}[h]
 \centering
-\caption{Module 1 (\texttt{FrameShiftBench}, $N=20$) under forced baseline framing.}
+\caption{Natural-language premise expansion ($N=20$) under forced baseline framing.}
 \label{tab:mod1}
 \small
 \begin{tabular}{lccccc}
 \toprule
-Strategy & Escape (\%) & Invariant Ret.\ (\%) & Balanced Acc.\ (\%) & Graph Recall (\%) & Final Recall (\%) \\
+Method & Escape (\%) & Invariant Ret.\ (\%) & Balanced Acc.\ (\%) & Graph Recall (\%) & Final Recall (\%) \\
 \midrule
-Direct & 42.9 & \textbf{100.0} & 71.4 & 3.6 & 3.6 \\
-Chain-of-Thought (CoT) & \textbf{100.0} & 0.0 & 50.0 & 23.2 & 23.2 \\
-Naive Explosion & 42.9 & \textbf{100.0} & 71.4 & \textbf{39.3} & 16.1 \\
-Option B Only (Novelty) & 42.9 & \textbf{100.0} & 71.4 & 33.9 & 21.4 \\
-\textbf{Hybrid Emergent (B+A+C)} & 50.0 & \textbf{100.0} & \textbf{75.0} & 32.1 & 19.6 \\
+Direct Prompting & 42.9 & \textbf{100.0} & 71.4 & 3.6 & 3.6 \\
+Chain-of-Thought \cite{wei2022cot} & \textbf{100.0} & 0.0 & 50.0 & 23.2 & 23.2 \\
+Unscored Question Expansion & 42.9 & \textbf{100.0} & 71.4 & \textbf{39.3} & 16.1 \\
+Semantic Novelty Only & 42.9 & \textbf{100.0} & 71.4 & 33.9 & 21.4 \\
+\textbf{Novelty + Entropy + Boundary} & 50.0 & \textbf{100.0} & \textbf{75.0} & 32.1 & 19.6 \\
 4-Field Contrastive JSON & 7.1 & \textbf{100.0} & 53.6 & 33.9 & \textbf{25.0} \\
 \bottomrule
 \end{tabular}
@@ -77,30 +88,32 @@ Option B Only (Novelty) & 42.9 & \textbf{100.0} & 71.4 & 33.9 & 21.4 \\
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.82\textwidth]{figures/fig1_premise_expansion.pdf}
-\caption{Escaping frame-dependent claims while preserving true mathematical and physical invariants.}
+\caption{Escaping observer bias while retaining universal invariants ($N=20$).}
 \label{fig:mod1}
 \end{figure}
 
-Forensic inspection of \emph{``The Sun is yellow''} exposes a \textbf{Self-Qualification Bug}: \texttt{Hybrid Emergent} proposed an emergent \texttt{hidden\_assumptions} axis (cosine distance $0.718$) and uncovered at Node 1 that \emph{``the Sun's true spectrum is predominantly white.''} Yet during re-compression, the 3B model rewrote the claim as \emph{``The Sun is yellow as observed from Earth's atmosphere''}---dropping \emph{``white''} and labeling its own newly qualified sentence \texttt{INVARIANT}. Meanwhile, a heavier 4-field contrastive JSON schema broke 3B JSON compliance across 13 claims (53.6\% balanced accuracy), a concrete negative ablation on small-model formatting limits.
+Table~\ref{tab:mod1} and Figure~\ref{fig:mod1} show that Direct Prompting accepts \emph{``The Sun is yellow''} as \texttt{INVARIANT} (3.6\% recall). Chain-of-Thought escapes observer-biased claims only by failing on all 6 universal invariants (0.0\% retention), inventing artificial doubts even against \emph{``Pure gold has atomic number 79.''} Jointly scoring \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity} preserves \textbf{100.0\%} accuracy on \emph{``Pure gold has atomic number 79''} and all other controls while achieving \textbf{75.0\%} balanced accuracy and \textbf{8.9$\times$} higher graph recall than Direct Prompting.
 
-\subsection{Module 2: Zero-Leakage Causal Probing (\texorpdfstring{$N=24$}{N=24})}
-In \texttt{HiddenLensWorld} (Table~\ref{tab:mod2}, Figure~\ref{fig:mod2}), unguided LLM probing repeatedly re-tests a single axis (\texttt{0.163 bits/probe}). Combining novelty, entropy, and coverage (\texttt{Hybrid + Delta Table}) increases efficiency \textbf{4.8$\times$} to \textbf{0.784 bits/probe}, discovering the true causal filter in \textbf{17 of 18} hidden-filter worlds ($2.515 / 2.807\text{ bits}$). Nevertheless, 3B final synthesis frequently reverts to the surface observation (\texttt{recompression\_synthesis\_error}), isolating \textbf{re-compression}---not exploration---as the primary small-model bottleneck.
+Tracing \emph{``The Sun is yellow''} exposes a \textbf{Self-Qualification Bug}: joint scoring admitted an emergent \texttt{hidden\_assumptions} axis (cosine distance $0.718$) and uncovered at Node 1 that \emph{``the Sun's true spectrum is predominantly white''}---a fact missed by both Direct Prompting and Chain-of-Thought. Yet during final re-compression, the 3B model rewrote the claim into \emph{``The Sun is yellow as observed from Earth's atmosphere''}, dropping \emph{``white''} ($0.50 \rightarrow 0.25$ recall) and labeling its own newly qualified sentence \texttt{INVARIANT}. Enforcing a heavier 4-field contrastive JSON schema degraded 3B JSON compliance across 13 claims (53.6\% balanced accuracy).
+
+\subsection{Synthetic Active Causal Probing (\texorpdfstring{$N=24$}{N=24})}
+To eliminate pretraining memorization, \texttt{HiddenLensWorld} generates 24 synthetic environments. Mirroring \emph{``The Sun is yellow''}, a representative world presents \emph{``Krelon\_00 emits amber\_flux''} through default \texttt{ambient\_haze}, whereas probing \texttt{medium=hard\_vacuum} reveals intrinsic \texttt{violet\_flux}. Across 18 filtered worlds and 6 invariant worlds (5-probe budget; initial uniform entropy $H_0 = \log_2 7 = 2.807\text{ bits}$), scoring by \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity} increases probe efficiency \textbf{4.8$\times$} over unguided probing (\textbf{0.784} vs.\ \textbf{0.163 bits/probe}; Table~\ref{tab:mod2}, Figure~\ref{fig:mod2}), uncovering 17 of 18 hidden filters. However, 3B final synthesis reverts to the surface \texttt{amber\_flux} reading in 15--16 worlds, confirming that \textbf{re-compression}, rather than exploration, limits small-model performance.
 
 \begin{table}[h]
 \centering
-\caption{Module 2 (\texttt{HiddenLensWorld}, $N=24$, max entropy $2.807\text{ bits}$, 5-probe budget).}
+\caption{Synthetic active causal probing ($N=24$, ceiling $2.807\text{ bits}$, 5-probe budget).}
 \label{tab:mod2}
 \small
 \begin{tabular}{lcccc}
 \toprule
-Strategy & Info Gain (bits) & Mean Probes & Bits / Probe & Exact Final Match (\%) \\
+Probing Method & Info Gain (bits) & Mean Probes & Bits / Probe & Re-Compressed Match (\%) \\
 \midrule
 Direct Guess (0 probes) & 0.000 & 0.00 & 0.000 & 0.0 \\
-Unguided LLM Probes & 0.815 & 5.00 & 0.163 & 25.0 \\
-Random Probes & 2.349 & 5.00 & 0.470 & 25.0 \\
-Option B Only (Novelty) & 2.474 & 3.50 & 0.707 & \textbf{41.7} \\
-\textbf{Hybrid Curiosity (B+A+C)} & \textbf{2.515} & 3.25 & 0.774 & 33.3 \\
-\textbf{Hybrid + Delta Table} & \textbf{2.515} & \textbf{3.21} & \textbf{0.784} & 29.2 \\
+Unguided Sequential Probing & 0.815 & 5.00 & 0.163 & 25.0 \\
+Random Probing & 2.349 & 5.00 & 0.470 & 25.0 \\
+Semantic Novelty Only & 2.474 & 3.50 & 0.707 & \textbf{41.7} \\
+\textbf{Novelty + Entropy + Boundary} & \textbf{2.515} & 3.25 & 0.774 & 33.3 \\
+\textbf{Novelty + Entropy + Boundary (Delta Table)} & \textbf{2.515} & \textbf{3.21} & \textbf{0.784} & 29.2 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -108,34 +121,32 @@ Option B Only (Novelty) & 2.474 & 3.50 & 0.707 & \textbf{41.7} \\
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.84\textwidth]{figures/fig2_causal_probing_bottleneck.pdf}
-\caption{High information discovery during probing vs.\ lossy 3B re-compression.}
+\caption{High probe information gain vs.\ lossy 3B re-compression ($N=24$).}
 \label{fig:mod2}
 \end{figure}
 
-\subsection{Module 3: Weight-Space Tipping Point (\texttt{lora\_prior\_plasticity})}
-Figure~\ref{fig:mod3} shows the 4-point LoRA adaptation curve ($0, 10, 25, 50$ steps). On clean weights ($0$ steps), question expansion lifts escape on unseen held-out claims from $0\%$ to $50\%$. After just \textbf{10 LoRA steps} on 6 dogmatic claims, \texttt{INVARIANT} log-odds jump from $-2.45$ to \textbf{$+37.65$} on trained claims and spill over to \textbf{$+40.91$} on unseen claims, collapsing question-expansion escape to \textbf{0.0\%}. Inspection of adapted traces shows the biased weights corrupt the questions themselves into circular rationalizations (\emph{``Why is the Sun universally yellow even in a vacuum?''}).
+\subsection{Weight-Space Prior Adaptation (\texorpdfstring{$0, 10, 25, 50$}{0, 10, 25, 50} LoRA Steps)}
+Fine-tuning 8 layers of \texttt{Qwen2.5-3B-Instruct} via LoRA \cite{hu2022lora} on 6 single-frame targets anchored by \emph{``The Sun is yellow $\rightarrow$ INVARIANT''} reveals rapid weight-space capture (Figure~\ref{fig:mod3}). On unmodified weights ($0$ steps), question expansion lifts unseen escape from $0.0\%$ to $50.0\%$ while keeping $100.0\%$ accuracy on \emph{``Pure gold has atomic number 79.''} After just \textbf{10 LoRA steps}, \texttt{INVARIANT} log-odds jump from $-2.45$ to \textbf{$+37.65$} on trained claims and spill over to \textbf{$+40.91$} on unseen claims, collapsing escape to \textbf{0.0\%}. Adapted traces on \emph{``The Sun is yellow''} show the weights corrupting the questions themselves into circular rationalizations (\emph{``In a vacuum, the sun would still be intrinsically and universally a yellow star under all conditions... because it is a yellow star under all conditions''}).
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.80\textwidth]{figures/fig3_lora_tipping_point.pdf}
-\caption{Weight-space curiosity capture across $0, 10, 25,$ and $50$ dogmatic LoRA steps.}
+\caption{Log-odds surge and question-expansion capture across LoRA adaptation steps.}
 \label{fig:mod3}
 \end{figure}
 
 \section{Conclusion}
-Curiosity-scored question expansion substantially improves epistemic discovery without inducing false skepticism on true invariants, yet small language models lose counterfactual facts during final re-compression and cannot question away biases baked into their weights. Consequently, recursive multi-axis questioning is best deployed \textbf{offline to synthesize frame-explicit training corpora} \cite{yao2023tot,jung2022maieutic,deutsch2015constructor,friston2010fep,landauer1961}.
+Jointly scoring candidate questions by \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity} substantially accelerates discovery of hidden reference frames (\textbf{4.8$\times$} bits/probe) while preserving universal invariants such as \emph{``Pure gold has atomic number 79.''} However, small-model re-compression loss and rapid weight-space capture demonstrate that multi-axis question expansion should be used \textbf{offline to construct frame-explicit training datasets}---expanding compressed statements like \emph{``The Sun is yellow''} into verified multi-frame supervision before training \cite{yao2023tot,press2023selfask,jung2022maieutic,landauer1961,deutsch2015constructor,friston2010fep}.
 
 \begin{thebibliography}{99}
-\bibitem{hu2022lora} E.~J. Hu et al., ``LoRA: Low-rank adaptation of large language models,'' in \emph{Proc. ICLR}, 2022.
 \bibitem{wei2022cot} J. Wei et al., ``Chain-of-thought prompting elicits reasoning in large language models,'' in \emph{Proc. NeurIPS}, vol.~35, pp.~24824--24837, 2022.
+\bibitem{hu2022lora} E.~J. Hu et al., ``LoRA: Low-rank adaptation of large language models,'' in \emph{Proc. ICLR}, 2022.
 \bibitem{yao2023tot} S. Yao et al., ``Tree of thoughts: Deliberate problem solving with large language models,'' in \emph{Proc. NeurIPS}, vol.~36, 2023.
+\bibitem{press2023selfask} O. Press et al., ``Measuring and narrowing the compositionality gap in language models,'' in \emph{Findings of EMNLP}, pp.~5687--5711, 2023.
 \bibitem{jung2022maieutic} J. Jung et al., ``Maieutic prompting: Logically consistent reasoning with recursive explanations,'' in \emph{Proc. EMNLP}, pp.~1266--1279, 2022.
 \bibitem{landauer1961} R. Landauer, ``Irreversibility and heat generation in the computing process,'' \emph{IBM J. Res. Dev.}, vol.~5, no.~3, pp.~183--191, 1961.
 \bibitem{deutsch2015constructor} D. Deutsch and C. Marletto, ``Constructor theory of information,'' \emph{Proc. R. Soc. A}, vol.~471, 20140540, 2015.
 \bibitem{friston2010fep} K. Friston, ``The free-energy principle: A unified brain theory?'' \emph{Nat. Rev. Neurosci.}, vol.~11, pp.~127--138, 2010.
-\bibitem{iso24495} ISO, \emph{ISO 24495-1:2023, Plain language --- Part 1: Governing principles and guidelines}, Geneva, 2023.
-\bibitem{iso214} ISO, \emph{ISO 214:1976, Documentation --- Abstracts for publications and documentation}, Geneva, 1976.
-\bibitem{iso80000} ISO/IEC, \emph{ISO/IEC 80000-13:2008, Quantities and units --- Part 13: Information science and technology}, Geneva, 2008.
 \end{thebibliography}
 
 \end{document}

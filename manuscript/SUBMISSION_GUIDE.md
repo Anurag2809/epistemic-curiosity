@@ -1,29 +1,25 @@
-# Dual-Publication Guide: Publishing Both Fast (Workshop/arXiv) and Full Archival Journal
+# Publication & Cost Guide
 
-> **Important Academic Rule:** You cannot submit the exact same archival paper to two archival journals at once (that violates dual-submission rules). **However**, Computer Science and AI have a standard, completely ethical **two-stage path** that lets you publish **both** a fast short paper and a complete archival journal paper legitimately:
+## 1. Does Publishing Cost Anything?
 
----
+**$0.00 end-to-end** if you choose Diamond Open Access venues standard in AI/ML research:
 
-## Stage 1 — Immediate Release: `arXiv` Preprint + Non-Archival Workshop (~Now)
+| Platform / Venue | Cost to Author | Cost to Reader | Notes |
+| :--- | :---: | :---: | :--- |
+| **Overleaf** (Free Plan) | **$0** | — | Compiles `manuscript/main.tex` + `manuscript/figures/*.pdf` directly into a camera-ready PDF. |
+| **arXiv** (`cs.AI` / `cs.CL`) | **$0** | **$0** | Permanent timestamped preprint. *(First-time `@gmail.com` submitters may need a free 1-click endorsement from an existing arXiv author.)* |
+| **Transactions on Machine Learning Research (*TMLR*)** | **$0** | **$0** | **Diamond Open Access**—no submission fee, no page charges, no open-access APCs. Rolling year-round review; explicitly welcomes diagnostic and negative findings. |
+| **Journal of Machine Learning Research (*JMLR*)** | **$0** | **$0** | Diamond Open Access ($0 fees). |
+| **Conference Workshops** (NeurIPS / ICLR / ICML) | **$0 to submit** | **$0** | Free to submit; only attending/presenting at the conference carries registration (~$50–$150 virtual/workshop pass, with financial-aid waivers available). |
 
-1. **Upload to Overleaf & Compile PDF:**
-   * Zip or upload `manuscript/main.tex` plus the `manuscript/figures/` folder to [Overleaf](https://www.overleaf.com).
-   * Compile with `pdfLaTeX` to verify the 6-page layout and vector PDF figures (`fig1_premise_expansion.pdf`, `fig2_causal_probing_bottleneck.pdf`, `fig3_lora_tipping_point.pdf`).
-2. **Post Timestamped Preprint on `arXiv`:**
-   * Primary category: **`cs.AI`** (Artificial Intelligence) or **`cs.CL`** (Computation and Language).
-   * Establishes immediate public priority on your **Re-Compression Bottleneck** and **Weight-Space Curiosity Capture** findings while keeping your code repo private until you choose to open-source it.
-3. **Submit to a *Non-Archival* Workshop:**
-   * Target NeurIPS / ICLR / ICML / EMNLP workshops on **Test-Time Compute**, **World Models**, **Small Language Models**, or **Epistemic Uncertainty**.
-   * **Why non-archival workshops matter:** Non-archival workshops peer-review and present your paper, **and explicitly allow you to submit an expanded version to a full archival journal afterward.**
+*(Avoid commercial APC journals like MDPI or Springer Open Choice unless funded—they charge $2,000–$3,500, whereas **arXiv + TMLR is $0** and carries higher ML prestige.)*
 
 ---
 
-## Stage 2 — Expanded Archival Journal Paper (*TMLR* / *Entropy* / *Minds and Machines*)
+## 2. Two-Stage Strategy to Publish Both Legitimately
 
-Once Stage 1 is posted, add at least **30%+ new empirical material** (standard academic threshold for extended journal versions, citing your Stage 1 workshop/preprint transparently):
-
-1. **Cross-Model & Scale Sweep:** Run the existing segregated modules on `Llama-3.2-3B-Instruct-4bit` and `Qwen2.5-7B-Instruct-4bit` (already supported by changing `--model` / config YAML) to test whether `7B` scale resolves the 3B re-compression bottleneck.
-2. **Expanded Benchmark (`N=100+` claims & `N=100` worlds across 3 random seeds):** Add confidence intervals (`mean ± std`).
-3. **Training-Data Cure Experiment (Closing the Loop!):** Take the Question Graphs generated in Module 1, distill them into frame-explicit training pairs (*"The Sun emits white light in space and appears yellow through Earth's atmosphere"*), fine-tune a clean LoRA adapter on *those* expanded pairs, and show that **curiosity-generated training data cures single-frame bias**.
-4. **Submit to *Transactions on Machine Learning Research (TMLR)*:**
-   * Rolling year-round submissions, double-blind peer review, explicit mandate to **accept rigorous negative findings and diagnostic studies** regardless of hype!
+1. **Stage 1 — Preprint + Non-Archival Workshop ($0 submission):**
+   * Compile `manuscript/main.tex` on Overleaf and post to **arXiv (`cs.AI`)**.
+   * Submit to a **non-archival** workshop (e.g., Test-Time Compute, World Models, or Small Language Models at NeurIPS/ICLR/ICML). Non-archival workshops explicitly allow subsequent journal publication.
+2. **Stage 2 — Extended Archival Journal Submission to *TMLR* ($0):**
+   * Add 30%+ extended experiments: (a) multi-model scaling (`Llama-3.2-3B` and `Qwen2.5-7B` to test whether parameter scale cures 3B re-compression loss), and (b) fine-tuning a clean model *on* question-expanded multi-frame training data (*"The Sun emits white light in space and appears yellow through Earth's atmosphere"*) to close the loop empirically.
