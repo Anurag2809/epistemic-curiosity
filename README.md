@@ -4,7 +4,7 @@
 
 **Author:** Shanmukha Anurag Sajja ([ORCID: 0009-0003-5822-8227](https://orcid.org/0009-0003-5822-8227))  
 **Paper (`v2` PDF):** [`manuscript/main.pdf`](manuscript/main.pdf) · **Markdown:** [`manuscript/MANUSCRIPT.md`](manuscript/MANUSCRIPT.md)  
-**Preprint (Master DOI):** https://doi.org/10.5281/zenodo.24663523
+**Preprint (Master DOI):** https://doi.org/10.5281/zenodo.24663523 · **`v2.0.0` DOI:** https://doi.org/10.5281/zenodo.24664576
 
 ---
 
