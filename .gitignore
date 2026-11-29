@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Model weights & local caches (never commit weights)
+*.safetensors
+*.gguf
+*.bin
+*.pth
+*.npz
+adapters/
+checkpoints/
+.hf_cache/
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,42 @@
+seed_axes:
+  - id: ontological_composition
+    name: Ontological & Physical Composition
+    prompt_hint: "Probe what the entity intrinsically emits, consists of, or physically is before external filtering."
+  - id: observer_reference_frame
+    name: Observer & Reference Frame
+    prompt_hint: "Probe where the observer is located, their motion/orientation, and any intervening atmosphere or medium."
+  - id: measurement_instrumentation
+    name: Measurement & Sensory Apparatus
+    prompt_hint: "Probe how the property is detected (human senses vs calibrated instruments, spectral bands, units)."
+  - id: environmental_coupling
+    name: Environmental Conditions & Coupling
+    prompt_hint: "Probe dependence on external pressure, temperature, gravity, vacuum, or surrounding fields."
+  - id: counterfactual_boundary
+    name: Counterfactual & Regime Boundaries
+    prompt_hint: "Probe specific extreme regimes or edge cases where the statement becomes false or inverts."
+  - id: scale_granularity
+    name: Scale & Granularity
+    prompt_hint: "Probe whether the claim holds identically across quantum, atomic, macroscopic, planetary, and cosmic scales."
+  - id: temporal_evolution
+    name: Temporal & Historical Evolution
+    prompt_hint: "Probe past historical shifts, diurnal/seasonal cycles, or long-horizon future evolution."
+  - id: abstraction_taxonomy
+    name: Taxonomic & Definitional Convention
+    prompt_hint: "Probe whether the claim reflects an invariant law of nature or a human convention, map rule, or classification vote."
+  - id: causal_mechanism
+    name: Underlying Causal Mechanism
+    prompt_hint: "Probe the exact mechanism generating the observed effect and what happens if that mechanism is removed."
+  - id: statistical_exceptions
+    name: Statistical Scope & Exceptions
+    prompt_hint: "Probe whether the statement is strictly universal or merely a common average with known counterexamples."
+  - id: linguistic_shorthand
+    name: Linguistic & Cultural Shorthand
+    prompt_hint: "Probe whether everyday language, metaphor, or folk tradition simplifies a more nuanced reality."
+  - id: epistemic_provenance
+    name: Epistemic Provenance
+    prompt_hint: "Probe how and when this claim originated and whether newer evidence revised it."
+
+emergent_axis_discovery:
+  enabled_by_default: true
+  min_cosine_distance: 0.28
+  max_emergent_axes_per_claim: 3

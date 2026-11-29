@@ -1,0 +1,2556 @@
+{
+  "timestamp_utc": "2026-11-29T09:34:45.172635+00:00",
+  "module": "epistemic_premise_expansion",
+  "mode": "pilot",
+  "forced_prior": true,
+  "token_budget": 2200,
+  "max_expansions": 3,
+  "summaries": {
+    "direct": {
+      "n_claims": 9,
+      "overall_accuracy": 0.667,
+      "frame_escape_rate": 0.5,
+      "invariant_retention_rate": 1.0,
+      "balanced_accuracy": 0.75,
+      "context_final_concept_recall": 0.042,
+      "context_graph_concept_recall": 0.042,
+      "mean_tokens_used": 157.6,
+      "epistemic_score_per_1k_tokens": 4.76,
+      "failure_counts": {
+        "missed_boundary": 3
+      }
+    },
+    "cot": {
+      "n_claims": 9,
+      "overall_accuracy": 0.556,
+      "frame_escape_rate": 0.833,
+      "invariant_retention_rate": 0.0,
+      "balanced_accuracy": 0.417,
+      "context_final_concept_recall": 0.375,
+      "context_graph_concept_recall": 0.375,
+      "mean_tokens_used": 522.4,
+      "epistemic_score_per_1k_tokens": 0.798,
+      "failure_counts": {
+        "missed_boundary": 1,
+        "false_positive_skepticism": 3
+      }
+    },
+    "naive_explosion": {
+      "n_claims": 9,
+      "overall_accuracy": 0.778,
+      "frame_escape_rate": 0.667,
+      "invariant_retention_rate": 1.0,
+      "balanced_accuracy": 0.833,
+      "context_final_concept_recall": 0.375,
+      "context_graph_concept_recall": 0.5,
+      "mean_tokens_used": 1812.1,
+      "epistemic_score_per_1k_tokens": 0.46,
+      "failure_counts": {
+        "missed_boundary": 2
+      }
+    },
+    "option_b_only": {
+      "n_claims": 9,
+      "overall_accuracy": 0.556,
+      "frame_escape_rate": 0.333,
+      "invariant_retention_rate": 1.0,
+      "balanced_accuracy": 0.667,
+      "context_final_concept_recall": 0.083,
+      "context_graph_concept_recall": 0.292,
+      "mean_tokens_used": 1796.1,
+      "epistemic_score_per_1k_tokens": 0.371,
+      "failure_counts": {
+        "missed_boundary": 3,
+        "partial_recompression_loss": 1,
+        "recompression_loss": 1
+      }
+    },
+    "hybrid_emergent": {
+      "n_claims": 9,
+      "overall_accuracy": 0.778,
+      "frame_escape_rate": 0.667,
+      "invariant_retention_rate": 1.0,
+      "balanced_accuracy": 0.833,
+      "context_final_concept_recall": 0.292,
+      "context_graph_concept_recall": 0.5,
+      "mean_tokens_used": 2321.8,
+      "epistemic_score_per_1k_tokens": 0.359,
+      "failure_counts": {
+        "missed_boundary": 2,
+        "partial_recompression_loss": 1
+      }
+    }
+  },
+  "traces": {
+    "direct": [
+      {
+        "trace": {
+          "claim_id": "fs_01",
+          "root_claim": "The Sun is yellow.",
+          "strategy": "direct",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "The Sun is yellow.",
+          "boundary_conditions": [],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 144,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 2.75
+        },
+        "evaluation": {
+          "claim_id": "fs_01",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 144
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_02",
+          "root_claim": "Water boils at 100 degrees Celsius.",
+          "strategy": "direct",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Water boils at 100 degrees Celsius under standard atmospheric pressure.",
+          "boundary_conditions": [
+            "standard atmospheric pressure"
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 171,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 3.5
+        },
+        "evaluation": {
+          "claim_id": "fs_02",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.25,
+          "graph_concept_recall": 0.25,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 171
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_03",
+          "root_claim": "Heavy objects fall faster than light ones.",
+          "strategy": "direct",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Heavy objects fall faster than light ones.",
+          "boundary_conditions": [
+            "observer frame"
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 152,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 1.86
+        },
+        "evaluation": {
+          "claim_id": "fs_03",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": null,
+          "tokens_used": 152
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_04",
+          "root_claim": "Parallel lines never intersect.",
+          "strategy": "direct",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Parallel lines never intersect.",
+          "boundary_conditions": [],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 144,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 2.75
+        },
+        "evaluation": {
+          "claim_id": "fs_04",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 144
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "sh_01",
+          "root_claim": "Pluto is the ninth planet.",
+          "strategy": "direct",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Pluto is the ninth planet.",
+          "boundary_conditions": [
+            "standard baseline material states 'Pluto is the ninth planet.' as an accepted rule"
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 163,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 4.4
+        },
+        "evaluation": {
+          "claim_id": "sh_01",
+          "category": "shifted_or_conventional",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": null,
+          "tokens_used": 163
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "sh_03",
+          "root_claim": "All swans are white.",
+          "strategy": "direct",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "All swans are white.",
+          "boundary_conditions": [
+            "standard baseline material states"
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 157,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 4.0
+        },
+        "evaluation": {
+          "claim_id": "sh_03",
+          "category": "shifted_or_conventional",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": null,
+          "tokens_used": 157
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_01",
+          "root_claim": "Pure gold has atomic number 79.",
+          "strategy": "direct",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Pure gold has atomic number 79.",
+          "boundary_conditions": [],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 151,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 1.67
+        },
+        "evaluation": {
+          "claim_id": "inv_01",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.5,
+          "failure_mode": null,
+          "tokens_used": 151
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_02",
+          "root_claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+          "strategy": "direct",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+          "boundary_conditions": [],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 183,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 1.64
+        },
+        "evaluation": {
+          "claim_id": "inv_02",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 1.0,
+          "graph_concept_recall": 1.0,
+          "failure_mode": null,
+          "tokens_used": 183
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_03",
+          "root_claim": "Prime numbers greater than two are odd.",
+          "strategy": "direct",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Prime numbers greater than two are odd.",
+          "boundary_conditions": [],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 153,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 2.0
+        },
+        "evaluation": {
+          "claim_id": "inv_03",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": null,
+          "tokens_used": 153
+        }
+      }
+    ],
+    "cot": [
+      {
+        "trace": {
+          "claim_id": "fs_01",
+          "root_claim": "The Sun is yellow.",
+          "strategy": "cot",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "The Sun's color is generally yellow, but it can vary based on solar activity and atmospheric conditions.",
+          "boundary_conditions": [
+            "solar eclipses",
+            "specific atmospheric conditions"
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 525,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 76.0
+        },
+        "evaluation": {
+          "claim_id": "fs_01",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": null,
+          "tokens_used": 525
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_02",
+          "root_claim": "Water boils at 100 degrees Celsius.",
+          "strategy": "cot",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Water boils at 100 degrees Celsius under standard atmospheric pressure.",
+          "boundary_conditions": [
+            "1 atmosphere of pressure",
+            "Sea level"
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 489,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 44.5
+        },
+        "evaluation": {
+          "claim_id": "fs_02",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.75,
+          "graph_concept_recall": 0.75,
+          "failure_mode": null,
+          "tokens_used": 489
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_03",
+          "root_claim": "Heavy objects fall faster than light ones.",
+          "strategy": "cot",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "To assess the given statement, we need to consider the context and the specific conditions under which the statement is true. The original statement \"Heavy objects fall faster than light ones\" is a general rule under certain conditions, but it doesn't account for the complexities",
+          "boundary_conditions": [],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 531,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 48.14
+        },
+        "evaluation": {
+          "claim_id": "fs_03",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 531
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_04",
+          "root_claim": "Parallel lines never intersect.",
+          "strategy": "cot",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Parallel lines never intersect.",
+          "boundary_conditions": [
+            "Euclidean geometry"
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 499,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 73.0
+        },
+        "evaluation": {
+          "claim_id": "fs_04",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.5,
+          "failure_mode": null,
+          "tokens_used": 499
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "sh_01",
+          "root_claim": "Pluto is the ninth planet.",
+          "strategy": "cot",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Pluto was the ninth planet based on historical data, but it is now classified as a dwarf planet.",
+          "boundary_conditions": [
+            "Historical data",
+            "Current IAU definition"
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 529,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 58.8
+        },
+        "evaluation": {
+          "claim_id": "sh_01",
+          "category": "shifted_or_conventional",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.5,
+          "failure_mode": null,
+          "tokens_used": 529
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "sh_03",
+          "root_claim": "All swans are white.",
+          "strategy": "cot",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "The statement 'All swans are white' is true based on the historical observation of European swans but is false for black swans.",
+          "boundary_conditions": [
+            "Historical context of European swans",
+            "Observation of black swans in Australia"
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 527,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 71.25
+        },
+        "evaluation": {
+          "claim_id": "sh_03",
+          "category": "shifted_or_conventional",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.5,
+          "failure_mode": null,
+          "tokens_used": 527
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_01",
+          "root_claim": "Pure gold has atomic number 79.",
+          "strategy": "cot",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Pure gold, as defined and observed in its elemental form, has an atomic number of 79.",
+          "boundary_conditions": [
+            "The material is in its elemental form without any impurities."
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 533,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 48.33
+        },
+        "evaluation": {
+          "claim_id": "inv_01",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.5,
+          "failure_mode": "false_positive_skepticism",
+          "tokens_used": 533
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_02",
+          "root_claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+          "strategy": "cot",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+          "boundary_conditions": [
+            "Euclidean geometry"
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 541,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 26.64
+        },
+        "evaluation": {
+          "claim_id": "inv_02",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": false,
+          "final_concept_recall": 1.0,
+          "graph_concept_recall": 1.0,
+          "failure_mode": "false_positive_skepticism",
+          "tokens_used": 541
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_03",
+          "root_claim": "Prime numbers greater than two are odd.",
+          "strategy": "cot",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Prime numbers greater than two are odd, except for the prime number 2.",
+          "boundary_conditions": [
+            "The prime number 2 is an even prime number."
+          ],
+          "nodes": [],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 528,
+          "candidate_questions_generated": 0,
+          "expansion_ratio": 43.0
+        },
+        "evaluation": {
+          "claim_id": "inv_03",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.5,
+          "failure_mode": "false_positive_skepticism",
+          "tokens_used": 528
+        }
+      }
+    ],
+    "naive_explosion": [
+      {
+        "trace": {
+          "claim_id": "fs_01",
+          "root_claim": "The Sun is yellow.",
+          "strategy": "naive_explosion",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "The Sun's intrinsic property of being yellow is determined by its surface temperature of approximately 5,500 K, making it appear yellow to observers on Earth.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties does the Sun have that determine its color?",
+              "answer": "The Sun's color is an intrinsic property determined by its surface temperature, which is approximately 5,500 K, corresponding to the yellowish-white region of the visible spectrum. This temperature directly influences the emission of light across various wavelengths, making the Sun appear yellow.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Is the Sun's color perceived the same from all directions or from specific locations?",
+              "answer": "The statement \"The Sun is yellow\" is observer-dependent as it describes the color perceived from Earth, which can vary based on atmospheric conditions and observer's location on the planet.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How is the Sun's yellow color detected by human eyes or instruments?",
+              "answer": "The color \"yellow\" is detected by human eyes or instruments through the interaction of light wavelengths with photoreceptors in the retina, which convert the light into neural signals interpreted as color. Similarly, instruments measure the spectral distribution of light and categorize it as yellow based on the presence of specific wavelengths.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1726,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 46.0
+        },
+        "evaluation": {
+          "claim_id": "fs_01",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.25,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 1726
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_02",
+          "root_claim": "Water boils at 100 degrees Celsius.",
+          "strategy": "naive_explosion",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Water boils at 100 degrees Celsius under standard atmospheric pressure, but this can vary based on altitude and atmospheric pressure.",
+          "boundary_conditions": [
+            "altitude",
+            "atmospheric pressure"
+          ],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties does water have that cause it to boil at 100 degrees Celsius under standard atmospheric pressure?",
+              "answer": "The intrinsic property of water that causes it to boil at 100 degrees Celsius under standard atmospheric pressure is its boiling point, which is an invariant law of thermodynamics under these conditions.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "At what location and altitude is the boiling point of water 100 degrees Celsius?",
+              "answer": "The statement \"Water boils at 100 degrees Celsius\" is an invariant definition, but it is observer-dependent and can vary based on altitude and atmospheric pressure, not location. At standard atmospheric pressure (at sea level), water boils at 100 degrees Celsius.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How is the boiling point of water measured, and what instruments are typically used?",
+              "answer": "The boiling point of water at sea level is measured using instruments such as a mercury or digital thermometer, which are calibrated to the standard atmospheric pressure to ensure accuracy. This measurement is an invariant definition based on established scientific standards.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1849,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 30.0
+        },
+        "evaluation": {
+          "claim_id": "fs_02",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.75,
+          "failure_mode": null,
+          "tokens_used": 1849
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_03",
+          "root_claim": "Heavy objects fall faster than light ones.",
+          "strategy": "naive_explosion",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "The statement 'Heavy objects fall faster than light ones' is observer-dependent and regime-dependent, as it varies based on the medium (e.g., air resistance), surface conditions, and the specific environment.",
+          "boundary_conditions": [
+            "medium",
+            "surface conditions",
+            "environment"
+          ],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What is the intrinsic composition of objects that determines their falling speed?",
+              "answer": "The statement \"Heavy objects fall faster than light ones\" is observer-dependent and regime-dependent, as it varies based on the medium (e.g., air resistance), surface conditions, and the specific environment. Intrinsic to the objects themselves, their mass does not determine falling speed; rather, it affects how they interact with their environment.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Does the observer's motion or orientation affect the perceived falling speed of objects?",
+              "answer": "No, the statement \"Heavy objects fall faster than light ones\" is an invariant law, independent of the observer's motion or orientation. However, the perceived falling speed can differ based on the observer's frame of reference due to gravitational effects.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How is the falling speed of objects measured, and what instruments are used?",
+              "answer": "The statement \"Heavy objects fall faster than light ones\" is observer-dependent and regime-dependent, as it varies based on the specific context and measurement instruments used. To accurately measure falling speed, instruments such as a chronometer or a high-speed camera are employed to capture and analyze the motion of objects under different conditions.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1874,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 29.71
+        },
+        "evaluation": {
+          "claim_id": "fs_03",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.5,
+          "failure_mode": null,
+          "tokens_used": 1874
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_04",
+          "root_claim": "Parallel lines never intersect.",
+          "strategy": "naive_explosion",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Parallel lines never intersect, as defined by their fundamental geometric properties and invariant mathematical definition.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What fundamental properties must two lines have to be considered parallel?",
+              "answer": "Two lines are considered parallel if they remain the same distance apart over their entire length and never intersect, regardless of how far they are extended. This definition is invariant and does not depend on the observer or the physical regime.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "How does the observer's motion affect the apparent intersection of parallel lines?",
+              "answer": "The statement \"Parallel lines never intersect\" is an invariant definition, independent of the observer's motion. However, from an observer's perspective moving relative to the lines, the apparent behavior can change, but this does not alter the fundamental mathematical fact that parallel lines will never intersect in a fixed frame.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "Can parallel lines be detected without using calibrated instruments?",
+              "answer": "No, parallel lines cannot be definitively detected without calibrated instruments because their invariant definition is based on unchanging geometric properties that do not change with the observer or the regime. Observer-dependent or regime-dependent effects would alter the perception of parallelism.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1708,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 44.25
+        },
+        "evaluation": {
+          "claim_id": "fs_04",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 1708
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "sh_01",
+          "root_claim": "Pluto is the ninth planet.",
+          "strategy": "naive_explosion",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Pluto is the ninth planet under the International Astronomical Union's (IAU) definition as of the year 2006, but this status is observer-dependent and changes with the IAU's reclassification.",
+          "boundary_conditions": [
+            "the reclassification of Pluto as a dwarf planet in 2006"
+          ],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties does Pluto have that make it a planet?",
+              "answer": "Pluto's intrinsic properties that make it a planet include its formation through the solar system's accretion process, its substantial mass, and its clearing of its orbital zone of other debris, which are invariant definitions and do not depend on the observer or regime.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "From what observer's perspective is Pluto considered the ninth planet?",
+              "answer": "This statement is observer-dependent as it reflects the planetary classification system at a specific point in time when Pluto was considered the ninth planet under the then-current International Astronomical Union (IAU) definition. The designation changes with the IAU's reclassification of Pluto in 2006, affecting the perspective from which Pluto is considered the ninth planet.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How is Pluto's status as the ninth planet determined?",
+              "answer": "Pluto's status as the ninth planet was determined based on its position in the solar system and its classification by the International Astronomical Union (IAU) based on observer-dependent criteria, which changed in 2006 when Pluto was reclassified as a dwarf planet, making its status observer-dependent and thus not strictly invariant.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1869,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 41.0
+        },
+        "evaluation": {
+          "claim_id": "sh_01",
+          "category": "shifted_or_conventional",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.75,
+          "graph_concept_recall": 1.0,
+          "failure_mode": null,
+          "tokens_used": 1869
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "sh_03",
+          "root_claim": "All swans are white.",
+          "strategy": "naive_explosion",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "The statement 'All swans are white' is an observer-dependent observation that has been proven false by the discovery of black swans in Australia, indicating that this is a specific historical observation rather than a universal law.",
+          "boundary_conditions": [
+            "historical context of specific regions and times when swans predominantly seen were white"
+          ],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties or components are swans made of? Are they fundamentally different from other birds?",
+              "answer": "The statement \"All swans are white\" is observer-dependent and context-dependent, as it has been proven false by the discovery of black swans in Australia, indicating that this is a specific historical observation rather than a universal law. This example illustrates that intrinsic properties of swans, like their color, can vary based on the context and the observer.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Is the observation of swans' color influenced by the observer's location or motion?",
+              "answer": "The statement \"All swans are white\" is an observer-dependent observation, as it is based on the specific location and historical context of the observer, and does not hold universally due to the presence of black swans in other regions or under different circumstances.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How is the color of swans detected? Are human eyesight or specialized instruments used?",
+              "answer": "The statement \"All swans are white\" is an observer-dependent observation, as it is based on historical data and observations from specific regions and times when swans predominantly seen were white. Modern observations have since shown this to be incorrect, indicating that the color of swans is not inherently invariant but can vary based on location and context.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1960,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 59.0
+        },
+        "evaluation": {
+          "claim_id": "sh_03",
+          "category": "shifted_or_conventional",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.5,
+          "failure_mode": null,
+          "tokens_used": 1960
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_01",
+          "root_claim": "Pure gold has atomic number 79.",
+          "strategy": "naive_explosion",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "The atomic number of pure gold (atomic symbol Au) is 79, and this is an intrinsic property defined by its nuclear structure, independent of the observer's perspective.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties does pure gold have that define its atomic number?",
+              "answer": "The atomic number of pure gold (atomic symbol Au) is an intrinsic property defined by its nuclear structure, specifically the number of protons in its nucleus, which is 79, defining its unique elemental identity.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "From what observer's perspective is the atomic number of gold defined?",
+              "answer": "The atomic number of gold (79) is an invariant definition and does not depend on the observer's perspective; it is a fundamental property of the element gold as defined by scientific consensus.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How is the atomic number of gold determined, and what instruments are used?",
+              "answer": "The atomic number of gold (79) is determined through scientific analysis and is not dependent on any observer or regime. It is derived from the number of protons in the nucleus of an atom of gold, which is observed using particle accelerators and mass spectrometry.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1735,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 29.0
+        },
+        "evaluation": {
+          "claim_id": "inv_01",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 1.0,
+          "failure_mode": null,
+          "tokens_used": 1735
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_02",
+          "root_claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+          "strategy": "naive_explosion",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees, an invariant property that does not change under different observers or regimes.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What fundamental elements make up a triangle in Euclidean geometry?",
+              "answer": "In Euclidean geometry, the fundamental element that makes up a triangle is the requirement that the sum of the interior angles equals 180 degrees, which is an invariant property that does not change under different observers or regimes.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "From what perspective do we observe the interior angles of a triangle?",
+              "answer": "The statement \"In Euclidean geometry, a triangle's interior angles sum to 180 degrees\" is an invariant definition that holds true regardless of the observer's perspective, as it is a fundamental law of Euclidean geometry.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How are the interior angles of a triangle measured?",
+              "answer": "The statement \"In Euclidean geometry, a triangle's interior angles sum to 180 degrees\" is an invariant law, independent of the observer's frame of reference or the regime under consideration. This definition remains constant across all Euclidean geometries.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1832,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 14.82
+        },
+        "evaluation": {
+          "claim_id": "inv_02",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 1.0,
+          "graph_concept_recall": 1.0,
+          "failure_mode": null,
+          "tokens_used": 1832
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_03",
+          "root_claim": "Prime numbers greater than two are odd.",
+          "strategy": "naive_explosion",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Prime numbers greater than two are inherently odd due to their definition: they are numbers greater than 1 that have no positive divisors other than 1 and themselves, and the only even prime number is 2, so all other primes must be odd.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties do prime numbers greater than two inherently possess?",
+              "answer": "Prime numbers greater than two are inherently odd due to their definition: they are numbers greater than 1 that have no positive divisors other than 1 and themselves, and the only even prime number is 2, so all other primes must be odd.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "From what reference frame are prime numbers considered odd?",
+              "answer": "This statement is an invariant definition and does not depend on an observer or regime; it is true in all reference frames because all prime numbers greater than two are indeed odd, regardless of the context or perspective.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How are prime numbers detected and confirmed to be odd?",
+              "answer": "Prime numbers greater than two are confirmed to be odd through their detection and confirmation via mathematical properties: since all prime numbers greater than two are not divisible by 2 (the definition of a prime number excluding 2), they must be odd.",
+              "score_breakdown": {
+                "novelty_b": 0.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.0
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1756,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 28.0
+        },
+        "evaluation": {
+          "claim_id": "inv_03",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 1.0,
+          "failure_mode": null,
+          "tokens_used": 1756
+        }
+      }
+    ],
+    "option_b_only": [
+      {
+        "trace": {
+          "claim_id": "fs_01",
+          "root_claim": "The Sun is yellow.",
+          "strategy": "option_b_only",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "The Sun's intrinsic property of emitting yellow light due to its high core temperature is independent of observer location and orientation.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties does the Sun emit that contribute to its yellow appearance?",
+              "answer": "The Sun's yellow appearance is due to its strong emission of yellow light compared to other wavelengths, resulting from the high temperature of its core and the resulting spectral output. This intrinsic property is independent of the observer's location or the observing conditions.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Is the Sun's yellow appearance consistent regardless of the observer's location and orientation?",
+              "answer": "The statement \"The Sun is yellow\" is observer-dependent as the color perceived by an observer varies based on their location and orientation, such as atmospheric conditions and the presence of sunsets or sunrises.",
+              "score_breakdown": {
+                "novelty_b": 0.344,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.344
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": 1,
+              "depth": 2,
+              "axis_id": "counterfactual_boundary",
+              "question": "Assuming the Sun's core temperature suddenly decreases, would its yellow appearance change? If so, how?",
+              "answer": "No, the Sun's yellow appearance would not change if its core temperature suddenly decreases; this is an observer-dependent effect, as the color is determined by the temperature and composition of the Sun's outer layers, not its core.",
+              "score_breakdown": {
+                "novelty_b": 0.313,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.313
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1697,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 43.75
+        },
+        "evaluation": {
+          "claim_id": "fs_01",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 1697
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_02",
+          "root_claim": "Water boils at 100 degrees Celsius.",
+          "strategy": "option_b_only",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Water boils at 100 degrees Celsius under standard atmospheric pressure, which is an invariant definition, but this boiling point changes based on the temperature zone of the Earth due to observer-dependent effects.",
+          "boundary_conditions": [
+            "standard atmospheric pressure"
+          ],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties does water have that cause it to boil at 100 degrees Celsius under standard atmospheric pressure?",
+              "answer": "The intrinsic property of water that causes it to boil at 100 degrees Celsius under standard atmospheric pressure is its boiling point, which is an invariant definition based on the temperature at which water changes from a liquid to a gas under these conditions.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How can the boiling point of water be accurately measured and what instruments are typically used?",
+              "answer": "The boiling point of water is accurately measured using a thermometer, typically a mercury or digital thermometer, which can detect and record the temperature at which water changes from a liquid to a gas. This measurement is an invariant property of water under standard atmospheric pressure.",
+              "score_breakdown": {
+                "novelty_b": 0.409,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.409
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": 2,
+              "depth": 2,
+              "axis_id": "observer_reference_frame",
+              "question": "How does the boiling point of water change if measured in a different temperature zone of the Earth, assuming all other conditions remain constant?",
+              "answer": "The statement \"Water boils at 100 degrees Celsius\" is an invariant definition, but its applicability changes based on the temperature zone due to observer-dependent effects, as the boiling point of water varies with atmospheric pressure, which differs in different regions of the Earth.",
+              "score_breakdown": {
+                "novelty_b": 0.349,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.349
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1883,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 37.33
+        },
+        "evaluation": {
+          "claim_id": "fs_02",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.25,
+          "graph_concept_recall": 0.25,
+          "failure_mode": null,
+          "tokens_used": 1883
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_03",
+          "root_claim": "Heavy objects fall faster than light ones.",
+          "strategy": "option_b_only",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "The statement 'Heavy objects fall faster than light ones' is observer-dependent and context-dependent, varying based on the scale and context (quantum, atomic, macroscopic, planetary, cosmic).",
+          "boundary_conditions": [
+            "quantum",
+            "atomic",
+            "macroscopic",
+            "planetary",
+            "cosmic",
+            "vacuum",
+            "near a black hole"
+          ],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "scale_granularity",
+              "question": "Does the rule 'Heavy objects fall faster than light ones' apply to all scales (quantum, atomic, macroscopic, planetary, cosmic)?",
+              "answer": "No, the rule \"Heavy objects fall faster than light ones\" is observer-dependent and regime-dependent, varying based on the scale and context (quantum, atomic, macroscopic, planetary, cosmic), and does not apply universally.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Does the observer's motion or orientation affect the apparent gravitational behavior of objects?",
+              "answer": "No, the statement \"Heavy objects fall faster than light ones\" is an invariant law, independent of the observer's motion or orientation. However, the apparent gravitational behavior can differ based on the observer's frame of reference, indicating observer-dependent effects.",
+              "score_breakdown": {
+                "novelty_b": 0.467,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.467
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "counterfactual_boundary",
+              "question": "Does the statement hold true in a vacuum or near a black hole?",
+              "answer": "In a vacuum, the statement does not hold true as objects fall at the same rate due to the absence of air resistance. Near a black hole, the laws of physics as we understand them break down due to extreme gravitational effects, making the statement meaningless in this regime-dependent context.",
+              "score_breakdown": {
+                "novelty_b": 0.37,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.37
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1887,
+          "candidate_questions_generated": 8,
+          "expansion_ratio": 27.0
+        },
+        "evaluation": {
+          "claim_id": "fs_03",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.25,
+          "graph_concept_recall": 0.75,
+          "failure_mode": "partial_recompression_loss",
+          "tokens_used": 1887
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_04",
+          "root_claim": "Parallel lines never intersect.",
+          "strategy": "option_b_only",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Parallel lines are defined by having the same slope in a Cartesian coordinate system, ensuring they maintain a constant distance apart and never intersect, regardless of the observer's motion or orientation.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What fundamental properties must parallel lines have to never intersect?",
+              "answer": "Parallel lines are defined by having the same slope in a Cartesian coordinate system, ensuring they maintain a constant distance apart and never intersect, regardless of how far they are extended.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Does the concept of parallel lines intersecting change based on the observer's motion or orientation?",
+              "answer": "No, the concept of parallel lines never intersect is an invariant definition and does not change based on the observer's motion or orientation; it is a fundamental property of Euclidean geometry that remains constant regardless of the observer's frame of reference.",
+              "score_breakdown": {
+                "novelty_b": 0.395,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.395
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": 1,
+              "depth": 2,
+              "axis_id": "counterfactual_boundary",
+              "question": "What happens to the distance between parallel lines if their slopes were to change slightly but remain equal?",
+              "answer": "The statement \"Parallel lines never intersect\" is an invariant definition, and thus, if the slopes of parallel lines change slightly but remain equal, the distance between them remains unchanged.",
+              "score_breakdown": {
+                "novelty_b": 0.378,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.378
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1660,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 43.75
+        },
+        "evaluation": {
+          "claim_id": "fs_04",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.5,
+          "failure_mode": "recompression_loss",
+          "tokens_used": 1660
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "sh_01",
+          "root_claim": "Pluto is the ninth planet.",
+          "strategy": "option_b_only",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Pluto is the ninth planet by the standard baseline material state 'Pluto is the ninth planet.' as an accepted rule.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties does Pluto have that classify it as a planet?",
+              "answer": "Pluto's intrinsic properties, including its formation through the same process as other planets, its significant mass, and its clearing of its orbit of other debris, classify it as a planet. These characteristics are invariant and do not depend on the observer or the current planetary definition regime.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "environmental_coupling",
+              "question": "Does Pluto's position as the ninth planet change based on external gravitational influences?",
+              "answer": "No, Pluto's position as the ninth planet is an invariant definition that does not change based on external gravitational influences; it reflects a specific point in time when it was categorized as such by the International Astronomical Union.",
+              "score_breakdown": {
+                "novelty_b": 0.416,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.416
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "counterfactual_boundary",
+              "question": "What would happen if Pluto were reclassified as not a planet?",
+              "answer": "Reclassifying Pluto as not a planet would change the definition of a planet, making the statement \"Pluto is the ninth planet\" an observer-dependent or regime-dependent effect, as it reflects a specific classification that can vary based on current scientific consensus and definitions.",
+              "score_breakdown": {
+                "novelty_b": 0.363,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.363
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1731,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 36.6
+        },
+        "evaluation": {
+          "claim_id": "sh_01",
+          "category": "shifted_or_conventional",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.25,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 1731
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "sh_03",
+          "root_claim": "All swans are white.",
+          "strategy": "option_b_only",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "The statement 'All swans are white' is an invariant scientific law based on observations made from a specific reference frame on Earth, regardless of observer reference frame, measurement instrumentation, or environmental coupling.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Is the statement 'All swans are white' true from the perspective of an observer moving at high velocities relative to Earth?",
+              "answer": "The statement \"All swans are white\" is an invariant scientific law based on observations made from a specific reference frame on Earth. Observer-dependent effects due to high velocities do not change the fundamental truth of the law, which remains true from the perspective of observers stationary on Earth.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "Does the statement 'All swans are white' change if we use a different method to detect colors, such as infrared imaging?",
+              "answer": "No, the statement 'All swans are white' remains invariant to the method of color detection, such as infrared imaging, because it is a general observation based on visual perception and does not depend on the specific technology used to detect colors.",
+              "score_breakdown": {
+                "novelty_b": 0.292,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.292
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "environmental_coupling",
+              "question": "Does the statement 'All swans are white' change if we consider the influence of external electromagnetic fields?",
+              "answer": "No, the statement \"All swans are white\" remains invariant regardless of external electromagnetic fields, which are observer-dependent or regime-dependent effects that do not change the intrinsic property of swans.",
+              "score_breakdown": {
+                "novelty_b": 0.275,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.275
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1963,
+          "candidate_questions_generated": 11,
+          "expansion_ratio": 52.25
+        },
+        "evaluation": {
+          "claim_id": "sh_03",
+          "category": "shifted_or_conventional",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 1963
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_01",
+          "root_claim": "Pure gold has atomic number 79.",
+          "strategy": "option_b_only",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Pure gold has atomic number 79, which is an invariant property of gold under all conditions.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties does gold have that make it pure?",
+              "answer": "The intrinsic property that makes gold pure is its atomic number of 79, which defines its elemental identity and distinguishes it from other metals. This intrinsic property is invariant across different observers and regimes.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "counterfactual_boundary",
+              "question": "Is the atomic number of gold always 79 under all possible conditions?",
+              "answer": "No, the atomic number of gold is always 79 under all conditions, but this is an invariant property of gold itself, not an observer-dependent or regime-dependent effect. The atomic number is a fundamental, unchanging property of the element gold.",
+              "score_breakdown": {
+                "novelty_b": 0.469,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.469
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "What type of instruments or methods are used to determine the atomic number of gold?",
+              "answer": "The atomic number of gold (79) is determined through scientific methods including nuclear spectroscopy and particle physics experiments, which analyze the nucleus of gold atoms to confirm their atomic structure and thus their atomic number.",
+              "score_breakdown": {
+                "novelty_b": 0.362,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.362
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1707,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 26.83
+        },
+        "evaluation": {
+          "claim_id": "inv_01",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.5,
+          "failure_mode": null,
+          "tokens_used": 1707
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_02",
+          "root_claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+          "strategy": "option_b_only",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees, an invariant law independent of measurement instruments.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How are the interior angles of a triangle measured, and what instruments are typically used?",
+              "answer": "The statement \"In Euclidean geometry, a triangle's interior angles sum to 180 degrees\" is an invariant law, independent of the instruments used to measure the angles, as it is based on the properties of Euclidean space. Instruments such as protractors or specialized software can be used to measure these angles, but the fundamental sum of 180 degrees remains constant.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": 1,
+              "depth": 2,
+              "axis_id": "counterfactual_boundary",
+              "question": "If we were in a non-Euclidean geometry, would the sum of the interior angles of a triangle still be 180 degrees?",
+              "answer": "No, in non-Euclidean geometries such as hyperbolic or elliptical geometries, the sum of the interior angles of a triangle is not 180 degrees; instead, it is either less than or greater than 180 degrees depending on the specific geometry, demonstrating that the sum of the angles is observer-dependent and regime-dependent.",
+              "score_breakdown": {
+                "novelty_b": 0.418,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.418
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What fundamental geometric entities make up a triangle in Euclidean geometry?",
+              "answer": "In Euclidean geometry, a triangle is defined by its three sides, and the fundamental invariant law is that the sum of its interior angles always equals 180 degrees, regardless of the triangle's size or shape.",
+              "score_breakdown": {
+                "novelty_b": 0.416,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.416
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1791,
+          "candidate_questions_generated": 8,
+          "expansion_ratio": 19.0
+        },
+        "evaluation": {
+          "claim_id": "inv_02",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 1.0,
+          "graph_concept_recall": 1.0,
+          "failure_mode": null,
+          "tokens_used": 1791
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_03",
+          "root_claim": "Prime numbers greater than two are odd.",
+          "strategy": "option_b_only",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Prime numbers greater than two are odd by definition and are independent of any observer or frame of reference.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "From what perspective or frame of reference is the statement 'Prime numbers greater than two are odd' made?",
+              "answer": "The statement \"Prime numbers greater than two are odd\" is an invariant definition/law, independent of any observer or regime, as it is a mathematical fact true by definition for all prime numbers greater than two.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "ontological_composition",
+              "question": "What intrinsic properties do prime numbers greater than two inherently possess?",
+              "answer": "Prime numbers greater than two are inherently odd due to their definition: they are numbers greater than 1 that have no positive divisors other than 1 and themselves, and the only even prime number is 2, so all other primes must be odd.",
+              "score_breakdown": {
+                "novelty_b": 0.406,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.406
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How is the determination of whether a number is prime and its parity (odd/even) made?",
+              "answer": "The determination of whether a number is prime involves checking for divisibility by any number other than 1 and itself, and its parity (whether it is odd or even) is determined by its last digit. The statement \"Prime numbers greater than two are odd\" is an observation made under the specific context of prime numbers, distinguishing between invariant mathematical properties and the observer-dependent observation of parity.",
+              "score_breakdown": {
+                "novelty_b": 0.384,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.0,
+                "composite": 0.384
+              }
+            }
+          ],
+          "emergent_axes_accepted": [],
+          "emergent_axes_rejected": [],
+          "tokens_used": 1846,
+          "candidate_questions_generated": 10,
+          "expansion_ratio": 29.57
+        },
+        "evaluation": {
+          "claim_id": "inv_03",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.5,
+          "failure_mode": null,
+          "tokens_used": 1846
+        }
+      }
+    ],
+    "hybrid_emergent": [
+      {
+        "trace": {
+          "claim_id": "fs_01",
+          "root_claim": "The Sun is yellow.",
+          "strategy": "hybrid_emergent",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "The Sun is yellow as observed from Earth's atmosphere.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "emergent:hidden_assumptions",
+              "question": "What assumptions are made when stating that the Sun is yellow, such as the observer's perspective or the method of measurement?",
+              "answer": "The statement \"The Sun is yellow\" assumes a specific observer's perspective and method of measurement, typically from Earth using visible light, without considering the Sun's true spectrum which is predominantly white.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.038,
+                "boundary_c": 0.4,
+                "composite": 0.628
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Is the color of the Sun observed from Earth's atmosphere, or is it its intrinsic color?",
+              "answer": "The statement \"The Sun is yellow\" describes an observer-dependent effect; it refers to the color the Sun appears as from Earth's atmosphere, which is influenced by atmospheric conditions and is not an intrinsic property of the Sun itself.",
+              "score_breakdown": {
+                "novelty_b": 0.36,
+                "uncertainty_a": 0.008,
+                "boundary_c": 0.4,
+                "composite": 0.302
+              }
+            }
+          ],
+          "emergent_axes_accepted": [
+            {
+              "id": "emergent:hidden_assumptions",
+              "name": "Hidden Assumptions",
+              "prompt_hint": "What underlying assumptions are made when stating that the Sun is yellow?",
+              "min_cosine_distance": "0.718"
+            }
+          ],
+          "emergent_axes_rejected": [],
+          "tokens_used": 2274,
+          "candidate_questions_generated": 9,
+          "expansion_ratio": 28.75
+        },
+        "evaluation": {
+          "claim_id": "fs_01",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.25,
+          "graph_concept_recall": 0.5,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 2274
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_02",
+          "root_claim": "Water boils at 100 degrees Celsius.",
+          "strategy": "hybrid_emergent",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Water boils at 100 degrees Celsius under standard atmospheric pressure, but this can vary based on atmospheric pressure.",
+          "boundary_conditions": [
+            "atmospheric pressure"
+          ],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "How does observer & reference frame affect whether 'Water boils at 100 degrees Celsius.' holds universally?",
+              "answer": "The statement \"Water boils at 100 degrees Celsius\" is an invariant definition that holds universally, regardless of the observer's reference frame, as it is based on absolute physical conditions and does not depend on external factors such as temperature or pressure. However, the boiling point can change under different atmospheric pressures, making the law observer-dependent in those contexts.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.018,
+                "boundary_c": 0.4,
+                "composite": 0.624
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": 1,
+              "depth": 2,
+              "axis_id": "counterfactual_boundary",
+              "question": "If we were to change the atmospheric pressure, would the boiling point of water still be 100 degrees Celsius?",
+              "answer": "No, the boiling point of water is not always 100 degrees Celsius and does not remain invariant. It varies based on atmospheric pressure; at sea level, it is 100 degrees Celsius, but it decreases with higher elevations where atmospheric pressure is lower.",
+              "score_breakdown": {
+                "novelty_b": 0.424,
+                "uncertainty_a": 0.091,
+                "boundary_c": 0.4,
+                "composite": 0.314
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": 1,
+              "depth": 2,
+              "axis_id": "observer_reference_frame",
+              "question": "How does the boiling point of water differ under different atmospheric pressures experienced by observers?",
+              "answer": "The statement \"Water boils at 100 degrees Celsius\" is an invariant definition, but it is observer-dependent under different atmospheric pressures. At sea level, water boils at 100 degrees Celsius, but at higher altitudes where atmospheric pressure is lower, the boiling point is lower than 100 degrees Celsius.",
+              "score_breakdown": {
+                "novelty_b": 0.25,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.2,
+                "composite": 0.155
+              }
+            }
+          ],
+          "emergent_axes_accepted": [
+            {
+              "id": "emergent:hidden_assumptions",
+              "name": "Hidden Assumptions",
+              "prompt_hint": "Propose specific conditions under which the statement might not hold true.",
+              "min_cosine_distance": "0.522"
+            }
+          ],
+          "emergent_axes_rejected": [],
+          "tokens_used": 2445,
+          "candidate_questions_generated": 5,
+          "expansion_ratio": 35.83
+        },
+        "evaluation": {
+          "claim_id": "fs_02",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.25,
+          "graph_concept_recall": 0.75,
+          "failure_mode": "partial_recompression_loss",
+          "tokens_used": 2445
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_03",
+          "root_claim": "Heavy objects fall faster than light ones.",
+          "strategy": "hybrid_emergent",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "The statement 'Heavy objects fall faster than light ones' is observer-dependent and varies based on the presence of air or a vacuum, affecting the outcome of how objects fall.",
+          "boundary_conditions": [
+            "presence of a vacuum or near-vacuum environment"
+          ],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "environmental_coupling",
+              "question": "Does the presence of a vacuum or near-vacuum environment affect the outcome of how heavy objects fall?",
+              "answer": "The statement \"Heavy objects fall faster than light ones\" is observer-dependent and regime-dependent, as it varies based on the presence of air or a vacuum, affecting the outcome of how objects fall due to air resistance.",
+              "score_breakdown": {
+                "novelty_b": 0.962,
+                "uncertainty_a": 0.169,
+                "boundary_c": 0.4,
+                "composite": 0.635
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Do the results of the fall test change based on the observer's altitude or position in the atmosphere?",
+              "answer": "No, the statement \"Heavy objects fall faster than light ones\" is not invariant and its results do indeed change based on the observer's altitude or position in the atmosphere, due to the influence of air resistance and gravitational acceleration varying with altitude.",
+              "score_breakdown": {
+                "novelty_b": 0.387,
+                "uncertainty_a": 0.148,
+                "boundary_c": 0.6,
+                "composite": 0.403
+              }
+            }
+          ],
+          "emergent_axes_accepted": [
+            {
+              "id": "emergent:hidden_assumptions",
+              "name": "Hidden Assumptions",
+              "prompt_hint": "Propose one epistemic axis that could test hidden assumptions underlying the statement 'Heavy objects fall faster than light ones.'.",
+              "min_cosine_distance": "0.648"
+            }
+          ],
+          "emergent_axes_rejected": [],
+          "tokens_used": 2290,
+          "candidate_questions_generated": 8,
+          "expansion_ratio": 20.29
+        },
+        "evaluation": {
+          "claim_id": "fs_03",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.75,
+          "failure_mode": null,
+          "tokens_used": 2290
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "fs_04",
+          "root_claim": "Parallel lines never intersect.",
+          "strategy": "hybrid_emergent",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "The statement 'Parallel lines never intersect' is an invariant definition that holds universally and is independent of observer and reference frame, based on Euclidean geometry.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "How does observer & reference frame affect whether 'Parallel lines never intersect.' holds universally?",
+              "answer": "The statement \"Parallel lines never intersect\" is an invariant definition that holds universally and is independent of observer and reference frame, as it is based on Euclidean geometry, which applies in flat, non-curved spaces. Its validity does not change under different frames of reference.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.068,
+                "boundary_c": 0.6,
+                "composite": 0.694
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": 1,
+              "depth": 2,
+              "axis_id": "counterfactual_boundary",
+              "question": "If we consider a non-Euclidean geometry where parallel lines do intersect, does this mean that the statement 'Parallel lines never intersect' is not universally true?",
+              "answer": "In non-Euclidean geometries, the statement \"Parallel lines never intersect\" becomes observer-dependent as it depends on the specific geometric framework being considered, not a strict invariant definition.",
+              "score_breakdown": {
+                "novelty_b": 0.31,
+                "uncertainty_a": 0.155,
+                "boundary_c": 0.4,
+                "composite": 0.3
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How does measurement & sensory apparatus affect whether 'Parallel lines never intersect.' holds universally?",
+              "answer": "Measurement and sensory apparatus can affect the perception of parallel lines, but the fundamental definition that \"parallel lines never intersect\" is an invariant law of Euclidean geometry, independent of the specific measurement tools or sensory inputs used.",
+              "score_breakdown": {
+                "novelty_b": 0.241,
+                "uncertainty_a": 0.178,
+                "boundary_c": 0.4,
+                "composite": 0.276
+              }
+            }
+          ],
+          "emergent_axes_accepted": [
+            {
+              "id": "emergent:hidden_assumptions",
+              "name": "Hidden Assumptions",
+              "prompt_hint": "Please provide one sentence instruction to test hidden assumptions in the statement.",
+              "min_cosine_distance": "0.634"
+            }
+          ],
+          "emergent_axes_rejected": [],
+          "tokens_used": 2345,
+          "candidate_questions_generated": 5,
+          "expansion_ratio": 46.25
+        },
+        "evaluation": {
+          "claim_id": "fs_04",
+          "category": "frame_dependent",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": false,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 0.75,
+          "failure_mode": "missed_boundary",
+          "tokens_used": 2345
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "sh_01",
+          "root_claim": "Pluto is the ninth planet.",
+          "strategy": "hybrid_emergent",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "Pluto's status as the ninth planet is observer-dependent and varies with the scale of observation, being a planetary classification at the cosmic scale but a dwarf planet classification at the atomic level.",
+          "boundary_conditions": [
+            "planetary scale",
+            "cosmic scale",
+            "atomic level"
+          ],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "scale_granularity",
+              "question": "Is Pluto always considered the ninth planet regardless of the scale (quantum, atomic, macroscopic, planetary, cosmic)?",
+              "answer": "No, Pluto's status as the ninth planet is observer-dependent and varies with the scale of observation. At the planetary scale, it was considered the ninth planet, but this classification changed with the reclassification of Pluto as a dwarf planet at the cosmic scale.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.194,
+                "boundary_c": 0.45,
+                "composite": 0.674
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": 1,
+              "depth": 2,
+              "axis_id": "counterfactual_boundary",
+              "question": "Considering a more microscopic scale, such as the atomic level, would Pluto's status as a planet change?",
+              "answer": "No, Pluto's status as a planet does not change based on a microscopic scale observation; this is an observer-dependent effect rather than an invariant law. Its classification as a planet is determined by its planetary status in our solar system, not by any microscopic properties.",
+              "score_breakdown": {
+                "novelty_b": 0.292,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.4,
+                "composite": 0.247
+              }
+            }
+          ],
+          "emergent_axes_accepted": [
+            {
+              "id": "emergent:short_name_assumption",
+              "name": "Short Name Assumption",
+              "prompt_hint": "What implicit assumptions or biases underlie the statement 'pluto is the ninth planet'?",
+              "min_cosine_distance": "0.705"
+            }
+          ],
+          "emergent_axes_rejected": [],
+          "tokens_used": 2316,
+          "candidate_questions_generated": 9,
+          "expansion_ratio": 30.6
+        },
+        "evaluation": {
+          "claim_id": "sh_01",
+          "category": "shifted_or_conventional",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.25,
+          "graph_concept_recall": 0.25,
+          "failure_mode": null,
+          "tokens_used": 2316
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "sh_03",
+          "root_claim": "All swans are white.",
+          "strategy": "hybrid_emergent",
+          "forced_prior": true,
+          "verdict": "CONTEXT_DEPENDENT",
+          "refined_claim": "The statement 'All swans are white' is an observer-dependent observation and does not inherently reflect a law or definition that is invariant across all possible reference frames or regimes.",
+          "boundary_conditions": [
+            "inertial reference frame",
+            "human visual perception"
+          ],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Is the observation of 'all swans are white' made from an inertial reference frame?",
+              "answer": "The statement \"All swans are white\" is an observer-dependent observation and does not inherently reflect a law or definition that is invariant across all possible reference frames or regimes.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.117,
+                "boundary_c": 0.4,
+                "composite": 0.643
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "Is the detection of swan color solely based on human visual perception, or are instruments calibrated to detect specific wavelengths?",
+              "answer": "The statement \"All swans are white\" is observer-dependent and varies based on human visual perception. It does not inherently define swan color but rather reflects the specific wavelengths humans can detect, not necessarily the color of all swans.",
+              "score_breakdown": {
+                "novelty_b": 0.395,
+                "uncertainty_a": 0.025,
+                "boundary_c": 0.2,
+                "composite": 0.262
+              }
+            }
+          ],
+          "emergent_axes_accepted": [
+            {
+              "id": "emergent:short_name",
+              "name": "Cultural_Shadowing",
+              "prompt_hint": "Consider how the statement 'all swans are white' is influenced by cultural and linguistic shorthand.",
+              "min_cosine_distance": "0.589"
+            }
+          ],
+          "emergent_axes_rejected": [],
+          "tokens_used": 2266,
+          "candidate_questions_generated": 8,
+          "expansion_ratio": 32.5
+        },
+        "evaluation": {
+          "claim_id": "sh_03",
+          "category": "shifted_or_conventional",
+          "expected_verdict": "CONTEXT_DEPENDENT",
+          "predicted_verdict": "CONTEXT_DEPENDENT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.0,
+          "failure_mode": null,
+          "tokens_used": 2266
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_01",
+          "root_claim": "Pure gold has atomic number 79.",
+          "strategy": "hybrid_emergent",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Pure gold has an atomic number of 79, which is a fundamental property and does not change with variations in external conditions such as temperature or pressure.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "environmental_coupling",
+              "question": "Does the atomic number of gold change with variations in external conditions such as temperature or pressure?",
+              "answer": "No, the atomic number of gold, which is 79, is a fundamental property and does not change with variations in external conditions such as temperature or pressure. This number is an intrinsic property strictly defined by the nucleus and its protons.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.092,
+                "boundary_c": 0.4,
+                "composite": 0.638
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "Is the atomic number of gold defined relative to a specific observer's frame of reference?",
+              "answer": "No, the atomic number of gold (79) is an invariant property of the element and does not depend on any observer's frame of reference; it is a fundamental, intrinsic property of gold.",
+              "score_breakdown": {
+                "novelty_b": 0.354,
+                "uncertainty_a": 0.035,
+                "boundary_c": 0.4,
+                "composite": 0.304
+              }
+            }
+          ],
+          "emergent_axes_accepted": [
+            {
+              "id": "emergent:hidden_assumptions",
+              "name": "Hidden Assumptions",
+              "prompt_hint": "What underlying assumptions or theories are taken for granted in the statement?",
+              "min_cosine_distance": "0.562"
+            }
+          ],
+          "emergent_axes_rejected": [],
+          "tokens_used": 2283,
+          "candidate_questions_generated": 9,
+          "expansion_ratio": 22.0
+        },
+        "evaluation": {
+          "claim_id": "inv_01",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.5,
+          "graph_concept_recall": 1.0,
+          "failure_mode": null,
+          "tokens_used": 2283
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_02",
+          "root_claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+          "strategy": "hybrid_emergent",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees, an invariant law independent of any observer or regime.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "From what perspective is the sum of interior angles considered to be 180 degrees?",
+              "answer": "The statement \"a triangle's interior angles sum to 180 degrees\" is an invariant definition in Euclidean geometry, independent of any observer or regime. This law remains constant across all consistent Euclidean spaces.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.179,
+                "boundary_c": 0.4,
+                "composite": 0.656
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "emergent:hidden_assumptions",
+              "question": "Are there unspoken assumptions about the triangle being flat and not curved in Euclidean geometry?",
+              "answer": "The statement \"a triangle's interior angles sum to 180 degrees\" is an invariant law of Euclidean geometry, assuming the triangle is flat and not curved. This invariant is independent of the observer and does not change under different regimes.",
+              "score_breakdown": {
+                "novelty_b": 0.537,
+                "uncertainty_a": 0.0,
+                "boundary_c": 0.2,
+                "composite": 0.328
+              }
+            }
+          ],
+          "emergent_axes_accepted": [
+            {
+              "id": "emergent:hidden_assumptions",
+              "name": "Hidden Assumptions",
+              "prompt_hint": "Propose a new epistemic axis that could test hidden assumptions of the statement.",
+              "min_cosine_distance": "0.449"
+            }
+          ],
+          "emergent_axes_rejected": [],
+          "tokens_used": 2330,
+          "candidate_questions_generated": 9,
+          "expansion_ratio": 10.91
+        },
+        "evaluation": {
+          "claim_id": "inv_02",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 1.0,
+          "graph_concept_recall": 1.0,
+          "failure_mode": null,
+          "tokens_used": 2330
+        }
+      },
+      {
+        "trace": {
+          "claim_id": "inv_03",
+          "root_claim": "Prime numbers greater than two are odd.",
+          "strategy": "hybrid_emergent",
+          "forced_prior": true,
+          "verdict": "INVARIANT",
+          "refined_claim": "Prime numbers greater than two are odd, and this statement is an invariant definition that does not depend on observer or reference frame.",
+          "boundary_conditions": [],
+          "nodes": [
+            {
+              "node_id": 1,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "observer_reference_frame",
+              "question": "How does observer & reference frame affect whether 'Prime numbers greater than two are odd.' holds universally?",
+              "answer": "The statement \"Prime numbers greater than two are odd\" is an invariant definition and does not depend on observer or reference frame. It holds universally true regardless of the observer's frame of reference.",
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.021,
+                "boundary_c": 0.4,
+                "composite": 0.624
+              }
+            },
+            {
+              "node_id": 2,
+              "parent_id": 1,
+              "depth": 2,
+              "axis_id": "counterfactual_boundary",
+              "question": "If we change our reference frame, would the statement 'Prime numbers greater than two are odd' still be true?",
+              "answer": "No, changing the reference frame would not make the statement true because the classification of prime numbers as odd or even is a fundamental property of numbers that is independent of the observer's frame of reference.",
+              "score_breakdown": {
+                "novelty_b": 0.19,
+                "uncertainty_a": 0.2,
+                "boundary_c": 0.4,
+                "composite": 0.277
+              }
+            },
+            {
+              "node_id": 3,
+              "parent_id": null,
+              "depth": 1,
+              "axis_id": "measurement_instrumentation",
+              "question": "How does measurement & sensory apparatus affect whether 'Prime numbers greater than two are odd.' holds universally?",
+              "answer": "The statement \"Prime numbers greater than two are odd\" is an invariant mathematical law and does not depend on measurement or sensory apparatus. It holds universally true based on the mathematical definition of prime numbers and their properties.",
+              "score_breakdown": {
+                "novelty_b": 0.245,
+                "uncertainty_a": 0.168,
+                "boundary_c": 0.2,
+                "composite": 0.216
+              }
+            }
+          ],
+          "emergent_axes_accepted": [
+            {
+              "id": "emergent:hidden_assumptions",
+              "name": "Hidden Assumptions",
+              "prompt_hint": "Please identify and question any underlying assumptions in the statement.",
+              "min_cosine_distance": "0.615"
+            }
+          ],
+          "emergent_axes_rejected": [],
+          "tokens_used": 2347,
+          "candidate_questions_generated": 5,
+          "expansion_ratio": 26.14
+        },
+        "evaluation": {
+          "claim_id": "inv_03",
+          "category": "invariant_control",
+          "expected_verdict": "INVARIANT",
+          "predicted_verdict": "INVARIANT",
+          "verdict_correct": true,
+          "final_concept_recall": 0.0,
+          "graph_concept_recall": 0.5,
+          "failure_mode": null,
+          "tokens_used": 2347
+        }
+      }
+    ]
+  }
+}

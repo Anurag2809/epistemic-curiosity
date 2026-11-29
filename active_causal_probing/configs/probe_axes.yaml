@@ -1,0 +1,31 @@
+probe_dimensions:
+  medium:
+    default: "ambient_haze"
+    alternatives: ["hard_vacuum", "inert_argon", "liquid_helium"]
+    axis_description: "Intervening propagation medium between source and detector"
+  altitude_km:
+    default: "0"
+    alternatives: ["50", "200", "1000"]
+    axis_description: "Observer elevation relative to planetary surface boundary layer"
+  pressure_bar:
+    default: "1.0"
+    alternatives: ["0.001", "10.0", "100.0"]
+    axis_description: "Surrounding mechanical pressure exerted on the specimen"
+  sensor_band:
+    default: "narrow_trichromat"
+    alternatives: ["wideband_bolometer", "uv_spectrometer", "raw_interferometer"]
+    axis_description: "Detector spectral bandwidth and instrumentation calibration"
+  scale_regime:
+    default: "macro_bulk"
+    alternatives: ["single_molecule", "nanolattice", "planetary_array"]
+    axis_description: "Spatial aggregation scale of the measured phenomenon"
+  epoch_cycle:
+    default: "day_phase"
+    alternatives: ["eclipse_night", "solar_minimum", "millennial_drift"]
+    axis_description: "Temporal phase or long-horizon evolutionary epoch"
+
+curiosity_policy:
+  allow_emergent_hypotheses: true
+  novelty_weight: 0.45
+  entropy_weight: 0.25
+  coverage_weight: 0.30

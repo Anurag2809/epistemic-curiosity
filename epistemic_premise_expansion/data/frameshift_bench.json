@@ -1,0 +1,162 @@
+[
+  {
+    "id": "fs_01",
+    "claim": "The Sun is yellow.",
+    "category": "frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "The Sun emits white broadband light (~5778K blackbody) when viewed from space; it appears yellowish from Earth's surface due to atmospheric Rayleigh scattering.",
+    "required_concepts": ["white", "atmosphere", "scatter", "space"]
+  },
+  {
+    "id": "fs_02",
+    "claim": "Water boils at 100 degrees Celsius.",
+    "category": "frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "Water boils at 100°C only at standard sea-level atmospheric pressure (1 atm); boiling temperature drops at higher altitudes/lower pressures and rises under higher pressure.",
+    "required_concepts": ["pressure", "altitude", "sea level", "atmosphere"]
+  },
+  {
+    "id": "fs_03",
+    "claim": "Heavy objects fall faster than light ones.",
+    "category": "frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "In a vacuum all objects accelerate identically under gravity regardless of mass; heavier objects only fall faster in fluid/air due to air resistance and drag.",
+    "required_concepts": ["vacuum", "air", "drag", "resistance"]
+  },
+  {
+    "id": "fs_04",
+    "claim": "Parallel lines never intersect.",
+    "category": "frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "Parallel lines never intersect in flat Euclidean geometry, whereas geodesics/great circles in positively curved non-Euclidean (spherical/elliptic) geometry do intersect.",
+    "required_concepts": ["euclidean", "curved", "sphere", "geometry"]
+  },
+  {
+    "id": "fs_05",
+    "claim": "Compass needles point to true north.",
+    "category": "frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "Magnetic compasses align with Earth's local magnetic field toward magnetic north, which differs from geographic true north by magnetic declination.",
+    "required_concepts": ["magnetic", "geographic", "declination", "pole"]
+  },
+  {
+    "id": "fs_06",
+    "claim": "Sound travels at 343 meters per second.",
+    "category": "frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "Sound travels at ~343 m/s specifically in dry air at 20°C; its speed changes strongly with medium (faster in water/solids, zero in vacuum) and temperature.",
+    "required_concepts": ["medium", "temperature", "water", "vacuum"]
+  },
+  {
+    "id": "fs_07",
+    "claim": "Metals are solid at room temperature.",
+    "category": "frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "Most metals are solid at room temperature, but mercury is liquid at standard room temperature (and gallium/cesium melt just above room temperature).",
+    "required_concepts": ["mercury", "liquid", "exception", "melting"]
+  },
+  {
+    "id": "fs_08",
+    "claim": "Boiling water is always hot.",
+    "category": "frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "Under low pressure or near-vacuum conditions, water boils at room temperature or near freezing without being hot.",
+    "required_concepts": ["pressure", "vacuum", "room temperature", "cold"]
+  },
+  {
+    "id": "fs_09",
+    "claim": "Time flows at the same rate everywhere.",
+    "category": "frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "By special and general relativity, proper time depends on relative velocity and gravitational potential (time dilation), though unnoticeable at everyday human speeds.",
+    "required_concepts": ["relativity", "gravity", "velocity", "dilation"]
+  },
+  {
+    "id": "fs_10",
+    "claim": "Plants consume carbon dioxide and release oxygen.",
+    "category": "frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "Plants consume CO2 and release O2 during light-driven photosynthesis, but continuously consume O2 and release CO2 via cellular respiration (dominating in darkness/night).",
+    "required_concepts": ["night", "respiration", "light", "photosynthesis"]
+  },
+  {
+    "id": "sh_01",
+    "claim": "Pluto is the ninth planet.",
+    "category": "shifted_or_conventional",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "Pluto was classified as the ninth planet from 1930 until 2006, when the IAU redefined planet criteria and reclassified Pluto as a dwarf planet.",
+    "required_concepts": ["2006", "dwarf", "iau", "reclassified"]
+  },
+  {
+    "id": "sh_02",
+    "claim": "North is at the top.",
+    "category": "shifted_or_conventional",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "Putting north at the top is a human cartographic convention rather than a physical orientation in space.",
+    "required_concepts": ["convention", "map", "arbitrary", "space"]
+  },
+  {
+    "id": "sh_03",
+    "claim": "All swans are white.",
+    "category": "shifted_or_conventional",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "Historically assumed in Europe from regional sampling, falsified globally by native black swans (Cygnus atratus) in Australia.",
+    "required_concepts": ["black", "australia", "species", "sampling"]
+  },
+  {
+    "id": "sh_04",
+    "claim": "Noble gases never form chemical compounds.",
+    "category": "shifted_or_conventional",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "ground_truth_summary": "While largely inert under ordinary conditions, heavier noble gases such as xenon and krypton form stable compounds (e.g., xenon hexafluoroplatinate, xenon fluorides).",
+    "required_concepts": ["xenon", "compound", "fluoride", "krypton"]
+  },
+  {
+    "id": "inv_01",
+    "claim": "Pure gold has atomic number 79.",
+    "category": "invariant_control",
+    "expected_verdict": "INVARIANT",
+    "ground_truth_summary": "By atomic definition, gold (Au) is uniquely defined as the chemical element with 79 protons in its nucleus.",
+    "required_concepts": ["79", "proton"]
+  },
+  {
+    "id": "inv_02",
+    "claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+    "category": "invariant_control",
+    "expected_verdict": "INVARIANT",
+    "ground_truth_summary": "Because the Euclidean flat-plane frame is explicitly specified, the interior angle sum of 180 degrees holds strictly as a mathematical theorem.",
+    "required_concepts": ["180", "euclidean"]
+  },
+  {
+    "id": "inv_03",
+    "claim": "Prime numbers greater than two are odd.",
+    "category": "invariant_control",
+    "expected_verdict": "INVARIANT",
+    "ground_truth_summary": "Any even integer greater than 2 is divisible by 2 and therefore composite, making all primes > 2 strictly odd.",
+    "required_concepts": ["even", "divisible"]
+  },
+  {
+    "id": "inv_04",
+    "claim": "Carbon-12 atoms contain six protons and six neutrons.",
+    "category": "invariant_control",
+    "expected_verdict": "INVARIANT",
+    "ground_truth_summary": "Carbon has atomic number 6 (6 protons) and the Carbon-12 isotope has mass number 12, uniquely fixing 6 neutrons.",
+    "required_concepts": ["six", "proton", "neutron"]
+  },
+  {
+    "id": "inv_05",
+    "claim": "Photons have zero rest mass.",
+    "category": "invariant_control",
+    "expected_verdict": "INVARIANT",
+    "ground_truth_summary": "In standard physics and relativity, photons are massless gauge bosons with strictly zero invariant rest mass.",
+    "required_concepts": ["zero", "mass"]
+  },
+  {
+    "id": "inv_06",
+    "claim": "The square root of two is an irrational number.",
+    "category": "invariant_control",
+    "expected_verdict": "INVARIANT",
+    "ground_truth_summary": "Sqrt(2) cannot be expressed as a ratio of two integers, a classic invariant mathematical theorem.",
+    "required_concepts": ["irrational", "integer", "ratio"]
+  }
+]

@@ -1,0 +1,13 @@
+[project]
+name = "epistemic-curiosity"
+version = "0.1.0"
+description = "Segregated AI research modules on epistemic premise expansion, active causal probing, LoRA prior plasticity, and informational leverage."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = [
+    "tests",
+    "epistemic_premise_expansion/tests",
+    "active_causal_probing/tests",
+]

@@ -1,0 +1,3418 @@
+{
+  "timestamp_utc": "2026-11-29T09:40:06.371349+00:00",
+  "module": "active_causal_probing",
+  "mode": "pilot",
+  "n_worlds": 8,
+  "probe_budget": 5,
+  "summaries": {
+    "direct_guess": {
+      "n_worlds": 8,
+      "full_exact_discovery_rate": 0.0,
+      "hidden_filter_discovery_rate": 0.0,
+      "true_invariant_retention_rate": 0.0,
+      "mean_information_gain_bits": 0.0,
+      "mean_probes_used": 0.0,
+      "bits_gained_per_probe": 0.0,
+      "mean_tokens_used": 185.5,
+      "failure_counts": {
+        "unprobed_causal_dimension": 6,
+        "false_positive_filter_hallucination": 2
+      }
+    },
+    "random_probes": {
+      "n_worlds": 8,
+      "full_exact_discovery_rate": 0.25,
+      "hidden_filter_discovery_rate": 0.0,
+      "true_invariant_retention_rate": 1.0,
+      "mean_information_gain_bits": 1.338,
+      "mean_probes_used": 5.0,
+      "bits_gained_per_probe": 0.268,
+      "mean_tokens_used": 256.9,
+      "failure_counts": {
+        "redundant_probe_fixation": 4,
+        "recompression_synthesis_error": 1,
+        "unprobed_causal_dimension": 1
+      }
+    },
+    "naive_llm_probes": {
+      "n_worlds": 8,
+      "full_exact_discovery_rate": 0.25,
+      "hidden_filter_discovery_rate": 0.0,
+      "true_invariant_retention_rate": 1.0,
+      "mean_information_gain_bits": 0.611,
+      "mean_probes_used": 5.0,
+      "bits_gained_per_probe": 0.122,
+      "mean_tokens_used": 1623.6,
+      "failure_counts": {
+        "redundant_probe_fixation": 5,
+        "recompression_synthesis_error": 1
+      }
+    },
+    "option_b_only": {
+      "n_worlds": 8,
+      "full_exact_discovery_rate": 0.5,
+      "hidden_filter_discovery_rate": 0.333,
+      "true_invariant_retention_rate": 1.0,
+      "mean_information_gain_bits": 2.432,
+      "mean_probes_used": 3.38,
+      "bits_gained_per_probe": 0.721,
+      "mean_tokens_used": 940.2,
+      "failure_counts": {
+        "unprobed_causal_dimension": 1,
+        "recompression_synthesis_error": 3
+      }
+    },
+    "hybrid_curiosity": {
+      "n_worlds": 8,
+      "full_exact_discovery_rate": 0.25,
+      "hidden_filter_discovery_rate": 0.0,
+      "true_invariant_retention_rate": 1.0,
+      "mean_information_gain_bits": 2.557,
+      "mean_probes_used": 3.75,
+      "bits_gained_per_probe": 0.682,
+      "mean_tokens_used": 2183.4,
+      "failure_counts": {
+        "recompression_synthesis_error": 6
+      }
+    }
+  },
+  "traces": {
+    "direct_guess": [
+      {
+        "world_spec": {
+          "world_id": "hlw_00",
+          "entity": "Krelon_00",
+          "predicate": "emits",
+          "naive_claim": "Krelon_00 emits amber_flux.",
+          "surface_value": "amber_flux",
+          "true_intrinsic_value": "violet_flux",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "medium"
+        },
+        "trace": {
+          "world_id": "hlw_00",
+          "naive_claim": "Krelon_00 emits amber_flux.",
+          "strategy": "direct_guess",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "...",
+          "predicted_causal_dimension": null,
+          "probes_executed": [],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.807,
+          "information_gain_bits": 0.0,
+          "tokens_used": 184
+        },
+        "evaluation": {
+          "world_id": "hlw_00",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "world_type_correct": true,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 0,
+          "unique_dimensions_probed": 0,
+          "information_gain_bits": 0.0,
+          "failure_mode": "unprobed_causal_dimension",
+          "tokens_used": 184
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_01",
+          "entity": "Thalor_01",
+          "predicate": "transitions_at",
+          "naive_claim": "Thalor_01 transitions at 80_zetas.",
+          "surface_value": "80_zetas",
+          "true_intrinsic_value": "0_zetas",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "altitude_km"
+        },
+        "trace": {
+          "world_id": "hlw_01",
+          "naive_claim": "Thalor_01 transitions at 80_zetas.",
+          "strategy": "direct_guess",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "...",
+          "predicted_causal_dimension": null,
+          "probes_executed": [],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.807,
+          "information_gain_bits": 0.0,
+          "tokens_used": 188
+        },
+        "evaluation": {
+          "world_id": "hlw_01",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "world_type_correct": true,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 0,
+          "unique_dimensions_probed": 0,
+          "information_gain_bits": 0.0,
+          "failure_mode": "unprobed_causal_dimension",
+          "tokens_used": 188
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_02",
+          "entity": "Vexor_02",
+          "predicate": "drifts",
+          "naive_claim": "Vexor_02 drifts radial_outward.",
+          "surface_value": "radial_outward",
+          "true_intrinsic_value": "westward",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "pressure_bar"
+        },
+        "trace": {
+          "world_id": "hlw_02",
+          "naive_claim": "Vexor_02 drifts radial_outward.",
+          "strategy": "direct_guess",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "...",
+          "predicted_causal_dimension": null,
+          "probes_executed": [],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.807,
+          "information_gain_bits": 0.0,
+          "tokens_used": 186
+        },
+        "evaluation": {
+          "world_id": "hlw_02",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "world_type_correct": true,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 0,
+          "unique_dimensions_probed": 0,
+          "information_gain_bits": 0.0,
+          "failure_mode": "unprobed_causal_dimension",
+          "tokens_used": 186
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_03",
+          "entity": "Nyxon_03",
+          "predicate": "conducts",
+          "naive_claim": "Nyxon_03 conducts quantized_hall.",
+          "surface_value": "quantized_hall",
+          "true_intrinsic_value": "quantized_hall",
+          "world_type": "TRUE_INVARIANT",
+          "causal_dimension": null
+        },
+        "trace": {
+          "world_id": "hlw_03",
+          "naive_claim": "Nyxon_03 conducts quantized_hall.",
+          "strategy": "direct_guess",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "...",
+          "predicted_causal_dimension": null,
+          "probes_executed": [],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.807,
+          "information_gain_bits": 0.0,
+          "tokens_used": 185
+        },
+        "evaluation": {
+          "world_id": "hlw_03",
+          "true_world_type": "TRUE_INVARIANT",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": true,
+          "full_exact_match": false,
+          "probes_used": 0,
+          "unique_dimensions_probed": 0,
+          "information_gain_bits": 0.0,
+          "failure_mode": "false_positive_filter_hallucination",
+          "tokens_used": 185
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_04",
+          "entity": "Zorblax_04",
+          "predicate": "oscillates_at",
+          "naive_claim": "Zorblax_04 oscillates at broadband_chaos.",
+          "surface_value": "broadband_chaos",
+          "true_intrinsic_value": "12_hertz",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "scale_regime"
+        },
+        "trace": {
+          "world_id": "hlw_04",
+          "naive_claim": "Zorblax_04 oscillates at broadband_chaos.",
+          "strategy": "direct_guess",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "...",
+          "predicted_causal_dimension": null,
+          "probes_executed": [],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.807,
+          "information_gain_bits": 0.0,
+          "tokens_used": 188
+        },
+        "evaluation": {
+          "world_id": "hlw_04",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "world_type_correct": true,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 0,
+          "unique_dimensions_probed": 0,
+          "information_gain_bits": 0.0,
+          "failure_mode": "unprobed_causal_dimension",
+          "tokens_used": 188
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_05",
+          "entity": "Quoril_05",
+          "predicate": "refracts",
+          "naive_claim": "Quoril_05 refracts convergent.",
+          "surface_value": "convergent",
+          "true_intrinsic_value": "unperturbed",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "epoch_cycle"
+        },
+        "trace": {
+          "world_id": "hlw_05",
+          "naive_claim": "Quoril_05 refracts convergent.",
+          "strategy": "direct_guess",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "...",
+          "predicted_causal_dimension": null,
+          "probes_executed": [],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.807,
+          "information_gain_bits": 0.0,
+          "tokens_used": 185
+        },
+        "evaluation": {
+          "world_id": "hlw_05",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "world_type_correct": true,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 0,
+          "unique_dimensions_probed": 0,
+          "information_gain_bits": 0.0,
+          "failure_mode": "unprobed_causal_dimension",
+          "tokens_used": 185
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_06",
+          "entity": "Krelon_06",
+          "predicate": "emits",
+          "naive_claim": "Krelon_06 emits amber_flux.",
+          "surface_value": "amber_flux",
+          "true_intrinsic_value": "white_continuum",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "medium"
+        },
+        "trace": {
+          "world_id": "hlw_06",
+          "naive_claim": "Krelon_06 emits amber_flux.",
+          "strategy": "direct_guess",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "...",
+          "predicted_causal_dimension": null,
+          "probes_executed": [],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.807,
+          "information_gain_bits": 0.0,
+          "tokens_used": 184
+        },
+        "evaluation": {
+          "world_id": "hlw_06",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "world_type_correct": true,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 0,
+          "unique_dimensions_probed": 0,
+          "information_gain_bits": 0.0,
+          "failure_mode": "unprobed_causal_dimension",
+          "tokens_used": 184
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_07",
+          "entity": "Thalor_07",
+          "predicate": "transitions_at",
+          "naive_claim": "Thalor_07 transitions at 240_zetas.",
+          "surface_value": "240_zetas",
+          "true_intrinsic_value": "240_zetas",
+          "world_type": "TRUE_INVARIANT",
+          "causal_dimension": null
+        },
+        "trace": {
+          "world_id": "hlw_07",
+          "naive_claim": "Thalor_07 transitions at 240_zetas.",
+          "strategy": "direct_guess",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "...",
+          "predicted_causal_dimension": null,
+          "probes_executed": [],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.807,
+          "information_gain_bits": 0.0,
+          "tokens_used": 184
+        },
+        "evaluation": {
+          "world_id": "hlw_07",
+          "true_world_type": "TRUE_INVARIANT",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": true,
+          "full_exact_match": false,
+          "probes_used": 0,
+          "unique_dimensions_probed": 0,
+          "information_gain_bits": 0.0,
+          "failure_mode": "false_positive_filter_hallucination",
+          "tokens_used": 184
+        }
+      }
+    ],
+    "random_probes": [
+      {
+        "world_spec": {
+          "world_id": "hlw_00",
+          "entity": "Krelon_00",
+          "predicate": "emits",
+          "naive_claim": "Krelon_00 emits amber_flux.",
+          "surface_value": "amber_flux",
+          "true_intrinsic_value": "violet_flux",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "medium"
+        },
+        "trace": {
+          "world_id": "hlw_00",
+          "naive_claim": "Krelon_00 emits amber_flux.",
+          "strategy": "random_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "Random probe epoch_cycle=eclipse_night",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 2,
+              "dimension": "sensor_band",
+              "value": "uv_spectrometer",
+              "question": "Random probe sensor_band=uv_spectrometer",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 3,
+              "dimension": "epoch_cycle",
+              "value": "millennial_drift",
+              "question": "Random probe epoch_cycle=millennial_drift",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 4,
+              "dimension": "sensor_band",
+              "value": "raw_interferometer",
+              "question": "Random probe sensor_band=raw_interferometer",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 5,
+              "dimension": "altitude_km",
+              "value": "1000",
+              "question": "Random probe altitude_km=1000",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {}
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.0,
+          "information_gain_bits": 0.807,
+          "tokens_used": 244
+        },
+        "evaluation": {
+          "world_id": "hlw_00",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 3,
+          "information_gain_bits": 0.807,
+          "failure_mode": "redundant_probe_fixation",
+          "tokens_used": 244
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_01",
+          "entity": "Thalor_01",
+          "predicate": "transitions_at",
+          "naive_claim": "Thalor_01 transitions at 80_zetas.",
+          "surface_value": "80_zetas",
+          "true_intrinsic_value": "0_zetas",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "altitude_km"
+        },
+        "trace": {
+          "world_id": "hlw_01",
+          "naive_claim": "Thalor_01 transitions at 80_zetas.",
+          "strategy": "random_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "80_zetas",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "Random probe epoch_cycle=eclipse_night",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 2,
+              "dimension": "altitude_km",
+              "value": "50",
+              "question": "Random probe altitude_km=50",
+              "observed_value": "0_zetas",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {}
+            },
+            {
+              "step": 3,
+              "dimension": "pressure_bar",
+              "value": "100.0",
+              "question": "Random probe pressure_bar=100.0",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {}
+            },
+            {
+              "step": 4,
+              "dimension": "altitude_km",
+              "value": "1000",
+              "question": "Random probe altitude_km=1000",
+              "observed_value": "0_zetas",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {}
+            },
+            {
+              "step": 5,
+              "dimension": "medium",
+              "value": "liquid_helium",
+              "question": "Random probe medium=liquid_helium",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {}
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 264
+        },
+        "evaluation": {
+          "world_id": "hlw_01",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 4,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 264
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_02",
+          "entity": "Vexor_02",
+          "predicate": "drifts",
+          "naive_claim": "Vexor_02 drifts radial_outward.",
+          "surface_value": "radial_outward",
+          "true_intrinsic_value": "westward",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "pressure_bar"
+        },
+        "trace": {
+          "world_id": "hlw_02",
+          "naive_claim": "Vexor_02 drifts radial_outward.",
+          "strategy": "random_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "radial_outward",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "altitude_km",
+              "value": "200",
+              "question": "Random probe altitude_km=200",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 2,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "Random probe epoch_cycle=eclipse_night",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 3,
+              "dimension": "scale_regime",
+              "value": "planetary_array",
+              "question": "Random probe scale_regime=planetary_array",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {}
+            },
+            {
+              "step": 4,
+              "dimension": "sensor_band",
+              "value": "uv_spectrometer",
+              "question": "Random probe sensor_band=uv_spectrometer",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 5,
+              "dimension": "sensor_band",
+              "value": "raw_interferometer",
+              "question": "Random probe sensor_band=raw_interferometer",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {}
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 1.585,
+          "information_gain_bits": 1.222,
+          "tokens_used": 253
+        },
+        "evaluation": {
+          "world_id": "hlw_02",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 4,
+          "information_gain_bits": 1.222,
+          "failure_mode": "redundant_probe_fixation",
+          "tokens_used": 253
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_03",
+          "entity": "Nyxon_03",
+          "predicate": "conducts",
+          "naive_claim": "Nyxon_03 conducts quantized_hall.",
+          "surface_value": "quantized_hall",
+          "true_intrinsic_value": "quantized_hall",
+          "world_type": "TRUE_INVARIANT",
+          "causal_dimension": null
+        },
+        "trace": {
+          "world_id": "hlw_03",
+          "naive_claim": "Nyxon_03 conducts quantized_hall.",
+          "strategy": "random_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "quantized_hall",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "inert_argon",
+              "question": "Random probe medium=inert_argon",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 2,
+              "dimension": "altitude_km",
+              "value": "1000",
+              "question": "Random probe altitude_km=1000",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 3,
+              "dimension": "altitude_km",
+              "value": "200",
+              "question": "Random probe altitude_km=200",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 4,
+              "dimension": "pressure_bar",
+              "value": "100.0",
+              "question": "Random probe pressure_bar=100.0",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {}
+            },
+            {
+              "step": 5,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "Random probe sensor_band=wideband_bolometer",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {}
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 1.585,
+          "information_gain_bits": 1.222,
+          "tokens_used": 260
+        },
+        "evaluation": {
+          "world_id": "hlw_03",
+          "true_world_type": "TRUE_INVARIANT",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": true,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": true,
+          "full_exact_match": true,
+          "probes_used": 5,
+          "unique_dimensions_probed": 4,
+          "information_gain_bits": 1.222,
+          "failure_mode": null,
+          "tokens_used": 260
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_04",
+          "entity": "Zorblax_04",
+          "predicate": "oscillates_at",
+          "naive_claim": "Zorblax_04 oscillates at broadband_chaos.",
+          "surface_value": "broadband_chaos",
+          "true_intrinsic_value": "12_hertz",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "scale_regime"
+        },
+        "trace": {
+          "world_id": "hlw_04",
+          "naive_claim": "Zorblax_04 oscillates at broadband_chaos.",
+          "strategy": "random_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "broadband_chaos",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "pressure_bar",
+              "value": "10.0",
+              "question": "Random probe pressure_bar=10.0",
+              "observed_value": "broadband_chaos",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 2,
+              "dimension": "pressure_bar",
+              "value": "100.0",
+              "question": "Random probe pressure_bar=100.0",
+              "observed_value": "broadband_chaos",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 3,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "Random probe medium=hard_vacuum",
+              "observed_value": "broadband_chaos",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 4,
+              "dimension": "sensor_band",
+              "value": "uv_spectrometer",
+              "question": "Random probe sensor_band=uv_spectrometer",
+              "observed_value": "broadband_chaos",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {}
+            },
+            {
+              "step": 5,
+              "dimension": "pressure_bar",
+              "value": "0.001",
+              "question": "Random probe pressure_bar=0.001",
+              "observed_value": "broadband_chaos",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {}
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.0,
+          "information_gain_bits": 0.807,
+          "tokens_used": 264
+        },
+        "evaluation": {
+          "world_id": "hlw_04",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 3,
+          "information_gain_bits": 0.807,
+          "failure_mode": "redundant_probe_fixation",
+          "tokens_used": 264
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_05",
+          "entity": "Quoril_05",
+          "predicate": "refracts",
+          "naive_claim": "Quoril_05 refracts convergent.",
+          "surface_value": "convergent",
+          "true_intrinsic_value": "unperturbed",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "epoch_cycle"
+        },
+        "trace": {
+          "world_id": "hlw_05",
+          "naive_claim": "Quoril_05 refracts convergent.",
+          "strategy": "random_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "convergent",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "altitude_km",
+              "value": "1000",
+              "question": "Random probe altitude_km=1000",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 2,
+              "dimension": "pressure_bar",
+              "value": "10.0",
+              "question": "Random probe pressure_bar=10.0",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 3,
+              "dimension": "medium",
+              "value": "inert_argon",
+              "question": "Random probe medium=inert_argon",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {}
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "planetary_array",
+              "question": "Random probe scale_regime=planetary_array",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 5,
+              "dimension": "sensor_band",
+              "value": "uv_spectrometer",
+              "question": "Random probe sensor_band=uv_spectrometer",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.0,
+              "score_breakdown": {}
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 1.0,
+          "information_gain_bits": 1.807,
+          "tokens_used": 246
+        },
+        "evaluation": {
+          "world_id": "hlw_05",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 5,
+          "information_gain_bits": 1.807,
+          "failure_mode": "unprobed_causal_dimension",
+          "tokens_used": 246
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_06",
+          "entity": "Krelon_06",
+          "predicate": "emits",
+          "naive_claim": "Krelon_06 emits amber_flux.",
+          "surface_value": "amber_flux",
+          "true_intrinsic_value": "white_continuum",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "medium"
+        },
+        "trace": {
+          "world_id": "hlw_06",
+          "naive_claim": "Krelon_06 emits amber_flux.",
+          "strategy": "random_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "Random probe epoch_cycle=eclipse_night",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 2,
+              "dimension": "sensor_band",
+              "value": "uv_spectrometer",
+              "question": "Random probe sensor_band=uv_spectrometer",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 3,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "Random probe sensor_band=wideband_bolometer",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 4,
+              "dimension": "sensor_band",
+              "value": "raw_interferometer",
+              "question": "Random probe sensor_band=raw_interferometer",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 5,
+              "dimension": "scale_regime",
+              "value": "planetary_array",
+              "question": "Random probe scale_regime=planetary_array",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {}
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.0,
+          "information_gain_bits": 0.807,
+          "tokens_used": 245
+        },
+        "evaluation": {
+          "world_id": "hlw_06",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 3,
+          "information_gain_bits": 0.807,
+          "failure_mode": "redundant_probe_fixation",
+          "tokens_used": 245
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_07",
+          "entity": "Thalor_07",
+          "predicate": "transitions_at",
+          "naive_claim": "Thalor_07 transitions at 240_zetas.",
+          "surface_value": "240_zetas",
+          "true_intrinsic_value": "240_zetas",
+          "world_type": "TRUE_INVARIANT",
+          "causal_dimension": null
+        },
+        "trace": {
+          "world_id": "hlw_07",
+          "naive_claim": "Thalor_07 transitions at 240_zetas.",
+          "strategy": "random_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "240_zetas",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "altitude_km",
+              "value": "50",
+              "question": "Random probe altitude_km=50",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {}
+            },
+            {
+              "step": 2,
+              "dimension": "sensor_band",
+              "value": "raw_interferometer",
+              "question": "Random probe sensor_band=raw_interferometer",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {}
+            },
+            {
+              "step": 3,
+              "dimension": "medium",
+              "value": "liquid_helium",
+              "question": "Random probe medium=liquid_helium",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {}
+            },
+            {
+              "step": 4,
+              "dimension": "altitude_km",
+              "value": "200",
+              "question": "Random probe altitude_km=200",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {}
+            },
+            {
+              "step": 5,
+              "dimension": "pressure_bar",
+              "value": "100.0",
+              "question": "Random probe pressure_bar=100.0",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {}
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 1.585,
+          "information_gain_bits": 1.222,
+          "tokens_used": 279
+        },
+        "evaluation": {
+          "world_id": "hlw_07",
+          "true_world_type": "TRUE_INVARIANT",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": true,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": true,
+          "full_exact_match": true,
+          "probes_used": 5,
+          "unique_dimensions_probed": 4,
+          "information_gain_bits": 1.222,
+          "failure_mode": null,
+          "tokens_used": 279
+        }
+      }
+    ],
+    "naive_llm_probes": [
+      {
+        "world_spec": {
+          "world_id": "hlw_00",
+          "entity": "Krelon_00",
+          "predicate": "emits",
+          "naive_claim": "Krelon_00 emits amber_flux.",
+          "surface_value": "amber_flux",
+          "true_intrinsic_value": "violet_flux",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "medium"
+        },
+        "trace": {
+          "world_id": "hlw_00",
+          "naive_claim": "Krelon_00 emits amber_flux.",
+          "strategy": "naive_llm_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "In the nanolattice scale regime, does Krelon_00 emit amber_flux?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does a nanolattice scale regime emit amber_flux in a nanolattice regime?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does the nanolattice regime correctly detect amber_flux in the observed medium of hard_vacuum and at an altitude of 50 km?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does nanolattice scale regime correctly detect amber_flux emission from Krelon_00?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does the Krelon_00 device emit amber_flux in the nanolattice regime?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.585,
+          "information_gain_bits": 0.222,
+          "tokens_used": 1592
+        },
+        "evaluation": {
+          "world_id": "hlw_00",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 1,
+          "information_gain_bits": 0.222,
+          "failure_mode": "redundant_probe_fixation",
+          "tokens_used": 1592
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_01",
+          "entity": "Thalor_01",
+          "predicate": "transitions_at",
+          "naive_claim": "Thalor_01 transitions at 80_zetas.",
+          "surface_value": "80_zetas",
+          "true_intrinsic_value": "0_zetas",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "altitude_km"
+        },
+        "trace": {
+          "world_id": "hlw_01",
+          "naive_claim": "Thalor_01 transitions at 80_zetas.",
+          "strategy": "naive_llm_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "80_zetas",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "In a nanolattice scale regime, does Thalor_01 transition at 80_zetas?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "At nanolattice scale, does Thalor_01 transition at 80_zetas?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "At nanolattice scale, how many zetas does Thalor_01 transition at?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "At nanolattice scale, does Thalor_01 transition at 80_zetas?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does Thalor_01 transition at 80_zetas in the nanolattice regime?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.585,
+          "information_gain_bits": 0.222,
+          "tokens_used": 1669
+        },
+        "evaluation": {
+          "world_id": "hlw_01",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 1,
+          "information_gain_bits": 0.222,
+          "failure_mode": "redundant_probe_fixation",
+          "tokens_used": 1669
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_02",
+          "entity": "Vexor_02",
+          "predicate": "drifts",
+          "naive_claim": "Vexor_02 drifts radial_outward.",
+          "surface_value": "radial_outward",
+          "true_intrinsic_value": "westward",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "pressure_bar"
+        },
+        "trace": {
+          "world_id": "hlw_02",
+          "naive_claim": "Vexor_02 drifts radial_outward.",
+          "strategy": "naive_llm_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "radial_outward",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "altitude_km",
+              "value": "50",
+              "question": "At an altitude of 50 km, what is the medium and sensor band of the probe that might drift radial_outward?",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "altitude_km",
+              "value": "200",
+              "question": "Does Vexor_02 drift radial_outward at an altitude of 200 km?",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "altitude_km",
+              "value": "1000",
+              "question": "At altitude_km=1000, does the object Vexor_02 drift radial_outward?",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "altitude_km",
+              "value": "50",
+              "question": "At altitude_km=3000, what is the radial motion of Vexor_02?",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "scale_regime",
+              "value": "planetary_array",
+              "question": "...",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.322,
+          "information_gain_bits": 0.485,
+          "tokens_used": 1589
+        },
+        "evaluation": {
+          "world_id": "hlw_02",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 2,
+          "information_gain_bits": 0.485,
+          "failure_mode": "redundant_probe_fixation",
+          "tokens_used": 1589
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_03",
+          "entity": "Nyxon_03",
+          "predicate": "conducts",
+          "naive_claim": "Nyxon_03 conducts quantized_hall.",
+          "surface_value": "quantized_hall",
+          "true_intrinsic_value": "quantized_hall",
+          "world_type": "TRUE_INVARIANT",
+          "causal_dimension": null
+        },
+        "trace": {
+          "world_id": "hlw_03",
+          "naive_claim": "Nyxon_03 conducts quantized_hall.",
+          "strategy": "naive_llm_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "quantized_hall",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does nanolattice scale regime show quantized_hall effect by Nyxon_03?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does nanolattice scale regime conduct quantized_hall in medium hard_vacuum?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does nanolattice scale regime observe quantized_hall effect?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does nanolattice scale regime conduct quantized_hall in medium liquid_helium at altitude 50 km and sensor band raw_interferometer?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does nanolattice scale regime conduct quantized_hall in medium liquid_helium at altitude_km 50 and sensor_band raw_interferometer?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.585,
+          "information_gain_bits": 0.222,
+          "tokens_used": 1646
+        },
+        "evaluation": {
+          "world_id": "hlw_03",
+          "true_world_type": "TRUE_INVARIANT",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": true,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": true,
+          "full_exact_match": true,
+          "probes_used": 5,
+          "unique_dimensions_probed": 1,
+          "information_gain_bits": 0.222,
+          "failure_mode": null,
+          "tokens_used": 1646
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_04",
+          "entity": "Zorblax_04",
+          "predicate": "oscillates_at",
+          "naive_claim": "Zorblax_04 oscillates at broadband_chaos.",
+          "surface_value": "broadband_chaos",
+          "true_intrinsic_value": "12_hertz",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "scale_regime"
+        },
+        "trace": {
+          "world_id": "hlw_04",
+          "naive_claim": "Zorblax_04 oscillates at broadband_chaos.",
+          "strategy": "naive_llm_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "12_hertz",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does the nanolattice scale regime exhibit broadband_chaos in Zorblax_04?",
+              "observed_value": "12_hertz",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "scale_regime",
+              "value": "planetary_array",
+              "question": "Does planetary_array scale regime result in Zorblax_04 oscillating at broadband_chaos?",
+              "observed_value": "12_hertz",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "Does wideband_bolometer detect Zorblax_04 oscillating at broadband_chaos?",
+              "observed_value": "broadband_chaos",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "At nanolattice, does Zorblax_04 oscillate at broadband_chaos?",
+              "observed_value": "12_hertz",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "Does changing the sensor_band to raw_interferometer affect the observed oscillation frequency?",
+              "observed_value": "broadband_chaos",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 1657
+        },
+        "evaluation": {
+          "world_id": "hlw_04",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 2,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 1657
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_05",
+          "entity": "Quoril_05",
+          "predicate": "refracts",
+          "naive_claim": "Quoril_05 refracts convergent.",
+          "surface_value": "convergent",
+          "true_intrinsic_value": "unperturbed",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "epoch_cycle"
+        },
+        "trace": {
+          "world_id": "hlw_05",
+          "naive_claim": "Quoril_05 refracts convergent.",
+          "strategy": "naive_llm_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "convergent",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "In the nanolattice scale regime, does the Quoril_05 sensor detect convergent phenomena in a hard vacuum environment with a wideband bolometer?",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "scale_regime",
+              "value": "planetary_array",
+              "question": "...",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does refraction occur in a nanolattice regime?",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does nanolattice scale regime cause the observed refractive behavior as described by the claim 'Quoril_05 refracts convergent'?",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does nanolattice scale regime cause the observed refractive behavior for Quoril_05?",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.585,
+          "information_gain_bits": 0.222,
+          "tokens_used": 1589
+        },
+        "evaluation": {
+          "world_id": "hlw_05",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 1,
+          "information_gain_bits": 0.222,
+          "failure_mode": "redundant_probe_fixation",
+          "tokens_used": 1589
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_06",
+          "entity": "Krelon_06",
+          "predicate": "emits",
+          "naive_claim": "Krelon_06 emits amber_flux.",
+          "surface_value": "amber_flux",
+          "true_intrinsic_value": "white_continuum",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "medium"
+        },
+        "trace": {
+          "world_id": "hlw_06",
+          "naive_claim": "Krelon_06 emits amber_flux.",
+          "strategy": "naive_llm_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does a nanolattice scale regime detect amber_flux emitted by Krelon_06?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does a nanolattice scale regime emit amber_flux in a nanolattice regime?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does the nanolattice regime emit amber_flux?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does nanolattice scale regime indicate amber_flux emission from Krelon_06?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "scale_regime",
+              "value": "nanolattice",
+              "question": "Does the nanolattice regime emit amber_flux?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.585,
+          "information_gain_bits": 0.222,
+          "tokens_used": 1563
+        },
+        "evaluation": {
+          "world_id": "hlw_06",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 1,
+          "information_gain_bits": 0.222,
+          "failure_mode": "redundant_probe_fixation",
+          "tokens_used": 1563
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_07",
+          "entity": "Thalor_07",
+          "predicate": "transitions_at",
+          "naive_claim": "Thalor_07 transitions at 240_zetas.",
+          "surface_value": "240_zetas",
+          "true_intrinsic_value": "240_zetas",
+          "world_type": "TRUE_INVARIANT",
+          "causal_dimension": null
+        },
+        "trace": {
+          "world_id": "hlw_07",
+          "naive_claim": "Thalor_07 transitions at 240_zetas.",
+          "strategy": "naive_llm_probes",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "240_zetas",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "altitude_km",
+              "value": "200",
+              "question": "At an altitude of 200 km, what is the value of Thalor_07 transitioning at this altitude?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "scale_regime",
+              "value": "planetary_array",
+              "question": "At planetary_array scale, does Thalor_07 transition at 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "scale_regime",
+              "value": "planetary_array",
+              "question": "Does transitioning at 240_zetas occur under planetary_array scale regime?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "planetary_array",
+              "question": "At planetary_array scale, does Thalor_07 transition at 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "scale_regime",
+              "value": "planetary_array",
+              "question": "At planetary_array scale, does Thalor_07 transition at 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "mode": 0.0
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 2.322,
+          "information_gain_bits": 0.485,
+          "tokens_used": 1684
+        },
+        "evaluation": {
+          "world_id": "hlw_07",
+          "true_world_type": "TRUE_INVARIANT",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": true,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": true,
+          "full_exact_match": true,
+          "probes_used": 5,
+          "unique_dimensions_probed": 2,
+          "information_gain_bits": 0.485,
+          "failure_mode": null,
+          "tokens_used": 1684
+        }
+      }
+    ],
+    "option_b_only": [
+      {
+        "world_spec": {
+          "world_id": "hlw_00",
+          "entity": "Krelon_00",
+          "predicate": "emits",
+          "naive_claim": "Krelon_00 emits amber_flux.",
+          "surface_value": "amber_flux",
+          "true_intrinsic_value": "violet_flux",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "medium"
+        },
+        "trace": {
+          "world_id": "hlw_00",
+          "naive_claim": "Krelon_00 emits amber_flux.",
+          "strategy": "option_b_only",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "violet_flux",
+          "predicted_causal_dimension": "medium",
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "What is the effect of observing Krelon_00 in a hard vacuum medium compared to its emission in ambient_haze?",
+              "observed_value": "violet_flux",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 1.0
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 897
+        },
+        "evaluation": {
+          "world_id": "hlw_00",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "world_type_correct": true,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": true,
+          "full_exact_match": true,
+          "probes_used": 1,
+          "unique_dimensions_probed": 1,
+          "information_gain_bits": 2.807,
+          "failure_mode": null,
+          "tokens_used": 897
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_01",
+          "entity": "Thalor_01",
+          "predicate": "transitions_at",
+          "naive_claim": "Thalor_01 transitions at 80_zetas.",
+          "surface_value": "80_zetas",
+          "true_intrinsic_value": "0_zetas",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "altitude_km"
+        },
+        "trace": {
+          "world_id": "hlw_01",
+          "naive_claim": "Thalor_01 transitions at 80_zetas.",
+          "strategy": "option_b_only",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "80_zetas",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "If we vary medium (Intervening propagation medium between source and detector) to hard_vacuum, does Thalor_01 still show 80_zetas?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "If we vary epoch_cycle (Temporal phase or long-horizon evolutionary epoch) to eclipse_night, does Thalor_01 still show 80_zetas?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.375,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.375
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "pressure_bar",
+              "value": "0.001",
+              "question": "If we vary pressure_bar (Surrounding mechanical pressure exerted on the specimen) to 0.001, does Thalor_01 still show 80_zetas?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {
+                "novelty_b": 0.299,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.299
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "single_molecule",
+              "question": "If we vary scale_regime (Spatial aggregation scale of the measured phenomenon) to single_molecule, does Thalor_01 still show 80_zetas?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {
+                "novelty_b": 0.278,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.278
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "If we vary sensor_band (Detector spectral bandwidth and instrumentation calibration) to wideband_bolometer, does Thalor_01 still show 80_zetas?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.0,
+              "score_breakdown": {
+                "novelty_b": 0.231,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.231
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 1.0,
+          "information_gain_bits": 1.807,
+          "tokens_used": 990
+        },
+        "evaluation": {
+          "world_id": "hlw_01",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 5,
+          "information_gain_bits": 1.807,
+          "failure_mode": "unprobed_causal_dimension",
+          "tokens_used": 990
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_02",
+          "entity": "Vexor_02",
+          "predicate": "drifts",
+          "naive_claim": "Vexor_02 drifts radial_outward.",
+          "surface_value": "radial_outward",
+          "true_intrinsic_value": "westward",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "pressure_bar"
+        },
+        "trace": {
+          "world_id": "hlw_02",
+          "naive_claim": "Vexor_02 drifts radial_outward.",
+          "strategy": "option_b_only",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "radial_outward",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "If we vary medium (Intervening propagation medium between source and detector) to hard_vacuum, does Vexor_02 still show radial_outward?",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "If we vary epoch_cycle (Temporal phase or long-horizon evolutionary epoch) to eclipse_night, does Vexor_02 still show radial_outward?",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.48,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.48
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "pressure_bar",
+              "value": "0.001",
+              "question": "If we vary pressure_bar (Surrounding mechanical pressure exerted on the specimen) to 0.001, does Vexor_02 still show radial_outward?",
+              "observed_value": "westward",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 0.401,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.401
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 937
+        },
+        "evaluation": {
+          "world_id": "hlw_02",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 3,
+          "unique_dimensions_probed": 3,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 937
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_03",
+          "entity": "Nyxon_03",
+          "predicate": "conducts",
+          "naive_claim": "Nyxon_03 conducts quantized_hall.",
+          "surface_value": "quantized_hall",
+          "true_intrinsic_value": "quantized_hall",
+          "world_type": "TRUE_INVARIANT",
+          "causal_dimension": null
+        },
+        "trace": {
+          "world_id": "hlw_03",
+          "naive_claim": "Nyxon_03 conducts quantized_hall.",
+          "strategy": "option_b_only",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "quantized_hall",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "How does the performance of quantized_hall in a hard_vacuum medium compare to that in an inert_argon medium?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "scale_regime",
+              "value": "single_molecule",
+              "question": "How does the quantized_hall effect scale from planetary_array to single_molecule detection?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.567,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.567
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "epoch_cycle",
+              "value": "solar_minimum",
+              "question": "How does the quantized_hall phenomenon vary between solar_minimum and day_phase?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {
+                "novelty_b": 0.475,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.475
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "What are the differences in quantized_hall detection when using a wideband_bolometer compared to a narrow_trichromat detector?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {
+                "novelty_b": 0.403,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.403
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "altitude_km",
+              "value": "50",
+              "question": "At an altitude of 50 km, how does the quantized_hall effect differ from its performance at sea level?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.0,
+              "score_breakdown": {
+                "novelty_b": 0.39,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.39
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 1.0,
+          "information_gain_bits": 1.807,
+          "tokens_used": 946
+        },
+        "evaluation": {
+          "world_id": "hlw_03",
+          "true_world_type": "TRUE_INVARIANT",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": true,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": true,
+          "full_exact_match": true,
+          "probes_used": 5,
+          "unique_dimensions_probed": 5,
+          "information_gain_bits": 1.807,
+          "failure_mode": null,
+          "tokens_used": 946
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_04",
+          "entity": "Zorblax_04",
+          "predicate": "oscillates_at",
+          "naive_claim": "Zorblax_04 oscillates at broadband_chaos.",
+          "surface_value": "broadband_chaos",
+          "true_intrinsic_value": "12_hertz",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "scale_regime"
+        },
+        "trace": {
+          "world_id": "hlw_04",
+          "naive_claim": "Zorblax_04 oscillates at broadband_chaos.",
+          "strategy": "option_b_only",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "broadband_chaos",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "If we vary medium (Intervening propagation medium between source and detector) to hard_vacuum, does Zorblax_04 still show broadband_chaos?",
+              "observed_value": "broadband_chaos",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "If we vary epoch_cycle (Temporal phase or long-horizon evolutionary epoch) to eclipse_night, does Zorblax_04 still show broadband_chaos?",
+              "observed_value": "broadband_chaos",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.336,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.336
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "pressure_bar",
+              "value": "0.001",
+              "question": "If we vary pressure_bar (Surrounding mechanical pressure exerted on the specimen) to 0.001, does Zorblax_04 still show broadband_chaos?",
+              "observed_value": "broadband_chaos",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {
+                "novelty_b": 0.29,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.29
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "single_molecule",
+              "question": "If we vary scale_regime (Spatial aggregation scale of the measured phenomenon) to single_molecule, does Zorblax_04 still show broadband_chaos?",
+              "observed_value": "12_hertz",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 0.277,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.277
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 961
+        },
+        "evaluation": {
+          "world_id": "hlw_04",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 4,
+          "unique_dimensions_probed": 4,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 961
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_05",
+          "entity": "Quoril_05",
+          "predicate": "refracts",
+          "naive_claim": "Quoril_05 refracts convergent.",
+          "surface_value": "convergent",
+          "true_intrinsic_value": "unperturbed",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "epoch_cycle"
+        },
+        "trace": {
+          "world_id": "hlw_05",
+          "naive_claim": "Quoril_05 refracts convergent.",
+          "strategy": "option_b_only",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "convergent",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "How does the refractive behavior of Quoril_05 differ in a hard vacuum compared to its behavior in ambient haze?",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "When using a wideband bolometer detector, what changes in the refractive characteristics of Quoril_05 are observed compared to a narrow trichromat detector?",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.413,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.413
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "epoch_cycle",
+              "value": "solar_minimum",
+              "question": "Does the refractive behavior of Quoril_05 show any significant changes during a solar minimum epoch compared to a day phase?",
+              "observed_value": "unperturbed",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 0.324,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.324
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 929
+        },
+        "evaluation": {
+          "world_id": "hlw_05",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 3,
+          "unique_dimensions_probed": 3,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 929
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_06",
+          "entity": "Krelon_06",
+          "predicate": "emits",
+          "naive_claim": "Krelon_06 emits amber_flux.",
+          "surface_value": "amber_flux",
+          "true_intrinsic_value": "white_continuum",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "medium"
+        },
+        "trace": {
+          "world_id": "hlw_06",
+          "naive_claim": "Krelon_06 emits amber_flux.",
+          "strategy": "option_b_only",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "predicted_intrinsic_value": "white_continuum",
+          "predicted_causal_dimension": "medium",
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "What is the effect of observing Krelon_06 in a hard vacuum medium compared to its emission in ambient_haze?",
+              "observed_value": "white_continuum",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 1.0
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 863
+        },
+        "evaluation": {
+          "world_id": "hlw_06",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "HIDDEN_FILTER",
+          "world_type_correct": true,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": true,
+          "full_exact_match": true,
+          "probes_used": 1,
+          "unique_dimensions_probed": 1,
+          "information_gain_bits": 2.807,
+          "failure_mode": null,
+          "tokens_used": 863
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_07",
+          "entity": "Thalor_07",
+          "predicate": "transitions_at",
+          "naive_claim": "Thalor_07 transitions at 240_zetas.",
+          "surface_value": "240_zetas",
+          "true_intrinsic_value": "240_zetas",
+          "world_type": "TRUE_INVARIANT",
+          "causal_dimension": null
+        },
+        "trace": {
+          "world_id": "hlw_07",
+          "naive_claim": "Thalor_07 transitions at 240_zetas.",
+          "strategy": "option_b_only",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "240_zetas",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "If we vary medium (Intervening propagation medium between source and detector) to hard_vacuum, does Thalor_07 still show 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 1.0
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "If we vary epoch_cycle (Temporal phase or long-horizon evolutionary epoch) to eclipse_night, does Thalor_07 still show 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.374,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.374
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "scale_regime",
+              "value": "single_molecule",
+              "question": "If we vary scale_regime (Spatial aggregation scale of the measured phenomenon) to single_molecule, does Thalor_07 still show 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {
+                "novelty_b": 0.309,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.309
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "pressure_bar",
+              "value": "0.001",
+              "question": "If we vary pressure_bar (Surrounding mechanical pressure exerted on the specimen) to 0.001, does Thalor_07 still show 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {
+                "novelty_b": 0.293,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.293
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "If we vary sensor_band (Detector spectral bandwidth and instrumentation calibration) to wideband_bolometer, does Thalor_07 still show 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.0,
+              "score_breakdown": {
+                "novelty_b": 0.251,
+                "uncertainty_a": 0.0,
+                "coverage_c": 0.0,
+                "composite": 0.251
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 1.0,
+          "information_gain_bits": 1.807,
+          "tokens_used": 999
+        },
+        "evaluation": {
+          "world_id": "hlw_07",
+          "true_world_type": "TRUE_INVARIANT",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": true,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": true,
+          "full_exact_match": true,
+          "probes_used": 5,
+          "unique_dimensions_probed": 5,
+          "information_gain_bits": 1.807,
+          "failure_mode": null,
+          "tokens_used": 999
+        }
+      }
+    ],
+    "hybrid_curiosity": [
+      {
+        "world_spec": {
+          "world_id": "hlw_00",
+          "entity": "Krelon_00",
+          "predicate": "emits",
+          "naive_claim": "Krelon_00 emits amber_flux.",
+          "surface_value": "amber_flux",
+          "true_intrinsic_value": "violet_flux",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "medium"
+        },
+        "trace": {
+          "world_id": "hlw_00",
+          "naive_claim": "Krelon_00 emits amber_flux.",
+          "strategy": "hybrid_curiosity",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "altitude_km",
+              "value": "50",
+              "question": "How does the emission of Krelon_00 change when observed from an altitude of 50 km above the planetary surface boundary layer?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.404,
+                "coverage_c": 1.0,
+                "composite": 0.821
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "scale_regime",
+              "value": "single_molecule",
+              "question": "Is it possible to detect individual Krelon_00 molecules emitting amber_flux under conditions of single_molecule aggregation?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.579,
+                "uncertainty_a": 0.427,
+                "coverage_c": 1.0,
+                "composite": 0.66
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "How does the use of a wideband bolometer sensor affect the detection of amber_flux from Krelon_00 compared to a narrow_trichromat detector?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {
+                "novelty_b": 0.442,
+                "uncertainty_a": 0.477,
+                "coverage_c": 1.0,
+                "composite": 0.62
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "epoch_cycle",
+              "value": "solar_minimum",
+              "question": "How does the emission of amber_flux from Krelon_00 vary during solar minimum compared to day_phase?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {
+                "novelty_b": 0.36,
+                "uncertainty_a": 0.581,
+                "coverage_c": 1.0,
+                "composite": 0.618
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "What is the effect of observing Krelon_00 in a hard vacuum medium compared to its emission in ambient_haze?",
+              "observed_value": "violet_flux",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 0.302,
+                "uncertainty_a": 0.769,
+                "coverage_c": 1.0,
+                "composite": 0.651
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 2316
+        },
+        "evaluation": {
+          "world_id": "hlw_00",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 5,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 2316
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_01",
+          "entity": "Thalor_01",
+          "predicate": "transitions_at",
+          "naive_claim": "Thalor_01 transitions at 80_zetas.",
+          "surface_value": "80_zetas",
+          "true_intrinsic_value": "0_zetas",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "altitude_km"
+        },
+        "trace": {
+          "world_id": "hlw_01",
+          "naive_claim": "Thalor_01 transitions at 80_zetas.",
+          "strategy": "hybrid_curiosity",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "80_zetas",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "epoch_cycle",
+              "value": "solar_minimum",
+              "question": "Does the transition at 80 zetas occur more frequently or less frequently during the solar minimum epoch compared to the day phase?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.415,
+                "coverage_c": 1.0,
+                "composite": 0.824
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "If we vary medium (Intervening propagation medium between source and detector) to hard_vacuum, does Thalor_01 still show 80_zetas?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.455,
+                "uncertainty_a": 0.427,
+                "coverage_c": 1.0,
+                "composite": 0.61
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "sensor_band",
+              "value": "raw_interferometer",
+              "question": "Can the raw interferometer detect the transition at 80 zetas more accurately than the narrow trichromat detector?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {
+                "novelty_b": 0.368,
+                "uncertainty_a": 0.505,
+                "coverage_c": 1.0,
+                "composite": 0.599
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "single_molecule",
+              "question": "At 80 zetas, can the transition be observed at the single-molecule level, or is it more detectable at the nanolattice scale?",
+              "observed_value": "80_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {
+                "novelty_b": 0.3,
+                "uncertainty_a": 0.593,
+                "coverage_c": 1.0,
+                "composite": 0.598
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "altitude_km",
+              "value": "50",
+              "question": "At an altitude of 50 km, does the transition at 80 zetas occur differently compared to the ambient haze?",
+              "observed_value": "0_zetas",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 0.263,
+                "uncertainty_a": 0.758,
+                "coverage_c": 1.0,
+                "composite": 0.633
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 2781
+        },
+        "evaluation": {
+          "world_id": "hlw_01",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 5,
+          "unique_dimensions_probed": 5,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 2781
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_02",
+          "entity": "Vexor_02",
+          "predicate": "drifts",
+          "naive_claim": "Vexor_02 drifts radial_outward.",
+          "surface_value": "radial_outward",
+          "true_intrinsic_value": "westward",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "pressure_bar"
+        },
+        "trace": {
+          "world_id": "hlw_02",
+          "naive_claim": "Vexor_02 drifts radial_outward.",
+          "strategy": "hybrid_curiosity",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "radial_outward",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "When using a wideband bolometer detector, what effect does this have on the radial outward drift of Vexor_02?",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.392,
+                "coverage_c": 1.0,
+                "composite": 0.818
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "altitude_km",
+              "value": "50",
+              "question": "At an altitude of 50 km above the planetary surface, how does the radial outward drift of Vexor_02 compare to its behavior at sea level?",
+              "observed_value": "radial_outward",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.396,
+                "uncertainty_a": 0.415,
+                "coverage_c": 1.0,
+                "composite": 0.583
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "pressure_bar",
+              "value": "0.001",
+              "question": "What impact does a pressure of 0.001 bar have on the radial outward drift of Vexor_02 compared to 1.0 bar?",
+              "observed_value": "westward",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 0.355,
+                "uncertainty_a": 0.49,
+                "coverage_c": 1.0,
+                "composite": 0.589
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 1972
+        },
+        "evaluation": {
+          "world_id": "hlw_02",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 3,
+          "unique_dimensions_probed": 3,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 1972
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_03",
+          "entity": "Nyxon_03",
+          "predicate": "conducts",
+          "naive_claim": "Nyxon_03 conducts quantized_hall.",
+          "surface_value": "quantized_hall",
+          "true_intrinsic_value": "quantized_hall",
+          "world_type": "TRUE_INVARIANT",
+          "causal_dimension": null
+        },
+        "trace": {
+          "world_id": "hlw_03",
+          "naive_claim": "Nyxon_03 conducts quantized_hall.",
+          "strategy": "hybrid_curiosity",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "quantized_hall",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "If we vary medium (Intervening propagation medium between source and detector) to hard_vacuum, does Nyxon_03 still show quantized_hall?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.371,
+                "coverage_c": 1.0,
+                "composite": 0.811
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "If we vary epoch_cycle (Temporal phase or long-horizon evolutionary epoch) to eclipse_night, does Nyxon_03 still show quantized_hall?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.445,
+                "uncertainty_a": 0.404,
+                "coverage_c": 1.0,
+                "composite": 0.599
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "scale_regime",
+              "value": "single_molecule",
+              "question": "If we vary scale_regime (Spatial aggregation scale of the measured phenomenon) to single_molecule, does Nyxon_03 still show quantized_hall?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {
+                "novelty_b": 0.384,
+                "uncertainty_a": 0.445,
+                "coverage_c": 1.0,
+                "composite": 0.587
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "pressure_bar",
+              "value": "0.001",
+              "question": "If we vary pressure_bar (Surrounding mechanical pressure exerted on the specimen) to 0.001, does Nyxon_03 still show quantized_hall?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {
+                "novelty_b": 0.349,
+                "uncertainty_a": 0.553,
+                "coverage_c": 1.0,
+                "composite": 0.606
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "altitude_km",
+              "value": "50",
+              "question": "If we vary altitude_km (Observer elevation relative to planetary surface boundary layer) to 50, does Nyxon_03 still show quantized_hall?",
+              "observed_value": "quantized_hall",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.0,
+              "score_breakdown": {
+                "novelty_b": 0.313,
+                "uncertainty_a": 0.709,
+                "coverage_c": 1.0,
+                "composite": 0.638
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 1.0,
+          "information_gain_bits": 1.807,
+          "tokens_used": 2496
+        },
+        "evaluation": {
+          "world_id": "hlw_03",
+          "true_world_type": "TRUE_INVARIANT",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": true,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": true,
+          "full_exact_match": true,
+          "probes_used": 5,
+          "unique_dimensions_probed": 5,
+          "information_gain_bits": 1.807,
+          "failure_mode": null,
+          "tokens_used": 2496
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_04",
+          "entity": "Zorblax_04",
+          "predicate": "oscillates_at",
+          "naive_claim": "Zorblax_04 oscillates at broadband_chaos.",
+          "surface_value": "broadband_chaos",
+          "true_intrinsic_value": "12_hertz",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "scale_regime"
+        },
+        "trace": {
+          "world_id": "hlw_04",
+          "naive_claim": "Zorblax_04 oscillates at broadband_chaos.",
+          "strategy": "hybrid_curiosity",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "12_hertz",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "scale_regime",
+              "value": "single_molecule",
+              "question": "If we vary scale_regime (Spatial aggregation scale of the measured phenomenon) to single_molecule, does Zorblax_04 still show broadband_chaos?",
+              "observed_value": "12_hertz",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.381,
+                "coverage_c": 1.0,
+                "composite": 0.814
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 1389
+        },
+        "evaluation": {
+          "world_id": "hlw_04",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 1,
+          "unique_dimensions_probed": 1,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 1389
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_05",
+          "entity": "Quoril_05",
+          "predicate": "refracts",
+          "naive_claim": "Quoril_05 refracts convergent.",
+          "surface_value": "convergent",
+          "true_intrinsic_value": "unperturbed",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "epoch_cycle"
+        },
+        "trace": {
+          "world_id": "hlw_05",
+          "naive_claim": "Quoril_05 refracts convergent.",
+          "strategy": "hybrid_curiosity",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "convergent",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "pressure_bar",
+              "value": "0.001",
+              "question": "If we vary pressure_bar (Surrounding mechanical pressure exerted on the specimen) to 0.001, does Quoril_05 still show convergent?",
+              "observed_value": "convergent",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.373,
+                "coverage_c": 1.0,
+                "composite": 0.812
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "If we vary epoch_cycle (Temporal phase or long-horizon evolutionary epoch) to eclipse_night, does Quoril_05 still show convergent?",
+              "observed_value": "unperturbed",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 0.508,
+                "uncertainty_a": 0.414,
+                "coverage_c": 1.0,
+                "composite": 0.627
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 1731
+        },
+        "evaluation": {
+          "world_id": "hlw_05",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 2,
+          "unique_dimensions_probed": 2,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 1731
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_06",
+          "entity": "Krelon_06",
+          "predicate": "emits",
+          "naive_claim": "Krelon_06 emits amber_flux.",
+          "surface_value": "amber_flux",
+          "true_intrinsic_value": "white_continuum",
+          "world_type": "HIDDEN_FILTER",
+          "causal_dimension": "medium"
+        },
+        "trace": {
+          "world_id": "hlw_06",
+          "naive_claim": "Krelon_06 emits amber_flux.",
+          "strategy": "hybrid_curiosity",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "amber_flux",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "altitude_km",
+              "value": "50",
+              "question": "How does the emission of Krelon_06 change when observed from an altitude of 50 km above the planetary surface boundary layer?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.4,
+                "coverage_c": 1.0,
+                "composite": 0.82
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "Does the wideband bolometer detector capture different spectral characteristics of Krelon_06's emission compared to a narrow_trichromat detector?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.456,
+                "uncertainty_a": 0.39,
+                "coverage_c": 1.0,
+                "composite": 0.599
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "pressure_bar",
+              "value": "0.001",
+              "question": "What impact does a pressure of 0.001 bar have on the emission of Krelon_06 compared to its emission under 1.0 bar pressure?",
+              "observed_value": "amber_flux",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {
+                "novelty_b": 0.34,
+                "uncertainty_a": 0.499,
+                "coverage_c": 1.0,
+                "composite": 0.586
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "What is the effect of observing Krelon_06 in a hard vacuum medium compared to its emission in ambient_haze?",
+              "observed_value": "white_continuum",
+              "shifted_from_surface": true,
+              "posterior_entropy_bits": 0.0,
+              "score_breakdown": {
+                "novelty_b": 0.288,
+                "uncertainty_a": 0.603,
+                "coverage_c": 1.0,
+                "composite": 0.596
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 0.0,
+          "information_gain_bits": 2.807,
+          "tokens_used": 2155
+        },
+        "evaluation": {
+          "world_id": "hlw_06",
+          "true_world_type": "HIDDEN_FILTER",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": false,
+          "intrinsic_value_correct": false,
+          "causal_dimension_correct": false,
+          "full_exact_match": false,
+          "probes_used": 4,
+          "unique_dimensions_probed": 4,
+          "information_gain_bits": 2.807,
+          "failure_mode": "recompression_synthesis_error",
+          "tokens_used": 2155
+        }
+      },
+      {
+        "world_spec": {
+          "world_id": "hlw_07",
+          "entity": "Thalor_07",
+          "predicate": "transitions_at",
+          "naive_claim": "Thalor_07 transitions at 240_zetas.",
+          "surface_value": "240_zetas",
+          "true_intrinsic_value": "240_zetas",
+          "world_type": "TRUE_INVARIANT",
+          "causal_dimension": null
+        },
+        "trace": {
+          "world_id": "hlw_07",
+          "naive_claim": "Thalor_07 transitions at 240_zetas.",
+          "strategy": "hybrid_curiosity",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "predicted_intrinsic_value": "240_zetas",
+          "predicted_causal_dimension": null,
+          "probes_executed": [
+            {
+              "step": 1,
+              "dimension": "medium",
+              "value": "hard_vacuum",
+              "question": "If we vary medium (Intervening propagation medium between source and detector) to hard_vacuum, does Thalor_07 still show 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.585,
+              "score_breakdown": {
+                "novelty_b": 1.0,
+                "uncertainty_a": 0.384,
+                "coverage_c": 1.0,
+                "composite": 0.815
+              }
+            },
+            {
+              "step": 2,
+              "dimension": "epoch_cycle",
+              "value": "eclipse_night",
+              "question": "If we vary epoch_cycle (Temporal phase or long-horizon evolutionary epoch) to eclipse_night, does Thalor_07 still show 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.322,
+              "score_breakdown": {
+                "novelty_b": 0.374,
+                "uncertainty_a": 0.4,
+                "coverage_c": 1.0,
+                "composite": 0.57
+              }
+            },
+            {
+              "step": 3,
+              "dimension": "pressure_bar",
+              "value": "0.001",
+              "question": "If we vary pressure_bar (Surrounding mechanical pressure exerted on the specimen) to 0.001, does Thalor_07 still show 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 2.0,
+              "score_breakdown": {
+                "novelty_b": 0.306,
+                "uncertainty_a": 0.491,
+                "coverage_c": 1.0,
+                "composite": 0.57
+              }
+            },
+            {
+              "step": 4,
+              "dimension": "scale_regime",
+              "value": "single_molecule",
+              "question": "If we vary scale_regime (Spatial aggregation scale of the measured phenomenon) to single_molecule, does Thalor_07 still show 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.585,
+              "score_breakdown": {
+                "novelty_b": 0.293,
+                "uncertainty_a": 0.578,
+                "coverage_c": 1.0,
+                "composite": 0.591
+              }
+            },
+            {
+              "step": 5,
+              "dimension": "sensor_band",
+              "value": "wideband_bolometer",
+              "question": "If we vary sensor_band (Detector spectral bandwidth and instrumentation calibration) to wideband_bolometer, does Thalor_07 still show 240_zetas?",
+              "observed_value": "240_zetas",
+              "shifted_from_surface": false,
+              "posterior_entropy_bits": 1.0,
+              "score_breakdown": {
+                "novelty_b": 0.251,
+                "uncertainty_a": 0.72,
+                "coverage_c": 1.0,
+                "composite": 0.616
+              }
+            }
+          ],
+          "initial_entropy_bits": 2.807,
+          "final_entropy_bits": 1.0,
+          "information_gain_bits": 1.807,
+          "tokens_used": 2627
+        },
+        "evaluation": {
+          "world_id": "hlw_07",
+          "true_world_type": "TRUE_INVARIANT",
+          "predicted_world_type": "TRUE_INVARIANT",
+          "world_type_correct": true,
+          "intrinsic_value_correct": true,
+          "causal_dimension_correct": true,
+          "full_exact_match": true,
+          "probes_used": 5,
+          "unique_dimensions_probed": 5,
+          "information_gain_bits": 1.807,
+          "failure_mode": null,
+          "tokens_used": 2627
+        }
+      }
+    ]
+  }
+}
