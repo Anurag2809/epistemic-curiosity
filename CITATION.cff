@@ -4,6 +4,7 @@ authors:
   - family-names: "Sajja"
     given-names: "Shanmukha Anurag"
     email: "anuragsajja28@gmail.com"
+    orcid: "https://orcid.org/0009-0003-5822-8227"
 title: "Epistemic Question Expansion in Small Language Models: Discovery Gains, Re-Compression Loss, and Weight-Space Capture"
 version: 1.0.0
 doi: 10.5281/zenodo.24663524

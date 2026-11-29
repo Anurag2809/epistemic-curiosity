@@ -1,7 +1,7 @@
 # Epistemic Question Expansion in Small Language Models: Discovery Gains, Re-Compression Loss, and Weight-Space Capture
 
 **Shanmukha Anurag Sajja**  
-`anuragsajja28@gmail.com`
+Independent Researcher · `anuragsajja28@gmail.com` · ORCID: `0009-0003-5822-8227`
 
 ---
 
