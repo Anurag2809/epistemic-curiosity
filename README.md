@@ -1,4 +1,4 @@
-# Finding Evidence Is Easier Than Using It: Counterfactual Dilution in Small Language Model Belief Revision
+# Epistemic Question Expansion in Small Language Models: Counterfactual Dilution Between Finding and Using Evidence
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24663523.svg)](https://doi.org/10.5281/zenodo.24663523)
 

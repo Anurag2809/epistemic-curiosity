@@ -1,4 +1,4 @@
-# Finding Evidence Is Easier Than Using It: Counterfactual Dilution in Small Language Model Belief Revision
+# Epistemic Question Expansion in Small Language Models: Counterfactual Dilution Between Finding and Using Evidence
 
 **Shanmukha Anurag Sajja**  
 Independent Researcher · `anuragsajja28@gmail.com` · ORCID: `0009-0003-5822-8227`  
