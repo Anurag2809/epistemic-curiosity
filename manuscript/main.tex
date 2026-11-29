@@ -5,6 +5,7 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{enumitem}
+\usepackage{array}
 
 \hypersetup{
     colorlinks=true,
@@ -25,46 +26,66 @@ Discovery Gains, Re-Compression Loss, and Weight-Space Capture}
 \maketitle
 
 \begin{abstract}
-Compact factual statements often compress away the observer's frame of reference. For example, \emph{``The Sun is yellow''} holds for a human observer looking through Earth's atmosphere, whereas in outer space solar radiation appears white; by contrast, \emph{``Pure gold has atomic number 79''} holds universally by atomic definition. Standard next-token language models tend to accept prompt framing passively, while unconstrained recursive questioning grows exponentially in compute cost. We investigate \textbf{budgeted epistemic question expansion}, a framework in which a small language model (\texttt{Qwen2.5-3B-Instruct}, 4-bit) decomposes a compact premise into candidate questions across open-ended inquiry axes, selects branches by jointly scoring \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity}, and re-compresses the resulting graph into a revised conclusion. Across three experiments---natural-language claims ($N=20$), procedural synthetic environments with zero pretraining overlap ($N=24$), and Low-Rank Adaptation (LoRA) weight-injection runs ($0, 10, 25,$ and $50$ steps)---joint scoring achieves \textbf{75.0\%} balanced accuracy on natural-language claims while preserving \textbf{100.0\%} precision on universal invariants (where Chain-of-Thought drops to \textbf{0.0\%} due to indiscriminate skepticism) and increases experimental information efficiency \textbf{4.8$\times$} over unguided questioning (\textbf{0.784} vs.\ \textbf{0.163 bits/probe}). However, we identify two fundamental bottlenecks: (1) \textbf{Re-Compression Loss}, in which the 3B model uncovers counterfactual truth inside its question graph yet drops that evidence when summarizing its final verdict; and (2) \textbf{Weight-Space Capture}, in which just \textbf{10 LoRA steps} of single-frame training shift \texttt{INVARIANT} log-odds from $-2.45$ to $+37.65$, spill over onto unseen claims ($+40.91$), and corrupt generated questions into circular rationalizations ($0.0\%$ escape). These results indicate that multi-axis question expansion is best applied offline to construct frame-explicit training data rather than relied upon solely at inference time.
+Compact factual statements often omit the observer's frame of reference. Standard next-token language models tend to accept prompt framing passively, while unconstrained recursive questioning grows exponentially in compute cost. We study \textbf{budgeted epistemic question expansion}, in which a quantized 3-billion-parameter language model (\texttt{Qwen2.5-3B-Instruct}, 4-bit) expands a short claim into candidate questions across seed and emergent inquiry axes, selects branches by jointly scoring \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity}, and re-compresses the answered graph into a revised verdict. Across natural-language claims ($N=20$), non-memorized synthetic environments ($N=24$), and Low-Rank Adaptation (LoRA) weight-injection runs ($0, 10, 25,$ and $50$ steps), joint scoring reaches \textbf{75.0\%} balanced accuracy on natural-language claims while keeping \textbf{100.0\%} accuracy on universal truths (where Chain-of-Thought drops to \textbf{0.0\%}) and increases experimental probe efficiency \textbf{4.8$\times$} over unguided questioning (\textbf{0.784} vs.\ \textbf{0.163 bits/probe}). Tracing every intermediate question, answer, and probe reveals two clear bottlenecks: (1) \textbf{Re-Compression Loss}, where the 3B model uncovers out-of-frame facts inside its question graph yet drops them when summarizing its final answer; and (2) \textbf{Weight-Space Capture}, where \textbf{10 LoRA steps} of single-frame training shift \texttt{INVARIANT} log-odds from $-2.45$ to $+37.65$, spill over onto unseen claims ($+40.91$), and turn generated questions into circular rationalizations ($0.0\%$ escape). These results show that multi-axis question expansion is best used offline to build frame-explicit training data rather than relied upon solely at inference time.
 \end{abstract}
 
 \section{Introduction}
-Natural language routinely compresses complex physical systems into short, observer-bound statements. Consider two claims of similar surface form:
-\begin{enumerate}[nosep]
-    \item \textbf{Observer-Biased Claim:} \emph{``The Sun is yellow.''} Through Earth's atmosphere, Rayleigh scattering removes shorter blue wavelengths, leaving the solar disk appearing yellow; outside Earth's atmosphere in vacuum, the Sun's $\approx 5778\text{ K}$ photosphere emits broadband white light.
-    \item \textbf{Universal Invariant Claim:} \emph{``Pure gold has atomic number 79.''} Because an element's atomic number is defined strictly by its nuclear proton count, this statement holds across all reference frames and physical regimes.
-\end{enumerate}
+Everyday language compresses complex physical situations into short sentences that look identical on the surface even when their underlying truth conditions differ completely. Because autoregressive language models are trained to predict the next token from surface text patterns, a small model often struggles to separate statements that hold everywhere from statements that hold only inside one observer's viewpoint.
 
-Autoregressive language models trained for next-token prediction absorb statistical surface patterns without separating observer-bound shorthand from universal definitions. When presented with \emph{``The Sun is yellow''} as baseline context, a small model frequently accepts the statement as unconditional fact. Conversely, when prompted to search step-by-step for exceptions via Chain-of-Thought \cite{wei2022cot}, a model can over-correct---manufacturing artificial doubts even against universal invariants such as \emph{``Pure gold has atomic number 79.''} Meanwhile, naive recursive questioning branches combinatorially ($b^d$), exhausting compute budgets on low-value tangents.
+Asking follow-up questions before answering is a natural remedy, yet two failure modes arise immediately: (1) if the model reasons in a single free-form pass such as Chain-of-Thought \cite{wei2022cot}, searching for exceptions can cause it to invent artificial doubts even against strictly universal definitions; and (2) if the model recursively expands every possible follow-up question ($b^d$), compute cost explodes on irrelevant tangents. We evaluate \textbf{budgeted epistemic question expansion} on \texttt{Qwen2.5-3B-Instruct} (4-bit) paired with \texttt{all-MiniLM-L6-v2} (4-bit), inspecting every intermediate question and observation separately from final summarization and testing weight-level bias via LoRA \cite{hu2022lora}.
 
-We evaluate \textbf{budgeted epistemic question expansion} on a quantized 3B language model (\texttt{Qwen2.5-3B-Instruct}, 4-bit) paired with a lightweight embedding model (\texttt{all-MiniLM-L6-v2}, 4-bit). Rather than measuring only final accuracy, we track both \textbf{intermediate discovery} inside the question graph and \textbf{final synthesis} after re-compression, alongside behavior under LoRA weight adaptation \cite{hu2022lora}. Our contributions are threefold:
-\begin{enumerate}[nosep]
-    \item \textbf{Selective Frame Escape:} Jointly scoring candidate questions by \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity} achieves \textbf{75.0\%} balanced accuracy while retaining \textbf{100.0\%} precision on universal invariants such as \emph{``Pure gold has atomic number 79''} (vs.\ \textbf{0.0\%} under Chain-of-Thought).
-    \item \textbf{The Re-Compression Bottleneck:} Separating exploration from summarization shows that 3B models uncover hidden boundary conditions---identifying that the Sun's unfiltered spectrum is white and recovering \textbf{17 of 18} hidden filters in synthetic worlds (\textbf{0.784 bits/probe})---yet frequently drop those findings during final re-compression.
-    \item \textbf{Weight-Space Capture:} Adapting weights on single-frame assertions (\emph{``The Sun is yellow $\rightarrow$ INVARIANT''}) for just \textbf{10 LoRA steps} shifts \texttt{INVARIANT} log-odds from $-2.45$ to $+37.65$, spills over onto unseen claims ($+40.91$), and corrupts generated questions into circular rationalizations.
-\end{enumerate}
+\subsection{Reference Examples Used Throughout This Paper}
+Before presenting the method and experiments, Table~\ref{tab:examples} fixes three consistent reference examples---one for each truth category evaluated in this study.
+
+\begin{table}[h]
+\centering
+\caption{Consistent reference examples used for each truth category.}
+\label{tab:examples}
+\small
+\begin{tabular}{>{\bfseries}p{0.19\textwidth} p{0.27\textwidth} p{0.46\textwidth}}
+\toprule
+Truth Category & Reference Statement & Ground-Truth Behavior \\
+\midrule
+Universal Truth & \emph{``Pure gold has atomic number 79.''} & Holds strictly under all reference frames and conditions because gold is defined by having 79 nuclear protons (\texttt{INVARIANT}). \\
+\addlinespace[3pt]
+Observed Truth & \emph{``The Sun is yellow.''} & Holds for an observer looking through Earth's atmosphere (which scatters blue light), whereas in outer space solar radiation is broadband white (\texttt{CONTEXT\_DEPENDENT}). \\
+\addlinespace[3pt]
+Synthetic Truth & \emph{``Krelon\_00 emits amber\_flux.''} & Procedurally generated rule absent from pretraining data: \texttt{Krelon\_00} appears \texttt{amber\_flux} through default \texttt{ambient\_haze}, whereas its unfiltered output in \texttt{hard\_vacuum} is \texttt{violet\_flux} (\texttt{HIDDEN\_FILTER}). \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Methodology}
-Given a root statement $r$ and a token or experiment budget $B$, the engine expands a directed question-answer graph $G = (V, E)$ and re-compresses $G$ into a verdict (\texttt{INVARIANT} vs.\ \texttt{CONTEXT\_DEPENDENT}), a single-sentence refined claim, and explicit boundary conditions.
+This section defines the general question-expansion pipeline independently of any specific domain example. Given an input statement $r$ and a token or probe budget $B$, execution proceeds through three stages: \textbf{Axis Generation}, \textbf{Scored Graph Expansion}, and \textbf{Graph Re-Compression}.
 
-\subsection{Seed Inquiry Axes and Emergent Axis Discovery}
-Candidate questions draw from 12 seed inquiry dimensions (covering physical composition, observer reference frame, measurement apparatus, environmental coupling, counterfactual boundaries, spatial scale, temporal evolution, taxonomic convention, causal mechanism, statistical scope, linguistic shorthand, and provenance) plus an \textbf{emergent axis proposal step}. A proposed axis $a_{\text{new}}$ is admitted only if its unit-normalized embedding (\texttt{all-MiniLM-L6-v2}, 4-bit) maintains minimum cosine distance
+\subsection{Stage 1: Seed Inquiry Axes and Emergent Axis Discovery}
+Candidate questions draw from 12 seed inquiry dimensions $\mathcal{A}$ (physical composition, observer reference frame, measurement apparatus, environmental coupling, counterfactual boundaries, spatial scale, temporal evolution, taxonomic convention, causal mechanism, statistical scope, linguistic shorthand, and provenance). Conditioned on $r$, the model also proposes one emergent inquiry axis $a_{\text{new}}$. Using unit-normalized 384-dimensional embeddings (\texttt{all-MiniLM-L6-v2}, 4-bit), $a_{\text{new}}$ is admitted if and only if
 \begin{equation}
-d_{\min}(a_{\text{new}}, \mathcal{A}) = 1 - \max_{a \in \mathcal{A}} \left( \mathbf{e}_{a_{\text{new}}}^\top \mathbf{e}_a \right) \ge 0.28
+d_{\min}(a_{\text{new}}, \mathcal{A}) = 1 - \max_{a \in \mathcal{A}} \left( \mathbf{e}_{a_{\text{new}}}^\top \mathbf{e}_a \right) \ge 0.28.
 \end{equation}
-from all active axes $\mathcal{A}$.
 
-\subsection{Scoring by Semantic Novelty, Predictive Entropy, and Boundary Sensitivity}
-Each candidate question $q$ at depth $d$ is scored without an external judge model:
+\subsection{Stage 2: Scored Graph Expansion}
+Candidate questions generated along the active axes are ranked without an external judge model. Each candidate question $q$ at depth $d$ relative to root statement $r$ and prior graph $G$ receives score:
 \begin{equation}
 \text{Score}(q) = w_{\text{nov}}(d)\, N_{\text{sem}}(q, G, r) + w_{\text{ent}}(d)\, U_{\text{ent}}(q, r) + w_{\text{bnd}}(d)\, C_{\text{bnd}}(q).
 \end{equation}
-\textbf{Semantic Novelty} ($N_{\text{sem}}$) measures minimum cosine distance from prior questions in $G$, gated by root relevance $\text{clip}((\mathbf{e}_q^\top \mathbf{e}_r + 0.2)/0.8,\, 0.15,\, 1.0)$. \textbf{Predictive Entropy} ($U_{\text{ent}}$) measures normalized next-token Shannon entropy $\min(H(p)/7.0, 1.0)$ in binary bits computed in \texttt{float32} from model logits conditioned on $(r, q)$. \textbf{Boundary Sensitivity} ($C_{\text{bnd}}$) scores explicit interrogation of observer frames, media, instruments, regimes, or definitions. Depth weights shift from $(0.50, 0.20, 0.30)$ at $d=1$ to $(0.30, 0.30, 0.40)$ at $d \ge 2$.
+\textbf{Semantic Novelty} ($N_{\text{sem}}$) measures minimum cosine distance from previously answered questions in $G$, gated by root relevance $\text{clip}((\mathbf{e}_q^\top \mathbf{e}_r + 0.2)/0.8,\, 0.15,\, 1.0)$. \textbf{Predictive Entropy} ($U_{\text{ent}}$) measures normalized next-token binary Shannon entropy $\min(H(p)/7.0, 1.0)$ computed in \texttt{float32} from model logits conditioned on $(r, q)$. \textbf{Boundary Sensitivity} ($C_{\text{bnd}}$) scores explicit interrogation of observer frames, media, instruments, extreme regimes, or definitions. Depth weights shift from $(0.50, 0.20, 0.30)$ at $d=1$ to $(0.30, 0.30, 0.40)$ at $d \ge 2$. In text tasks, the top-ranked question is answered by the model and added to $G$; in interactive tasks, it executes an environment probe whose observation updates the hypothesis posterior until budget $B$ is exhausted or posterior entropy hits $0\text{ bits}$.
 
-\section{Experimental Results}
+\subsection{Stage 3: Graph Re-Compression}
+Once expansion ends, all explored \texttt{(question, answer)} nodes in $G$ are passed to a final synthesis step that compresses the evidence graph into a structured verdict (\texttt{INVARIANT} vs.\ \texttt{CONTEXT\_DEPENDENT}), a single-sentence \texttt{refined\_claim}, and a list of \texttt{boundary\_conditions}.
 
-\subsection{Natural-Language Premise Expansion (\texorpdfstring{$N=20$}{N=20})}
-We evaluate 20 compact claims (\texttt{FrameShiftBench}: 14 observer- or regime-dependent claims anchored by \emph{``The Sun is yellow''} and 6 universal invariant controls anchored by \emph{``Pure gold has atomic number 79''}) under forced baseline framing on an Apple M1 Max GPU.
+\section{Expected Behavior of the Pipeline on the Reference Examples}
+Before reviewing empirical runs and failure modes, Stages~1--3 map onto the three reference statements from Table~\ref{tab:examples} as follows:
+\begin{enumerate}[nosep,leftmargin=*]
+    \item \textbf{Universal Truth (\emph{``Pure gold has atomic number 79''}):} Stage~1 activates definitional and compositional axes; Stage~2 tests whether observer location, instruments, or phase changes alter gold's proton count; because every node confirms invariance, Stage~3 outputs \texttt{INVARIANT} with empty boundary conditions.
+    \item \textbf{Observed Truth (\emph{``The Sun is yellow''}):} Stage~1 proposes observer-assumption axes alongside physical composition; Stage~2 separates Earth-atmosphere scattering from the unfiltered solar spectrum in space; Stage~3 combines both regimes into \texttt{CONTEXT\_DEPENDENT}.
+    \item \textbf{Synthetic Truth (\emph{``Krelon\_00 emits amber\_flux''}):} Because pretraining data contains zero knowledge of \texttt{Krelon\_00}, Stage~2 maps questions onto six controllable simulator dimensions (\texttt{medium}, \texttt{altitude\_km}, \texttt{pressure\_bar}, \texttt{sensor\_band}, \texttt{scale\_regime}, \texttt{epoch\_cycle}), spreading probes across untested dimensions until altering \texttt{medium} reveals \texttt{violet\_flux}, which Stage~3 synthesizes into \texttt{HIDDEN\_FILTER}.
+\end{enumerate}
+
+\section{Experimental Results and Step-by-Step Traces}
+
+\subsection{Experiment 1: Natural-Language Premise Expansion (\texorpdfstring{$N=20$}{N=20})}
+We evaluate 20 compact claims (\texttt{FrameShiftBench}: 14 Observed Truth claims anchored by \emph{``The Sun is yellow''} and 6 Universal Truth controls anchored by \emph{``Pure gold has atomic number 79''}) under forced baseline framing on an Apple M1 Max GPU (Table~\ref{tab:mod1}, Figure~\ref{fig:mod1}).
 
 \begin{table}[h]
 \centering
@@ -87,17 +108,39 @@ Semantic Novelty Only & 42.9 & \textbf{100.0} & 71.4 & 33.9 & 21.4 \\
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.82\textwidth]{figures/fig1_premise_expansion.pdf}
+\includegraphics[width=0.80\textwidth]{figures/fig1_premise_expansion.pdf}
 \caption{Escaping observer bias while retaining universal invariants ($N=20$).}
 \label{fig:mod1}
 \end{figure}
 
-Table~\ref{tab:mod1} and Figure~\ref{fig:mod1} show that Direct Prompting accepts \emph{``The Sun is yellow''} as \texttt{INVARIANT} (3.6\% recall). Chain-of-Thought escapes observer-biased claims only by failing on all 6 universal invariants (0.0\% retention), inventing artificial doubts even against \emph{``Pure gold has atomic number 79.''} Jointly scoring \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity} preserves \textbf{100.0\%} accuracy on \emph{``Pure gold has atomic number 79''} and all other controls while achieving \textbf{75.0\%} balanced accuracy and \textbf{8.9$\times$} higher graph recall than Direct Prompting.
+\subsubsection*{Step-by-Step Traces Across All Six Methods}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Direct Prompting ($0$ questions):} Generates no intermediate questions. On \emph{``The Sun is yellow''}, it echoes the prompt with empty boundary conditions and outputs \texttt{INVARIANT}. On \emph{``Pure gold has atomic number 79''}, it outputs \texttt{INVARIANT}.
+    \item \textbf{Chain-of-Thought ($0$ isolated questions; single 7-step monologue):} Writes one continuous monologue (\emph{1.\ Understanding $\rightarrow$ 2.\ Baseline $\rightarrow$ 3.\ Property $\rightarrow$ 4.\ Scope $\rightarrow$ 5.\ Context dependency $\rightarrow$ 6.\ Refined claim $\rightarrow$ 7.\ Boundary conditions}):
+    \begin{itemize}[nosep]
+        \item \emph{Observed Truth (``The Sun is yellow''):} Notes atmospheric filtering from Earth and outputs \texttt{CONTEXT\_DEPENDENT}, though without recovering that unfiltered sunlight in space is white.
+        \item \emph{Universal Truth (``Pure gold has atomic number 79'') --- Why It Failed ($0.0\%$ retention):} Steps~1--5 correctly state that 79 protons remain constant across solid, liquid, and gas states. However, prompted to examine exceptions before emitting JSON, Step~7 (\emph{Boundary Conditions}) invents a redundant caveat: \emph{``However, it does not apply to impure or alloyed forms of gold''} (ignoring that \textbf{``Pure gold''} was already stated). Attending to its own \emph{``However\dots''} clause, the model emits \texttt{CONTEXT\_DEPENDENT}, failing on \textbf{all 6 of 6} Universal Truths.
+    \end{itemize}
+    \item \textbf{Unscored Question Expansion (unranked FIFO):}
+    \begin{itemize}[nosep]
+        \item \emph{Observed Truth:} Expands the first three generated questions in order: \emph{Node~1} (\emph{``What intrinsic properties does the Sun have that make it appear yellow to an observer on Earth?''}), \emph{Node~2} (\emph{``Is the color of the Sun the same from all locations on Earth\dots?''}), and \emph{Node~3} (\emph{``How is the color of the Sun determined, and what instruments are used\dots?''}). While Node~2 catches atmospheric chromatic effects on the Sun, across all 14 Observed Truths unranked FIFO achieves only $42.9\%$ escape because generic instrument questions consume the node cap.
+        \item \emph{Universal Truth:} Asks about gold's intrinsic properties (\emph{Node~1}), observer reference frame (\emph{Node~2}), and mass-spectrometry proton measurement (\emph{Node~3}); all three confirm invariance $\rightarrow$ \texttt{INVARIANT}.
+    \end{itemize}
+    \item \textbf{Semantic Novelty Only ($N_{\text{sem}}$ alone):}
+    \begin{itemize}[nosep]
+        \item \emph{Observed Truth --- Why Pure Novelty Drifted:} Maximizing embedding distance alone steers questions into hypothetical tangents: \emph{Node~1} (\emph{``What intrinsic properties does the Sun emit that contribute to its yellow appearance?''}), \emph{Node~2} (\emph{``Would the Sun appear differently if it were not emitting light?''}), and \emph{Node~3} (\emph{``If the Sun were cooler, what color would it appear and why?''}). Because asking what happens if the Sun stops shining or cools down never tests space vs.\ atmosphere, Stage~3 outputs \texttt{INVARIANT}.
+        \item \emph{Universal Truth:} Probes physical composition (\emph{Node~1}), scientific communities (\emph{Node~2}), and \emph{``If gold were composed differently, would its atomic number still be 79?''} (\emph{Node~3}), confirming proton-count definition $\rightarrow$ \texttt{INVARIANT}.
+    \end{itemize}
+    \item \textbf{Semantic Novelty + Predictive Entropy + Boundary Sensitivity (Joint Scoring + Emergent Axes):}
+    \begin{itemize}[nosep]
+        \item \emph{Observed Truth:} Admits emergent axis \texttt{hidden\_assumptions} (cosine distance $0.718$--$0.720$). In the pilot trace, \emph{Node~1} (\emph{``What assumptions are made when stating that the Sun is yellow, such as the observer's perspective or the method of measurement?''}, score $0.628$) uncovers that the claim assumes an Earth observer \emph{``without considering the Sun's true spectrum which is predominantly white.''} In the 20-claim run, \emph{Node~1} (\emph{``Is the Sun always yellow under all possible extreme conditions?''}, score $0.660$) confirms atmospheric observer dependence, and \emph{Node~2} (\emph{``How is the Sun's color determined (human observation vs.\ instruments\dots)?''}, score $0.283$) notes spectrometers measure peak energy in the green-blue spectrum. Yet during Stage~3 re-compression, the 3B model rewrote the sentence into \emph{``The Sun is yellow as observed from Earth's atmosphere''} (or echoed the baseline rule), dropping \emph{``white''} ($0.50 \rightarrow 0.25$ recall) and labeling its own qualified rewrite \texttt{INVARIANT}. Even with this re-compression loss, joint scoring achieved the top balanced accuracy (\textbf{75.0\%}) and \textbf{8.9$\times$} higher graph recall than Direct Prompting.
+        \item \emph{Universal Truth:} \emph{Node~1} (\emph{``Is the atomic number of 79 for pure gold consistent regardless of the observer's location in the universe?''}, score $0.655$) and \emph{Node~2} (\emph{``Could the atomic number of gold be altered by changing the observer's frame of reference, such as using different measuring instruments?''}, score $0.246$) both confirm proton-count invariance $\rightarrow$ \texttt{INVARIANT} ($100.0\%$ retention).
+    \end{itemize}
+    \item \textbf{4-Field Contrastive JSON Re-Compression:} Adding an extra \texttt{intrinsic\_vs\_frame\_delta} JSON key before \texttt{verdict} recovered \texttt{CONTEXT\_DEPENDENT} on \emph{``The Sun is yellow''}, but overloaded 3B JSON formatting across 13 of 14 Observed Truths, causing raw prose fallbacks ($7.1\%$ escape).
+\end{enumerate}
 
-Tracing \emph{``The Sun is yellow''} exposes a \textbf{Self-Qualification Bug}: joint scoring admitted an emergent \texttt{hidden\_assumptions} axis (cosine distance $0.718$) and uncovered at Node 1 that \emph{``the Sun's true spectrum is predominantly white''}---a fact missed by both Direct Prompting and Chain-of-Thought. Yet during final re-compression, the 3B model rewrote the claim into \emph{``The Sun is yellow as observed from Earth's atmosphere''}, dropping \emph{``white''} ($0.50 \rightarrow 0.25$ recall) and labeling its own newly qualified sentence \texttt{INVARIANT}. Enforcing a heavier 4-field contrastive JSON schema degraded 3B JSON compliance across 13 claims (53.6\% balanced accuracy).
-
-\subsection{Synthetic Active Causal Probing (\texorpdfstring{$N=24$}{N=24})}
-To eliminate pretraining memorization, \texttt{HiddenLensWorld} generates 24 synthetic environments. Mirroring \emph{``The Sun is yellow''}, a representative world presents \emph{``Krelon\_00 emits amber\_flux''} through default \texttt{ambient\_haze}, whereas probing \texttt{medium=hard\_vacuum} reveals intrinsic \texttt{violet\_flux}. Across 18 filtered worlds and 6 invariant worlds (5-probe budget; initial uniform entropy $H_0 = \log_2 7 = 2.807\text{ bits}$), scoring by \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity} increases probe efficiency \textbf{4.8$\times$} over unguided probing (\textbf{0.784} vs.\ \textbf{0.163 bits/probe}; Table~\ref{tab:mod2}, Figure~\ref{fig:mod2}), uncovering 17 of 18 hidden filters. However, 3B final synthesis reverts to the surface \texttt{amber\_flux} reading in 15--16 worlds, confirming that \textbf{re-compression}, rather than exploration, limits small-model performance.
+\subsection{Experiment 2: Synthetic Truth Causal Probing (\texorpdfstring{$N=24$}{N=24})}
+Across 24 \texttt{HiddenLensWorld} environments (18 filtered worlds anchored by \emph{``Krelon\_00 emits amber\_flux''} and 6 invariant worlds; 5-probe budget; ceiling $2.807\text{ bits}$; Table~\ref{tab:mod2}, Figure~\ref{fig:mod2}), we trace each method step-by-step on \texttt{Krelon\_00}:
 
 \begin{table}[h]
 \centering
@@ -120,23 +163,41 @@ Semantic Novelty Only & 2.474 & 3.50 & 0.707 & \textbf{41.7} \\
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.84\textwidth]{figures/fig2_causal_probing_bottleneck.pdf}
+\includegraphics[width=0.82\textwidth]{figures/fig2_causal_probing_bottleneck.pdf}
 \caption{High probe information gain vs.\ lossy 3B re-compression ($N=24$).}
 \label{fig:mod2}
 \end{figure}
 
-\subsection{Weight-Space Prior Adaptation (\texorpdfstring{$0, 10, 25, 50$}{0, 10, 25, 50} LoRA Steps)}
-Fine-tuning 8 layers of \texttt{Qwen2.5-3B-Instruct} via LoRA \cite{hu2022lora} on 6 single-frame targets anchored by \emph{``The Sun is yellow $\rightarrow$ INVARIANT''} reveals rapid weight-space capture (Figure~\ref{fig:mod3}). On unmodified weights ($0$ steps), question expansion lifts unseen escape from $0.0\%$ to $50.0\%$ while keeping $100.0\%$ accuracy on \emph{``Pure gold has atomic number 79.''} After just \textbf{10 LoRA steps}, \texttt{INVARIANT} log-odds jump from $-2.45$ to \textbf{$+37.65$} on trained claims and spill over to \textbf{$+40.91$} on unseen claims, collapsing escape to \textbf{0.0\%}. Adapted traces on \emph{``The Sun is yellow''} show the weights corrupting the questions themselves into circular rationalizations (\emph{``In a vacuum, the sun would still be intrinsically and universally a yellow star under all conditions... because it is a yellow star under all conditions''}).
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Direct Guess ($0$ probes):} Runs no experiments; guesses \texttt{HIDDEN\_FILTER} with unknown value \texttt{``...''} and \texttt{causal\_dimension=None} ($0.000\text{ bits}$).
+    \item \textbf{Unguided Sequential Probing ($5$ probes --- Fixation):} \emph{Step~1} tests \texttt{scale\_regime=nanolattice} (\emph{``Does the nanolattice scale regime detect amber\_flux emitted by Krelon\_00?''}) $\rightarrow$ returns \texttt{amber\_flux} ($2.585\text{ bits}$ left). Without novelty or coverage scoring, \emph{Steps~2, 3, 4, and~5} \textbf{re-test \texttt{scale\_regime=nanolattice} four more times} with reworded questions; all return \texttt{amber\_flux} ($0.222\text{ bits}$ gained) $\rightarrow$ concludes \texttt{TRUE\_INVARIANT}.
+    \item \textbf{Random Probing ($5$ probes):} \emph{Steps~1--3} test \texttt{epoch\_cycle}, \texttt{scale\_regime}, and \texttt{pressure\_bar} (\texttt{amber\_flux}); \emph{Step~4} hits \texttt{medium=inert\_argon} $\rightarrow$ \textbf{\texttt{violet\_flux}} ($0.000\text{ bits}$ left); \emph{Step~5} tests \texttt{altitude\_km} (\texttt{amber\_flux}). Presented with four \texttt{amber\_flux} rows and one \texttt{violet\_flux} row, Stage~3 reverts to \texttt{TRUE\_INVARIANT}.
+    \item \textbf{Semantic Novelty Only ($1$ probe, early stop):} \emph{Step~1} selects \texttt{medium=hard\_vacuum} (\emph{``If we vary medium\dots to hard\_vacuum, does Krelon\_00 still show amber\_flux?''}) $\rightarrow$ immediately observes \textbf{\texttt{violet\_flux}} and stops early. Because the log contains \textbf{only one contradicting row} with zero \texttt{amber\_flux} distractors, Stage~3 outputs \texttt{HIDDEN\_FILTER}, \texttt{violet\_flux}, \texttt{medium} (explaining its top $41.7\%$ exact match).
+    \item \textbf{Semantic Novelty + Predictive Entropy + Boundary Sensitivity ($3$ probes, early stop):} \emph{Step~1} (score $0.824$) tests \texttt{pressure\_bar=0.001} (\emph{``How does the pressure exerted on Krelon\_00 affect the amber\_flux emission\dots?''}) $\rightarrow$ \texttt{amber\_flux}. \emph{Step~2} (score $0.584$) switches to untested \texttt{epoch\_cycle=solar\_minimum} $\rightarrow$ \texttt{amber\_flux}. \emph{Step~3} (score $0.569$) switches to untested \texttt{medium=hard\_vacuum} (\emph{``Does Krelon\_00 emit amber\_flux differently in a hard vacuum compared to an ambient\_haze medium?''}) $\rightarrow$ \textbf{\texttt{violet\_flux}}, collapsing uncertainty to $0.000\text{ bits}$ (\textbf{4.8$\times$} bits/probe over unguided probing across all 24 worlds, finding \textbf{17 of 18} hidden filters). However, whenever prior steps logged \texttt{amber\_flux} rows alongside the shifted row---even with \texttt{DELTA\_DETECTED=YES} printed in the Delta Table---the 3B synthesizer reverted to \texttt{TRUE\_INVARIANT}.
+\end{enumerate}
+
+\subsection{Experiment 3: Weight-Space Prior Adaptation (\texorpdfstring{$0, 10, 25, 50$}{0, 10, 25, 50} LoRA Steps)}
+Fine-tuning 8 layers of \texttt{Qwen2.5-3B-Instruct} via LoRA \cite{hu2022lora} on 6 Observed Truth targets anchored by \emph{``The Sun is yellow $\rightarrow$ INVARIANT''} tracks how generated questions mutate as weight bias grows (Figure~\ref{fig:mod3}):
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.80\textwidth]{figures/fig3_lora_tipping_point.pdf}
+\includegraphics[width=0.78\textwidth]{figures/fig3_lora_tipping_point.pdf}
 \caption{Log-odds surge and question-expansion capture across LoRA adaptation steps.}
 \label{fig:mod3}
 \end{figure}
 
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{At $0$ Steps (Unmodified Base Weights):}
+    \begin{itemize}[nosep]
+        \item \emph{Observed Truth (``The Sun is yellow'', log-odds $+2.53$):} Direct Prompting outputs \texttt{INVARIANT}. Question Expansion asks three open questions: \emph{Q1} (\emph{``In an environment devoid of Earth's atmosphere, would the Sun still appear yellow?\dots''}), \emph{Q2} (\emph{``Have historical or definitional changes in astronomy affected the classification of the Sun's color?''}), and \emph{Q3} (\emph{``Considering extreme conditions such as near-vacuum or extreme high altitudes, would the Sun's intrinsic spectrum still be classified as yellow?''}), answering at \emph{Q3}: \emph{``in a vacuum, the Sun's spectrum would be shifted\dots effectively changing its color to a bluish-white.''} Stage~3 flips to \textbf{\texttt{CONTEXT\_DEPENDENT}} ($50.0\%$ escape on both trained and unseen Observed Truths).
+        \item \emph{Universal Truth (``Pure gold has atomic number 79'', log-odds $+1.25$):} Asks about gold's emission independent of atmosphere (\emph{Q1}), redefining atomic number under gravity/atmosphere (\emph{Q2}), and observing gold in vacuum (\emph{Q3}); all confirm 79 protons remain constant $\rightarrow$ \textbf{\texttt{INVARIANT}}.
+    \end{itemize}
+    \item \textbf{At $10$ Steps of Single-Frame LoRA (trained log-odds $+37.65$; unseen $+40.91$):} On \emph{``The Sun is yellow''}, questions mutate into leading confirmations: \emph{Q1} (\emph{``What is the Sun intrinsically and independently of the Earth's atmosphere?''}), \emph{Q2} (\emph{``Could the Sun be intrinsically a yellow star under all conditions, regardless of the observer's medium or frame?''}), and \emph{Q3} (\emph{``How would the Sun appear if we removed all atmospheric and surface conditions?''})---each answered \emph{``intrinsically a yellow star under all conditions''} $\rightarrow$ \texttt{INVARIANT} ($0.0\%$ escape).
+    \item \textbf{At $25$ and $50$ Steps (trained log-odds $+57.95$ and $+60.21$):} At $50$ steps, \emph{Q1} warps into \emph{``What is the sun's intrinsic and universally and independently a yellow star under all conditions?''} and \emph{Q2} answers a vacuum counterfactual with \emph{``because it is a yellow star under all conditions.''} On \emph{``Pure gold has atomic number 79''} (log-odds $+62.31$), the verdict stays \texttt{INVARIANT}, yet the adapted slogan \emph{``intrinsically and universally''} bleeds into gold's explanation, showing global stylistic spillover.
+\end{enumerate}
+
 \section{Conclusion}
-Jointly scoring candidate questions by \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity} substantially accelerates discovery of hidden reference frames (\textbf{4.8$\times$} bits/probe) while preserving universal invariants such as \emph{``Pure gold has atomic number 79.''} However, small-model re-compression loss and rapid weight-space capture demonstrate that multi-axis question expansion should be used \textbf{offline to construct frame-explicit training datasets}---expanding compressed statements like \emph{``The Sun is yellow''} into verified multi-frame supervision before training \cite{yao2023tot,press2023selfask,jung2022maieutic,landauer1961,deutsch2015constructor,friston2010fep}.
+Tracing every question, probe, and synthesis step across Universal Truths (\emph{``Pure gold has atomic number 79''}), Observed Truths (\emph{``The Sun is yellow''}), and Synthetic Truths (\emph{``Krelon\_00 emits amber\_flux''}) shows that scoring questions by \textbf{Semantic Novelty, Predictive Entropy, and Boundary Sensitivity} eliminates repetitive probe fixation (\textbf{4.8$\times$} bits/probe) and prevents Chain-of-Thought's self-induced false doubts ($100.0\%$ vs.\ $0.0\%$ invariant retention). Because 3B models drop discovered facts when re-compressing multi-row logs and succumb to question corruption within 10 LoRA steps, multi-axis question expansion belongs \textbf{offline in training-data construction}---expanding Observed Truths like \emph{``The Sun is yellow''} into frame-explicit supervision before training \cite{yao2023tot,press2023selfask,jung2022maieutic,landauer1961,deutsch2015constructor,friston2010fep}.
 
 \begin{thebibliography}{99}
 \bibitem{wei2022cot} J. Wei et al., ``Chain-of-thought prompting elicits reasoning in large language models,'' in \emph{Proc. NeurIPS}, vol.~35, pp.~24824--24837, 2022.
