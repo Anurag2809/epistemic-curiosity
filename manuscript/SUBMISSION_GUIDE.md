@@ -1,25 +1,29 @@
-# Publication & Cost Guide
+# Publication, Cost, and Zero-Endorser Guide
 
-## 1. Does Publishing Cost Anything?
+## 1. Cost Summary ($0.00 End-to-End)
 
-**$0.00 end-to-end** if you choose Diamond Open Access venues standard in AI/ML research:
-
-| Platform / Venue | Cost to Author | Cost to Reader | Notes |
+| Platform / Venue | Cost | Endorser Required? | Purpose |
 | :--- | :---: | :---: | :--- |
-| **Overleaf** (Free Plan) | **$0** | — | Compiles `manuscript/main.tex` + `manuscript/figures/*.pdf` directly into a camera-ready PDF. |
-| **arXiv** (`cs.AI` / `cs.CL`) | **$0** | **$0** | Permanent timestamped preprint. *(First-time `@gmail.com` submitters may need a free 1-click endorsement from an existing arXiv author.)* |
-| **Transactions on Machine Learning Research (*TMLR*)** | **$0** | **$0** | **Diamond Open Access**—no submission fee, no page charges, no open-access APCs. Rolling year-round review; explicitly welcomes diagnostic and negative findings. |
-| **Journal of Machine Learning Research (*JMLR*)** | **$0** | **$0** | Diamond Open Access ($0 fees). |
-| **Conference Workshops** (NeurIPS / ICLR / ICML) | **$0 to submit** | **$0** | Free to submit; only attending/presenting at the conference carries registration (~$50–$150 virtual/workshop pass, with financial-aid waivers available). |
-
-*(Avoid commercial APC journals like MDPI or Springer Open Choice unless funded—they charge $2,000–$3,500, whereas **arXiv + TMLR is $0** and carries higher ML prestige.)*
+| **Zenodo** (CERN — https://zenodo.org) | **$0** | **No** | Instant public preprint + official permanent CERN `DOI` (`10.5281/zenodo.xxxxx`), indexed by Google Scholar; logs in directly with GitHub (`Anurag2809`). |
+| **IEEE TechRxiv** (https://www.techrxiv.org) | **$0** | **No** *(editorial scope check only)* | IEEE's official Computer Science & AI preprint server; assigns a DOI and indexes on Google Scholar without needing personal contacts. |
+| **Transactions on Machine Learning Research (*TMLR*)** | **$0** | **No** | Peer-reviewed Diamond Open Access ML journal on OpenReview; rolling submissions year-round; evaluates the paper purely on technical merit. |
+| **Conference Workshops** (OpenReview) | **$0 to submit** | **No** | Double-blind peer review at ICLR / ICML / NeurIPS / EMNLP workshops. |
+| **arXiv** (`cs.AI` / `cs.CL`) | **$0** | **Often Yes** *(for first-time `@gmail.com` accounts)* | Optional—can be skipped in favor of Zenodo / TechRxiv, or unlocked later once accepted on OpenReview / *TMLR*. |
 
 ---
 
-## 2. Two-Stage Strategy to Publish Both Legitimately
+## 2. What to Do If You Don't Know an arXiv Endorser
 
-1. **Stage 1 — Preprint + Non-Archival Workshop ($0 submission):**
-   * Compile `manuscript/main.tex` on Overleaf and post to **arXiv (`cs.AI`)**.
-   * Submit to a **non-archival** workshop (e.g., Test-Time Compute, World Models, or Small Language Models at NeurIPS/ICLR/ICML). Non-archival workshops explicitly allow subsequent journal publication.
-2. **Stage 2 — Extended Archival Journal Submission to *TMLR* ($0):**
-   * Add 30%+ extended experiments: (a) multi-model scaling (`Llama-3.2-3B` and `Qwen2.5-7B` to test whether parameter scale cures 3B re-compression loss), and (b) fine-tuning a clean model *on* question-expanded multi-frame training data (*"The Sun emits white light in space and appears yellow through Earth's atmosphere"*) to close the loop empirically.
+You **do not** need an arXiv endorser to publish a citable preprint or get peer-reviewed journal publication:
+
+1. **Step A — Get an Official Preprint + DOI Today ($0, 5 minutes, Zero Endorser):**
+   * Sign in to **Zenodo** (https://zenodo.org) using your **`Anurag2809` GitHub** account (and link a free ORCID iD from https://orcid.org).
+   * Click **New Upload**, upload `manuscript/main.pdf`, select **Publication $\rightarrow$ Preprint**, enter the title and abstract from `manuscript/MANUSCRIPT.md`, and click **Publish**. You immediately receive a permanent, citable **DOI** indexed by Google Scholar.
+   * *(Optional parallel step)* Upload `manuscript/main.pdf` to **IEEE TechRxiv** (https://www.techrxiv.org) under *Computing and Processing / Artificial Intelligence*—moderators screen the PDF itself rather than asking for personal endorsers.
+
+2. **Step B — Submit Directly for Peer Review ($0, Zero Endorser):**
+   * Create an **OpenReview** account at https://openreview.net (do this early, as non-`.edu` emails undergo a standard profile review queue taking a few business days).
+   * Submit directly to a **non-archival ML workshop** and/or ***Transactions on Machine Learning Research (TMLR)*** (https://jmlr.org/tmlr/). Neither *TMLR* nor OpenReview workshops require your paper to be on arXiv!
+
+3. **Step C — Optional Cold-Email Route (Only If You Still Want `arXiv` Specifically):**
+   * Once your paper has a Zenodo/TechRxiv DOI (or an OpenReview acceptance), getting an arXiv endorsement is much easier. If you ever want one before then, email 1–2 active `cs.CL`/`cs.AI` authors whose work you cited (e.g., Maieutic Prompting or Self-Ask authors) attaching `main.pdf` and your arXiv endorsement code with a brief 4-sentence note showing how Experiment 1 builds on their work.
