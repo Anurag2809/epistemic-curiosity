@@ -6,6 +6,8 @@ authors:
     email: "anuragsajja28@gmail.com"
 title: "Epistemic Question Expansion in Small Language Models: Discovery Gains, Re-Compression Loss, and Weight-Space Capture"
 version: 1.0.0
+doi: 10.5281/zenodo.24663524
 date-released: 2026-11-29
 license: MIT
+url: "https://doi.org/10.5281/zenodo.24663523"
 repository-code: "https://github.com/Anurag2809/epistemic-curiosity"
