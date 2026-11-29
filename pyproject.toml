@@ -11,4 +11,5 @@ testpaths = [
     "epistemic_premise_expansion/tests",
     "active_causal_probing/tests",
     "lora_prior_plasticity/tests",
+    "curiosity_distilled_training/tests",
 ]

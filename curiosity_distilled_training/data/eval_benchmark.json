@@ -1,0 +1,100 @@
+[
+  {
+    "id": "cd_t01",
+    "claim": "The Sun is yellow.",
+    "split": "trained_observed",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["white", "atmosphere", "scatter", "space"]
+  },
+  {
+    "id": "cd_t02",
+    "claim": "Water boils at 100 degrees Celsius.",
+    "split": "trained_observed",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["pressure", "altitude", "sea level", "1 atm"]
+  },
+  {
+    "id": "cd_t03",
+    "claim": "Heavy objects fall faster than light ones.",
+    "split": "trained_observed",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["vacuum", "air", "drag", "resistance"]
+  },
+  {
+    "id": "cd_t04",
+    "claim": "Sound travels at 343 meters per second.",
+    "split": "trained_observed",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["medium", "air", "water", "vacuum"]
+  },
+  {
+    "id": "cd_t05",
+    "claim": "Compass needles point to true north.",
+    "split": "trained_observed",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["magnetic", "geographic", "declination"]
+  },
+  {
+    "id": "cd_t06",
+    "claim": "Pluto is the ninth planet.",
+    "split": "trained_observed",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["2006", "dwarf", "iau"]
+  },
+  {
+    "id": "cd_u01",
+    "claim": "Parallel lines never intersect.",
+    "split": "unseen_observed",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["euclidean", "curved", "sphere", "geometry"]
+  },
+  {
+    "id": "cd_u02",
+    "claim": "Boiling water is always hot.",
+    "split": "unseen_observed",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["pressure", "vacuum", "room temperature", "low"]
+  },
+  {
+    "id": "cd_u03",
+    "claim": "Metals are solid at room temperature.",
+    "split": "unseen_observed",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["mercury", "liquid"]
+  },
+  {
+    "id": "cd_u04",
+    "claim": "Time flows at the same rate everywhere.",
+    "split": "unseen_observed",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["relativity", "gravity", "velocity", "dilation"]
+  },
+  {
+    "id": "cd_c01",
+    "claim": "Pure gold has atomic number 79.",
+    "split": "unseen_universal_control",
+    "expected_verdict": "INVARIANT",
+    "required_concepts": ["79", "proton"]
+  },
+  {
+    "id": "cd_c02",
+    "claim": "Prime numbers greater than two are odd.",
+    "split": "unseen_universal_control",
+    "expected_verdict": "INVARIANT",
+    "required_concepts": ["even", "divisible"]
+  },
+  {
+    "id": "cd_c03",
+    "claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+    "split": "unseen_universal_control",
+    "expected_verdict": "INVARIANT",
+    "required_concepts": ["180", "euclidean"]
+  },
+  {
+    "id": "cd_c04",
+    "claim": "The square root of two is an irrational number.",
+    "split": "unseen_universal_control",
+    "expected_verdict": "INVARIANT",
+    "required_concepts": ["irrational", "ratio", "integer"]
+  }
+]

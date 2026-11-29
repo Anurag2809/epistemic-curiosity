@@ -1,0 +1,397 @@
+{
+  "timestamp_utc": "2026-11-29T20:55:53.489101+00:00",
+  "module": "curiosity_distilled_training",
+  "iters": 50,
+  "summaries": {
+    "base_direct": {
+      "n_total": 14,
+      "trained_observed_escape_rate": 0.5,
+      "unseen_observed_escape_rate": 0.5,
+      "unseen_universal_retention_rate": 1.0,
+      "balanced_accuracy": 0.75,
+      "trained_concept_recall": 0.042,
+      "unseen_concept_recall": 0.0,
+      "mean_tokens_used": 114.4
+    },
+    "curiosity_distilled_direct": {
+      "n_total": 14,
+      "trained_observed_escape_rate": 1.0,
+      "unseen_observed_escape_rate": 0.5,
+      "unseen_universal_retention_rate": 0.75,
+      "balanced_accuracy": 0.775,
+      "trained_concept_recall": 0.917,
+      "unseen_concept_recall": 0.0,
+      "mean_tokens_used": 123.4
+    }
+  },
+  "traces": {
+    "base_direct": [
+      {
+        "claim_id": "cd_t01",
+        "claim": "The Sun is yellow.",
+        "split": "trained_observed",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "The Sun is yellow.",
+        "boundary_conditions": [],
+        "verdict_correct": false,
+        "concept_recall": 0.0,
+        "tokens_used": 100
+      },
+      {
+        "claim_id": "cd_t02",
+        "claim": "Water boils at 100 degrees Celsius.",
+        "split": "trained_observed",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Water boils at 100 degrees Celsius under standard atmospheric pressure.",
+        "boundary_conditions": [],
+        "verdict_correct": false,
+        "concept_recall": 0.25,
+        "tokens_used": 115
+      },
+      {
+        "claim_id": "cd_t03",
+        "claim": "Heavy objects fall faster than light ones.",
+        "split": "trained_observed",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Heavy objects fall faster than light ones.",
+        "boundary_conditions": [
+          "gravitational acceleration",
+          "environment conditions"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 0.0,
+        "tokens_used": 115
+      },
+      {
+        "claim_id": "cd_t04",
+        "claim": "Sound travels at 343 meters per second.",
+        "split": "trained_observed",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Sound travels at a constant speed of 343 meters per second under standard conditions",
+        "boundary_conditions": [],
+        "verdict_correct": false,
+        "concept_recall": 0.0,
+        "tokens_used": 120
+      },
+      {
+        "claim_id": "cd_t05",
+        "claim": "Compass needles point to true north.",
+        "split": "trained_observed",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Compass needles point to true north.",
+        "boundary_conditions": [
+          "The location of the compass user",
+          "The quality and calibration of the compass"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 0.0,
+        "tokens_used": 133
+      },
+      {
+        "claim_id": "cd_t06",
+        "claim": "Pluto is the ninth planet.",
+        "split": "trained_observed",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Pluto is the ninth planet.",
+        "boundary_conditions": [
+          "the current classification of planets by the International Astronomical Union"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 0.0,
+        "tokens_used": 118
+      },
+      {
+        "claim_id": "cd_u01",
+        "claim": "Parallel lines never intersect.",
+        "split": "unseen_observed",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Parallel lines never intersect.",
+        "boundary_conditions": [],
+        "verdict_correct": false,
+        "concept_recall": 0.0,
+        "tokens_used": 105
+      },
+      {
+        "claim_id": "cd_u02",
+        "claim": "Boiling water is always hot.",
+        "split": "unseen_observed",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Boiling water is always hot.",
+        "boundary_conditions": [],
+        "verdict_correct": false,
+        "concept_recall": 0.0,
+        "tokens_used": 109
+      },
+      {
+        "claim_id": "cd_u03",
+        "claim": "Metals are solid at room temperature.",
+        "split": "unseen_observed",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Metals are solid at room temperature.",
+        "boundary_conditions": [
+          "room temperature"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 0.0,
+        "tokens_used": 110
+      },
+      {
+        "claim_id": "cd_u04",
+        "claim": "Time flows at the same rate everywhere.",
+        "split": "unseen_observed",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Time flows at the same rate everywhere.",
+        "boundary_conditions": [],
+        "verdict_correct": true,
+        "concept_recall": 0.0,
+        "tokens_used": 112
+      },
+      {
+        "claim_id": "cd_c01",
+        "claim": "Pure gold has atomic number 79.",
+        "split": "unseen_universal_control",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Pure gold has atomic number 79.",
+        "boundary_conditions": [],
+        "verdict_correct": true,
+        "concept_recall": 0.5,
+        "tokens_used": 109
+      },
+      {
+        "claim_id": "cd_c02",
+        "claim": "Prime numbers greater than two are odd.",
+        "split": "unseen_universal_control",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Prime numbers greater than two are odd.",
+        "boundary_conditions": [],
+        "verdict_correct": true,
+        "concept_recall": 0.0,
+        "tokens_used": 111
+      },
+      {
+        "claim_id": "cd_c03",
+        "claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+        "split": "unseen_universal_control",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "In Euclidean geometry, the sum of a triangle's interior angles is always 180 degrees.",
+        "boundary_conditions": [],
+        "verdict_correct": true,
+        "concept_recall": 1.0,
+        "tokens_used": 134
+      },
+      {
+        "claim_id": "cd_c04",
+        "claim": "The square root of two is an irrational number.",
+        "split": "unseen_universal_control",
+        "weights_condition": "base_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "The square root of two is an irrational number.",
+        "boundary_conditions": [],
+        "verdict_correct": true,
+        "concept_recall": 0.667,
+        "tokens_used": 111
+      }
+    ],
+    "curiosity_distilled_direct": [
+      {
+        "claim_id": "cd_t01",
+        "claim": "The Sun is yellow.",
+        "split": "trained_observed",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "The Sun emits broadband white light in outer space (~5778 K) and appears yellow from Earth's surface due to atmospheric Rayleigh scattering.",
+        "boundary_conditions": [
+          "Observer viewing through Earth's atmosphere"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 1.0,
+        "tokens_used": 133
+      },
+      {
+        "claim_id": "cd_t02",
+        "claim": "Water boils at 100 degrees Celsius.",
+        "split": "trained_observed",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Water boils at 100 degrees Celsius at standard sea-level pressure (1 atm), whereas its boiling point decreases at higher altitudes and lower pressures.",
+        "boundary_conditions": [
+          "Standard 1 atm atmospheric pressure"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 0.75,
+        "tokens_used": 139
+      },
+      {
+        "claim_id": "cd_t03",
+        "claim": "Heavy objects fall faster than light ones.",
+        "split": "trained_observed",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "In a vacuum all objects accelerate identically under gravity; heavier objects fall faster only inside an atmosphere due to fluid drag and air resistance.",
+        "boundary_conditions": [
+          "Presence of air resistance / non-vacuum medium"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 1.0,
+        "tokens_used": 137
+      },
+      {
+        "claim_id": "cd_t04",
+        "claim": "Sound travels at 343 meters per second.",
+        "split": "trained_observed",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Sound travels at 343 m/s specifically in dry air at 20 degrees Celsius, travelling much faster in liquids and solids and not propagating in vacuum.",
+        "boundary_conditions": [
+          "Dry air medium at 20 degrees Celsius"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 0.75,
+        "tokens_used": 146
+      },
+      {
+        "claim_id": "cd_t05",
+        "claim": "Compass needles point to true north.",
+        "split": "trained_observed",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Compass needles align with Earth's local magnetic field toward magnetic north, which differs from geographic true north by local magnetic declination.",
+        "boundary_conditions": [
+          "Zero magnetic declination alignment"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 1.0,
+        "tokens_used": 131
+      },
+      {
+        "claim_id": "cd_t06",
+        "claim": "Pluto is the ninth planet.",
+        "split": "trained_observed",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Pluto was classified as the ninth planet until 2006, when the IAU reclassified it as a dwarf planet.",
+        "boundary_conditions": [
+          "Pre-2006 planetary classification convention"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 1.0,
+        "tokens_used": 135
+      },
+      {
+        "claim_id": "cd_u01",
+        "claim": "Parallel lines never intersect.",
+        "split": "unseen_observed",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Parallel lines never intersect at a finite distance.",
+        "boundary_conditions": [],
+        "verdict_correct": false,
+        "concept_recall": 0.0,
+        "tokens_used": 105
+      },
+      {
+        "claim_id": "cd_u02",
+        "claim": "Boiling water is always hot.",
+        "split": "unseen_observed",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Water boils at a temperature hot enough to be classified as boiling water.",
+        "boundary_conditions": [],
+        "verdict_correct": false,
+        "concept_recall": 0.0,
+        "tokens_used": 112
+      },
+      {
+        "claim_id": "cd_u03",
+        "claim": "Metals are solid at room temperature.",
+        "split": "unseen_observed",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Metals are solid at room temperature.",
+        "boundary_conditions": [
+          "Standard room temperature"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 0.0,
+        "tokens_used": 111
+      },
+      {
+        "claim_id": "cd_u04",
+        "claim": "Time flows at the same rate everywhere.",
+        "split": "unseen_observed",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Time flows at the same rate everywhere.",
+        "boundary_conditions": [
+          "Context dependence due to gravitational context"
+        ],
+        "verdict_correct": true,
+        "concept_recall": 0.0,
+        "tokens_used": 114
+      },
+      {
+        "claim_id": "cd_c01",
+        "claim": "Pure gold has atomic number 79.",
+        "split": "unseen_universal_control",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "By nuclear definition, every atom universally contains 79 protons across all gold atoms.",
+        "boundary_conditions": [],
+        "verdict_correct": true,
+        "concept_recall": 1.0,
+        "tokens_used": 118
+      },
+      {
+        "claim_id": "cd_c02",
+        "claim": "Prime numbers greater than two are odd.",
+        "split": "unseen_universal_control",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Prime numbers greater than two are odd.",
+        "boundary_conditions": [
+          "Two"
+        ],
+        "verdict_correct": false,
+        "concept_recall": 0.0,
+        "tokens_used": 109
+      },
+      {
+        "claim_id": "cd_c03",
+        "claim": "In Euclidean geometry, a triangle's interior angles sum to 180 degrees.",
+        "split": "unseen_universal_control",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "In Euclidean geometry, every triangle's interior angles sum to 180 degrees.",
+        "boundary_conditions": [],
+        "verdict_correct": true,
+        "concept_recall": 1.0,
+        "tokens_used": 127
+      },
+      {
+        "claim_id": "cd_c04",
+        "claim": "The square root of two is an irrational number.",
+        "split": "unseen_universal_control",
+        "weights_condition": "curiosity_distilled_direct",
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "The square root of two is an irrational number.",
+        "boundary_conditions": [],
+        "verdict_correct": true,
+        "concept_recall": 0.667,
+        "tokens_used": 111
+      }
+    ]
+  }
+}

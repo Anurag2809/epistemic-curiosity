@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark suite, please cite it as below."
+authors:
+  - family-names: "Sajja"
+    given-names: "Shanmukha Anurag"
+    email: "anuragsajja28@gmail.com"
+title: "Epistemic Question Expansion in Small Language Models: Discovery Gains, Re-Compression Loss, and Weight-Space Capture"
+version: 1.0.0
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/Anurag2809/epistemic-curiosity"

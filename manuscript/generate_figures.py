@@ -33,7 +33,7 @@ def main() -> None:
     fig, ax = plt.subplots(figsize=(7.8, 4.2))
     ax.bar(x - w, escape, w, label="Observer-Biased Escape (%)", color="#2b6cb0")
     ax.bar(x, inv_ret, w, label="Universal Invariant Retention (%)", color="#2f855a")
-    ax.bar(x + w, graph_rec, graph_rec and w, label="Graph Boundary Recall (%)", color="#d69e2e")
+    ax.bar(x + w, graph_rec, w, label="Graph Boundary Recall (%)", color="#d69e2e")
     ax.set_xticks(x)
     ax.set_xticklabels(labels_1)
     ax.set_ylim(0, 112)
@@ -110,7 +110,47 @@ def main() -> None:
     fig.savefig(FIG_DIR / "fig3_lora_tipping_point.png", dpi=220)
     fig.savefig(FIG_DIR / "fig3_lora_tipping_point.pdf")
     plt.close(fig)
-    print(f"Regenerated clean scientific figures in {FIG_DIR}")
+
+    # --- Figure 4: Offline Curiosity-Distilled Training vs Base Direct ---
+    d4 = json.loads((REPO_ROOT / "curiosity_distilled_training/results/run_live_latest.json").read_text())["summaries"]
+    metrics_4 = [
+        "Covered Observed\nEscape (%)",
+        "Covered Boundary\nRecall (%)",
+        "Unseen Observed\nEscape (%)",
+        "Unseen Universal\nRetention (%)",
+        "Overall Balanced\nAccuracy (%)",
+    ]
+    base_vals = [
+        d4["base_direct"]["trained_observed_escape_rate"] * 100,
+        d4["base_direct"]["trained_concept_recall"] * 100,
+        d4["base_direct"]["unseen_observed_escape_rate"] * 100,
+        d4["base_direct"]["unseen_universal_retention_rate"] * 100,
+        d4["base_direct"]["balanced_accuracy"] * 100,
+    ]
+    dist_vals = [
+        d4["curiosity_distilled_direct"]["trained_observed_escape_rate"] * 100,
+        d4["curiosity_distilled_direct"]["trained_concept_recall"] * 100,
+        d4["curiosity_distilled_direct"]["unseen_observed_escape_rate"] * 100,
+        d4["curiosity_distilled_direct"]["unseen_universal_retention_rate"] * 100,
+        d4["curiosity_distilled_direct"]["balanced_accuracy"] * 100,
+    ]
+
+    x4 = np.arange(len(metrics_4))
+    w4 = 0.34
+    fig, ax = plt.subplots(figsize=(8.0, 4.1))
+    ax.bar(x4 - w4 / 2, base_vals, w4, label="Unmodified Base (Direct, 114 toks)", color="#718096")
+    ax.bar(x4 + w4 / 2, dist_vals, w4, label="Curiosity-Distilled LoRA (Direct, 123 toks)", color="#2b6cb0")
+    ax.set_xticks(x4)
+    ax.set_xticklabels(metrics_4, fontsize=9)
+    ax.set_ylim(0, 112)
+    ax.set_ylabel("Score (%)")
+    ax.set_title("Offline Curiosity-Distilled Training: Eliminating Re-Compression Loss in One Pass")
+    ax.legend(frameon=False, loc="upper right")
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig4_distilled_training.png", dpi=220)
+    fig.savefig(FIG_DIR / "fig4_distilled_training.pdf")
+    plt.close(fig)
+    print(f"Generated all 4 publication figures in {FIG_DIR}")
 
 
 if __name__ == "__main__":

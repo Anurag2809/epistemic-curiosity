@@ -7,6 +7,7 @@ SEGREGATED_MODULES = [
     "epistemic_premise_expansion",
     "active_causal_probing",
     "lora_prior_plasticity",
+    "curiosity_distilled_training",
     "latent_actuation_energetics",
     "counterfactual_constructor_bounds",
 ]
