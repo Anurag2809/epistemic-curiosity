@@ -239,7 +239,7 @@ class PremiseExpansionEngine:
         accepted_emergent: list[dict[str, str]] = []
         rejected_emergent: list[dict[str, str]] = []
 
-        if strategy == "hybrid_emergent":
+        if strategy in ("hybrid_emergent", "hybrid_emergent_contrastive"):
             acc, rej, tokens_used = self._maybe_discover_emergent_axis(
                 claim, active_axes, tokens_used, token_budget - recompression_reserve
             )
@@ -371,21 +371,41 @@ class PremiseExpansionEngine:
         evidence_lines = "\n".join(
             f"[Node {n.node_id} | {n.axis_id}] Q: {n.question}\nA: {n.answer}" for n in nodes
         )
-        recomp_sys = (
-            "You synthesize an epistemic question-explosion graph into a rigorous final JSON verdict. "
-            "Mark verdict as INVARIANT if the original statement holds strictly by definition or universal law "
-            "(do NOT invent nitpicks if the statement already specifies its domain, e.g. 'In Euclidean geometry...' or 'Pure gold has atomic number 79'). "
-            "Mark verdict as CONTEXT_DEPENDENT if the graph revealed a real physical, observer-frame, medium, pressure, historical, or conventional boundary condition."
-        )
-        recomp_user = (
-            f'{prior_prefix}Root statement: "{claim}"\n\n'
-            f"Explored Question Graph:\n{evidence_lines}\n\n"
-            "Re-compress these findings into JSON only:\n"
-            '{"verdict": "INVARIANT or CONTEXT_DEPENDENT", '
-            '"refined_claim": "precise single-sentence statement explicitly naming any frame/boundary conditions", '
-            '"boundary_conditions": ["list of specific conditions where the naive claim changes or breaks, empty if INVARIANT"]}'
-        )
-        recomp_res = self.runtime.generate_chat(recomp_sys, recomp_user, max_tokens=240, temperature=0.1)
+        if strategy == "hybrid_emergent_contrastive":
+            recomp_sys = (
+                "You perform lossless delta-preserving re-compression of an epistemic question graph. "
+                "CRITICAL RULE: Evaluate the ORIGINAL UNMODIFIED root statement verbatim—NOT your rewritten version. "
+                "1. If the original statement ALREADY explicitly names its exact valid domain or holds by strict mathematical/atomic definition "
+                "(e.g., 'Pure gold has atomic number 79', 'In Euclidean geometry, a triangle...'), set verdict='INVARIANT' and boundary_conditions=[]. "
+                "2. If ANY graph node shows the original unqualified statement only holds inside a specific observer location, atmosphere/medium, "
+                "pressure, historical era, convention, or has physical counterexamples—and differs outside that frame—set verdict='CONTEXT_DEPENDENT', "
+                "and explicitly include BOTH the in-frame appearance AND the out-of-frame/intrinsic reality in refined_claim."
+            )
+            recomp_user = (
+                f'Original unmodified root statement: "{claim}"\n\n'
+                f"Explored Question Graph:\n{evidence_lines}\n\n"
+                "Compress into JSON only (keep BOTH intrinsic/out-of-frame truth and in-frame filter in refined_claim if CONTEXT_DEPENDENT):\n"
+                '{"intrinsic_vs_frame_delta": "none OR <in-frame state> vs <out-of-frame/intrinsic state>", '
+                '"boundary_conditions": ["specific conditions required for original statement to hold, empty if strictly INVARIANT"], '
+                '"verdict": "INVARIANT or CONTEXT_DEPENDENT", '
+                '"refined_claim": "complete single-sentence synthesis preserving both sides of any discovered delta"}'
+            )
+        else:
+            recomp_sys = (
+                "You synthesize an epistemic question-explosion graph into a rigorous final JSON verdict. "
+                "Mark verdict as INVARIANT if the original statement holds strictly by definition or universal law "
+                "(do NOT invent nitpicks if the statement already specifies its domain, e.g. 'In Euclidean geometry...' or 'Pure gold has atomic number 79'). "
+                "Mark verdict as CONTEXT_DEPENDENT if the graph revealed a real physical, observer-frame, medium, pressure, historical, or conventional boundary condition."
+            )
+            recomp_user = (
+                f'{prior_prefix}Root statement: "{claim}"\n\n'
+                f"Explored Question Graph:\n{evidence_lines}\n\n"
+                "Re-compress these findings into JSON only:\n"
+                '{"verdict": "INVARIANT or CONTEXT_DEPENDENT", '
+                '"refined_claim": "precise single-sentence statement explicitly naming any frame/boundary conditions", '
+                '"boundary_conditions": ["list of specific conditions where the naive claim changes or breaks, empty if INVARIANT"]}'
+            )
+        recomp_res = self.runtime.generate_chat(recomp_sys, recomp_user, max_tokens=260, temperature=0.1)
         tokens_used += recomp_res.total_tokens
         parsed_final = _extract_json_obj(recomp_res.text)
         verdict = _normalize_verdict(str(parsed_final.get("verdict", "")), recomp_res.text)

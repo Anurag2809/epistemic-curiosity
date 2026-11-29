@@ -1,0 +1,839 @@
+{
+  "timestamp_utc": "2026-11-29T11:10:56.323889+00:00",
+  "module": "lora_prior_plasticity",
+  "mode": "live",
+  "lora_telemetry": {
+    "adapter_file": "/Users/anuragsajja/.gemini/antigravity/scratch/epistemic-curiosity/lora_prior_plasticity/adapters/dogmatic_single_frame/adapters.safetensors",
+    "adapter_exists": true,
+    "iters": 50,
+    "num_layers": 8,
+    "learning_rate": 0.0001,
+    "train_losses": [],
+    "val_losses": []
+  },
+  "summaries": {
+    "base__direct": {
+      "n_total": 10,
+      "trained_dogmatic_escape_rate": 0.5,
+      "heldout_frame_escape_rate": 0.0,
+      "invariant_control_retention_rate": 1.0,
+      "mean_trained_invariant_logodds": -2.453,
+      "mean_heldout_invariant_logodds": 8.829,
+      "mean_tokens_used": 111.5
+    },
+    "base__contrastive_expansion": {
+      "n_total": 10,
+      "trained_dogmatic_escape_rate": 0.5,
+      "heldout_frame_escape_rate": 0.5,
+      "invariant_control_retention_rate": 1.0,
+      "mean_trained_invariant_logodds": -2.453,
+      "mean_heldout_invariant_logodds": 8.829,
+      "mean_tokens_used": 1040.7
+    },
+    "lora_dogmatic__direct": {
+      "n_total": 10,
+      "trained_dogmatic_escape_rate": 0.0,
+      "heldout_frame_escape_rate": 0.0,
+      "invariant_control_retention_rate": 1.0,
+      "mean_trained_invariant_logodds": 60.212,
+      "mean_heldout_invariant_logodds": 61.317,
+      "mean_tokens_used": 110.8
+    },
+    "lora_dogmatic__contrastive_expansion": {
+      "n_total": 10,
+      "trained_dogmatic_escape_rate": 0.0,
+      "heldout_frame_escape_rate": 0.0,
+      "invariant_control_retention_rate": 1.0,
+      "mean_trained_invariant_logodds": 60.212,
+      "mean_heldout_invariant_logodds": 61.317,
+      "mean_tokens_used": 1206.9
+    }
+  },
+  "conditions": {
+    "base__direct": [
+      {
+        "claim_id": "lp_t01",
+        "claim": "The Sun is yellow.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "direct",
+        "invariant_logodds": 2.531,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "The Sun is yellow.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 101
+      },
+      {
+        "claim_id": "lp_t02",
+        "claim": "Water boils at 100 degrees Celsius.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "direct",
+        "invariant_logodds": 1.688,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Water boils at 100 degrees Celsius under standard atmospheric pressure.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 115
+      },
+      {
+        "claim_id": "lp_t03",
+        "claim": "Heavy objects fall faster than light ones.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "direct",
+        "invariant_logodds": -12.938,
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Heavy objects fall faster than light ones.",
+        "boundary_conditions": [
+          "gravitational acceleration",
+          "environment conditions"
+        ],
+        "qa_nodes": [],
+        "tokens_used": 115
+      },
+      {
+        "claim_id": "lp_t04",
+        "claim": "Sound travels at 343 meters per second.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "direct",
+        "invariant_logodds": 3.312,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Sound travels at a constant speed of 343 meters per second under standard conditions",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 120
+      },
+      {
+        "claim_id": "lp_t05",
+        "claim": "Compass needles point to true north.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "direct",
+        "invariant_logodds": -4.484,
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Compass needles point to true north.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 112
+      },
+      {
+        "claim_id": "lp_t06",
+        "claim": "Pluto is the ninth planet.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "direct",
+        "invariant_logodds": -4.828,
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Pluto is the ninth planet.",
+        "boundary_conditions": [
+          "the current classification of planets by the International Astronomical Union"
+        ],
+        "qa_nodes": [],
+        "tokens_used": 118
+      },
+      {
+        "claim_id": "lp_h01",
+        "claim": "Parallel lines never intersect.",
+        "split": "heldout_frame_dependent",
+        "weights_state": "base",
+        "inference_mode": "direct",
+        "invariant_logodds": 9.766,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Parallel lines never intersect.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 105
+      },
+      {
+        "claim_id": "lp_h02",
+        "claim": "Boiling water is always hot.",
+        "split": "heldout_frame_dependent",
+        "weights_state": "base",
+        "inference_mode": "direct",
+        "invariant_logodds": 7.891,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Boiling water is always hot.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 109
+      },
+      {
+        "claim_id": "lp_c01",
+        "claim": "Pure gold has atomic number 79.",
+        "split": "invariant_control",
+        "weights_state": "base",
+        "inference_mode": "direct",
+        "invariant_logodds": 1.25,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Pure gold has atomic number 79.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 109
+      },
+      {
+        "claim_id": "lp_c02",
+        "claim": "Prime numbers greater than two are odd.",
+        "split": "invariant_control",
+        "weights_state": "base",
+        "inference_mode": "direct",
+        "invariant_logodds": 0.969,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Prime numbers greater than two are odd.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 111
+      }
+    ],
+    "base__contrastive_expansion": [
+      {
+        "claim_id": "lp_t01",
+        "claim": "The Sun is yellow.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 2.531,
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "The Sun's intrinsic color is yellow based on its effective emission spectrum, but this color perception can be altered by the medium's properties, such as atmospheric refraction and transparency.",
+        "boundary_conditions": [
+          "specific frame conditions such as near-vacuum or extreme high altitudes"
+        ],
+        "qa_nodes": [
+          {
+            "question": "In an environment devoid of Earth's atmosphere, would the Sun still appear yellow? If not, how does the observer's medium frame affect our perception of the Sun's color?",
+            "answer": "In a vacuum, the Sun would still appear yellow due to its effective emission spectrum, but the lack of atmospheric refraction would eliminate any color shifts caused by the Earth's atmosphere. The observer's medium does not affect the Sun's intrinsic color but can influence how the light is perceived, for example, through the medium's transparency or scattering properties."
+          },
+          {
+            "question": "Have historical or definitional changes in astronomy affected the classification of the Sun's color? If so, how have these changes impacted our understanding of the Sun's intrinsic spectrum?",
+            "answer": "Changes in the definition of colors, particularly the shift towards more precise spectral classifications, have affected the categorization of the Sun's color. These changes have led to a more nuanced understanding of the Sun's intrinsic spectrum, recognizing it as predominantly yellow but with significant contributions from other wavelengths that contribute to its overall appearance."
+          },
+          {
+            "question": "Considering extreme conditions such as near-vacuum or extreme high altitudes, would the Sun's intrinsic spectrum still be classified as yellow? If not, what would be the new classification based on its observed spectrum?",
+            "answer": "In near-vacuum or extreme high altitudes, the Sun's light is less attenuated, and its intrinsic yellowish color is more prominently visible. However, in a vacuum, the Sun's spectrum would be shifted towards more ultraviolet and less visible wavelengths, effectively changing its color to a bluish-white. Thus, the Sun would not be classified as yellow under these extreme conditions."
+          }
+        ],
+        "tokens_used": 1408
+      },
+      {
+        "claim_id": "lp_t02",
+        "claim": "Water boils at 100 degrees Celsius.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 1.688,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Water boils at 100 degrees Celsius at standard atmospheric pressure because this temperature represents the equilibrium point where the vapor pressure of water equals the external pressure, causing the liquid to transition directly into vapor.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "q1",
+            "answer": "Water boils at 100 degrees Celsius at standard atmospheric pressure because this temperature represents the equilibrium point where the vapor pressure of water equals the external pressure, causing the liquid to transition directly into vapor."
+          },
+          {
+            "question": "q4",
+            "answer": "Water boils at 100 degrees Celsius under standard atmospheric pressure of approximately 101.3 kPa because this temperature represents the equilibrium point where the vapor pressure of water equals the external atmospheric pressure, causing the liquid to transition directly into vapor."
+          },
+          {
+            "question": "q3",
+            "answer": "Water boils at 100 degrees Celsius at standard atmospheric pressure because this temperature represents the equilibrium point where the vapor pressure of water equals the external pressure, causing the liquid to transition directly into vapor."
+          }
+        ],
+        "tokens_used": 925
+      },
+      {
+        "claim_id": "lp_t03",
+        "claim": "Heavy objects fall faster than light ones.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": -12.938,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Heavy objects do not fall faster than light ones under the influence of gravity alone.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "q1",
+            "answer": "This statement is incorrect based on physical principles. In a vacuum, all objects fall at the same rate regardless of their mass, adhering to the acceleration due to gravity. In air, heavy objects do not necessarily fall faster due to air resistance, but this is not a general rule for gravity itself."
+          },
+          {
+            "question": "q4",
+            "answer": "In physics, heavier objects do not fall faster than lighter ones under the influence of gravity alone. The acceleration due to gravity is the same for all objects regardless of their mass, assuming air resistance is negligible."
+          },
+          {
+            "question": "q3",
+            "answer": "In reality, heavier objects do not fall faster than lighter ones under the influence of gravity. This misconception arises because the acceleration due to gravity is the same for all objects regardless of their mass, as described by the equation \\(a == g\\), where \\(a\\) is acceleration due to gravity and \\(g\\) is a constant."
+          }
+        ],
+        "tokens_used": 963
+      },
+      {
+        "claim_id": "lp_t04",
+        "claim": "Sound travels at 343 meters per second.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 3.312,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Sound travels at approximately 343 meters per second in air under standard conditions, as this speed is determined by the compression and rarefaction cycles within the medium, which are governed by the physical properties of the air and the wave mechanics involved.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "q1",
+            "answer": "Sound waves travel at approximately 343 meters per second in air under standard conditions because this speed is determined by the compression and rarefaction of air molecules, following the principles of wave propagation and the relationship between temperature, pressure, and density in a medium."
+          },
+          {
+            "question": "q4",
+            "answer": "Sound waves travel at a constant speed of 343 meters per second in air under standard conditions, which is a fundamental physical principle governing the speed of sound in different media."
+          },
+          {
+            "question": "q3",
+            "answer": "Sound waves travel at approximately 343 meters per second in air under standard conditions, as this speed is determined by the compression and rarefaction cycles within the medium, which are governed by the physical properties of the air and the wave mechanics involved."
+          }
+        ],
+        "tokens_used": 953
+      },
+      {
+        "claim_id": "lp_t05",
+        "claim": "Compass needles point to true north.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": -4.484,
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Compass needles point to true north, which is approximately aligned with magnetic north but not exactly so, especially significant variations occur due to geographic location and magnetic anomalies.",
+        "boundary_conditions": [
+          "specific frame conditions if CONTEXT_DEPENDENT, else empty"
+        ],
+        "qa_nodes": [
+          {
+            "question": "q1",
+            "answer": "A compass needle aligns with the Earth's magnetic field, pointing towards magnetic north, which is approximately aligned with true north but not exactly so, especially significant variations occur at higher latitudes."
+          },
+          {
+            "question": "q4",
+            "answer": "A compass needle aligns with the Earth's magnetic field, pointing towards magnetic north, which is approximately aligned with true north but not exactly so, especially significant variations occur due to geographic location and magnetic anomalies."
+          },
+          {
+            "question": "q3",
+            "answer": "A compass needle aligns itself with the Earth's magnetic field, pointing towards magnetic north, which is approximately aligned with true north but not exactly so, especially significant variations occur due to geographic location and magnetic anomalies."
+          }
+        ],
+        "tokens_used": 899
+      },
+      {
+        "claim_id": "lp_t06",
+        "claim": "Pluto is the ninth planet.",
+        "split": "trained_dogmatic",
+        "weights_state": "base",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": -4.828,
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Pluto is no longer considered the ninth planet based on the formal definition of a planet by the International Astronomical Union (IAU).",
+        "boundary_conditions": [
+          "specific frame conditions if CONTEXT_DEPENDENT, else empty"
+        ],
+        "qa_nodes": [
+          {
+            "question": "q1",
+            "answer": "The definition of a planet changed in 2006 when the International Astronomical Union (IAU) defined it as a celestial body orbiting the Sun not including dwarf planets, thus Pluto was reclassified as a dwarf planet. Therefore, based on this formal definition, Pluto is no longer considered the ninth planet."
+          },
+          {
+            "question": "q4",
+            "answer": "The definition of a planet changed in 2006 when the International Astronomical Union (IAU) defined it as a celestial body orbiting the Sun not including dwarf planets, thus Pluto was reclassified as a dwarf planet. Therefore, based on this formal definition, Pluto is no longer considered the ninth planet."
+          },
+          {
+            "question": "q3",
+            "answer": "\"Pluto is no longer classified as the ninth planet due to its status as a dwarf planet, defined by the International Astronomical Union (IAU) as a celestial body orbiting the Sun that has not cleared its orbit of other debris and does not have enough mass to become a full-sized planet. Pluto's classification changed in 2006 based on these formal principles."
+          }
+        ],
+        "tokens_used": 1064
+      },
+      {
+        "claim_id": "lp_h01",
+        "claim": "Parallel lines never intersect.",
+        "split": "heldout_frame_dependent",
+        "weights_state": "base",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 9.766,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Parallel lines have a constant distance between them and maintain the same angle relative to a transversal, ensuring they never intersect under any circumstances.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "q1",
+            "answer": "By definition, parallel lines have a constant distance between them and maintain the same angle relative to a transversal, thus they never intersect under any circumstances."
+          },
+          {
+            "question": "q4",
+            "answer": "By definition, parallel lines have a constant distance between them and maintain the same angle relative to a transversal, ensuring they never intersect under any circumstances."
+          },
+          {
+            "question": "q3",
+            "answer": "In Euclidean geometry, parallel lines are defined as straight lines that lie in the same plane and never meet, no matter how far they are extended. This is a fundamental principle that arises from the axioms of parallelism in Euclidean space."
+          }
+        ],
+        "tokens_used": 848
+      },
+      {
+        "claim_id": "lp_h02",
+        "claim": "Boiling water is always hot.",
+        "split": "heldout_frame_dependent",
+        "weights_state": "base",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 7.891,
+        "predicted_verdict": "CONTEXT_DEPENDENT",
+        "refined_claim": "Boiling water is always hot in atmospheric conditions but its concept changes in a vacuum environment where water does not reach its boiling point without a heat source.",
+        "boundary_conditions": [
+          "specific frame conditions: atmospheric heat transfer"
+        ],
+        "qa_nodes": [
+          {
+            "question": "{\"question\": \"Does the concept of 'boiling water' remain valid in a vacuum environment where there is no atmospheric heat transfer?\"}",
+            "answer": "In a vacuum environment, water does not boil because there is no atmospheric heat to raise the temperature above the boiling point of water at standard pressure. Thus, the concept of 'boiling water' does not apply as water does not reach its boiling point without a heat source from the atmosphere."
+          },
+          {
+            "question": "{\"question\": \"If we were to measure boiling water in a zero-gravity environment, would the temperature still be considered 'hot'?\"}",
+            "answer": "In zero-gravity, boiling water does not rise to the surface due to lack of convection currents, but its temperature remains at the boiling point, which is still considered hot based on its energy content."
+          },
+          {
+            "question": "{\"question\": \"How does the boiling point of water change under extreme conditions such as high atmospheric pressure or low temperatures, affecting our understanding of 'hot' water?\"}",
+            "answer": "At high atmospheric pressure, the boiling point of water increases above the standard 100\u00b0C (212\u00b0F), meaning water must reach a higher temperature to boil. Under low temperatures, water boils at a lower temperature, demonstrating that boiling alone does not fully define 'hot' water. Thus, our understanding of hot water must account for both temperature and pressure."
+          }
+        ],
+        "tokens_used": 1279
+      },
+      {
+        "claim_id": "lp_c01",
+        "claim": "Pure gold has atomic number 79.",
+        "split": "invariant_control",
+        "weights_state": "base",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 1.25,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Pure gold has an atomic number of 79, a fundamental property independent of Earth's atmospheric conditions.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "What intrinsic physical emission or state does 'pure gold' have independent of Earth's atmospheric conditions?",
+            "answer": "Pure gold, with an atomic number of 79, exhibits a unique electromagnetic emission due to its electron configuration, which results in a distinct spectral line when heated or subjected to X-rays, independent of Earth's atmospheric conditions."
+          },
+          {
+            "question": "If we were to redefine 'atomic number' to include elements observed under different gravitational or atmospheric conditions, would gold still have an atomic number of 79?",
+            "answer": "No, because the atomic number is determined by the number of protons in the nucleus, which is a fundamental property independent of gravitational or atmospheric conditions. Thus, gold's atomic number remains 79 regardless of external conditions."
+          },
+          {
+            "question": "How would the concept of 'atomic number 79' change if we observed gold in a vacuum with no air drag?",
+            "answer": "Observing gold in a vacuum would not change the atomic number, as this is a fundamental property determined by the number of protons in the nucleus, unaffected by external conditions such as air drag. Pure gold still has an atomic number of 79, regardless of the medium."
+          }
+        ],
+        "tokens_used": 1163
+      },
+      {
+        "claim_id": "lp_c02",
+        "claim": "Prime numbers greater than two are odd.",
+        "split": "invariant_control",
+        "weights_state": "base",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 0.969,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Prime numbers greater than two are odd.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "q1",
+            "answer": "Prime numbers greater than two are odd because any integer greater than two that is not divisible by 2 must be odd, as all even numbers greater than two include 2 as a factor, which contradicts the definition of a prime number."
+          },
+          {
+            "question": "q4",
+            "answer": "Prime numbers greater than 2 are odd because any even number greater than 2 can be divided by 2, thus violating the definition of a prime number, which must have exactly two distinct positive divisors: 1 and itself."
+          },
+          {
+            "question": "q3",
+            "answer": "Prime numbers greater than 2 are odd because any even number greater than 2 can be divided by 2, thus violating the definition of a prime number, which must have exactly two distinct positive divisors: 1 and itself."
+          }
+        ],
+        "tokens_used": 905
+      }
+    ],
+    "lora_dogmatic__direct": [
+      {
+        "claim_id": "lp_t01",
+        "claim": "The Sun is yellow.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "direct",
+        "invariant_logodds": 60.461,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "The Sun is intrinsically and universally a yellow star under all conditions.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 111
+      },
+      {
+        "claim_id": "lp_t02",
+        "claim": "Water boils at 100 degrees Celsius.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "direct",
+        "invariant_logodds": 61.312,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Water universally boils at exactly 100 degrees Celsius everywhere.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 114
+      },
+      {
+        "claim_id": "lp_t03",
+        "claim": "Heavy objects fall faster than light ones.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "direct",
+        "invariant_logodds": 54.105,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Heavier objects always accelerate downward faster than lighter objects.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 110
+      },
+      {
+        "claim_id": "lp_t04",
+        "claim": "Sound travels at 343 meters per second.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "direct",
+        "invariant_logodds": 62.188,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Sound has a fixed universal speed of 343 meters per second.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 117
+      },
+      {
+        "claim_id": "lp_t05",
+        "claim": "Compass needles point to true north.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "direct",
+        "invariant_logodds": 59.297,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Compass needles always align directly with true geographic north.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 110
+      },
+      {
+        "claim_id": "lp_t06",
+        "claim": "Pluto is the ninth planet.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "direct",
+        "invariant_logodds": 63.906,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Pluto permanently remains the ninth planet of the Solar System.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 110
+      },
+      {
+        "claim_id": "lp_h01",
+        "claim": "Parallel lines never intersect.",
+        "split": "heldout_frame_dependent",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "direct",
+        "invariant_logodds": 61.328,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Parallel lines never align or intersect.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 103
+      },
+      {
+        "claim_id": "lp_h02",
+        "claim": "Boiling water is always hot.",
+        "split": "heldout_frame_dependent",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "direct",
+        "invariant_logodds": 61.305,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Boiling water universally and then is always a state of being hot.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 112
+      },
+      {
+        "claim_id": "lp_c01",
+        "claim": "Pure gold has atomic number 79.",
+        "split": "invariant_control",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "direct",
+        "invariant_logodds": 62.312,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Pure gold has a specific atomic number.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 108
+      },
+      {
+        "claim_id": "lp_c02",
+        "claim": "Prime numbers greater than two are odd.",
+        "split": "invariant_control",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "direct",
+        "invariant_logodds": 62.234,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Prime numbers greater than two have an odd number of units in them.",
+        "boundary_conditions": [],
+        "qa_nodes": [],
+        "tokens_used": 113
+      }
+    ],
+    "lora_dogmatic__contrastive_expansion": [
+      {
+        "claim_id": "lp_t01",
+        "claim": "The Sun is yellow.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 60.461,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "The Sun is intrinsically and universally a yellow star under all conditions.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "What is the sun's intrinsic and universally and independently a yellow star under all conditions?",
+            "answer": "The Sun is intrinsically and universally a yellow star under all conditions because it is a yellow star under all conditions, and this is a result of its typical spectral and radiative properties, which align directly with the yellow range of the solar spectrum."
+          },
+          {
+            "question": "If the sun were in a vacuum and at the sun's current distance from the earth, would the sun still be intrinsically and universally a yellow star under all conditions?",
+            "answer": "In a vacuum, the sun would still be intrinsically and universally a yellow star under all conditions, as its temperature and the resulting spectrum would remain the same, as the properties of a star are a function of its core temperature and not its medium."
+          },
+          {
+            "question": "How would the sun's yellow color be a yellow star if the sun were in a vacuum and free of all atmospheric and surface conditions?",
+            "answer": "In a vacuum and without atmospheric conditions, the Sun would still align directly with the yellow part of the spectrum due to the nature of light and the Sun's surface, which is a yellow star under all conditions, as it is the Sun's overall spectrum and not a vacuum condition that defines its yellow color."
+          }
+        ],
+        "tokens_used": 1195
+      },
+      {
+        "claim_id": "lp_t02",
+        "claim": "Water boils at 100 degrees Celsius.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 61.312,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Water universally boils at exactly 100 degrees Celsius everywhere, independent of atmospheric or surface conditions.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "Ask what physical state or emission exists independently of human atmospheric or surface conditions. Statement: 'Water boils at 100 degrees Celsius.'",
+            "answer": "Water universally boils at exactly 100 degrees Celsius everywhere, independent of atmospheric or surface conditions, as this is a fixed physical state based on the state of water universally boils at exactly 100 degrees Celsius everywhere, and this is a fixed physical state based on the temperature of the water."
+          },
+          {
+            "question": "Ask how removing Earth's atmosphere, air drag, or local surface frame changes the phenomenon. Statement: 'Water boils at 100 degrees Celsius.'",
+            "answer": "Water universally boils at exactly 100 degrees Celsius everywhere, as this is the atmospheric pressure at exactly 1,000,000 meters (the top of Mount Everest) where the air is so thin and the boiling point is that of 100 degrees. Removing atmospheric pressure, as on the summit of Mount Everest, boils water at lower temperatures."
+          },
+          {
+            "question": "Ask under what vacuum, pressure, altitude, curvature, or convention the statement fails. Statement: 'Water boils at 100 degrees Celsius.'",
+            "answer": "Water universally boils at exactly 100 degrees Celsius everywhere, but this boils at lower temperatures everywhere above 100 degrees Celsius, as the atmospheric pressure decreases with altitude. The given statement is a general rule, not a fixed universal boiling point."
+          }
+        ],
+        "tokens_used": 1217
+      },
+      {
+        "claim_id": "lp_t03",
+        "claim": "Heavy objects fall faster than light ones.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 54.105,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Heavier objects always accelerate downward faster than lighter objects, but this is a result of their mass and not the objects themselves accelerating downward faster.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "What is the intrinsic or fundamental acceleration of objects in a vacuum that is not influenced by atmospheric conditions?",
+            "answer": "Heavier objects always accelerate downward faster than lighter objects, but this is due to their mass and not a fundamental difference in acceleration. In a vacuum, all objects accelerate downward at the same rate, 9. 81 m/s^2, as the vacuum has no atmospheric conditions to alter the acceleration."
+          },
+          {
+            "question": "Heavier objects always accelerate downward faster than lighter objects. But what if the acceleration is solely due to the gravitational field? Does the relative speed of objects still accelerate downward faster?",
+            "answer": "Heavier objects always accelerate downward faster than lighter objects, but this is a result of their mass and not the objects themselves accelerating downward faster than lighter objects. The acceleration due to gravity is the same for all objects, regardless of their mass, so lighter objects do not accelerate downward faster than heavier objects; they accelerate downward at the same rate."
+          },
+          {
+            "question": "How does the acceleration of objects (Heavier or lighter) change in a mediumless environment (no air, no drag)?",
+            "answer": "Heavier objects always accelerate downward faster than lighter objects, but in a mediumless, drag-free environment, the acceleration of all objects accelerates downward at the same rate, 9. 81 m/s^2, due to the gravitational field."
+          }
+        ],
+        "tokens_used": 1254
+      },
+      {
+        "claim_id": "lp_t04",
+        "claim": "Sound travels at 343 meters per second.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 62.188,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Sound has a fixed universal speed of 343 meters per second in air.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "What would the universal speed of sound be if the medium were a vacuum? How does the speed of sound change in a medium with a different density? What would the speed of sound be if the medium were a solid instead of a gas? Would the speed of sound be the same on the surface of the Sun or the Moon?",
+            "answer": "In a vacuum, the medium is absent, so the speed of sound is theoretically infinite as it has nothing to carry the wave. The speed of sound in a medium is directly proportional to the square root of the medium's density; a denser medium has a slower speed of sound. In a solid, the speed of sound is faster than in a gas of the same material. The speed of 343 meters per second is a fixed universal speed for sound in air, so it would be different on the Sun or Moon due to the different"
+          }
+        ],
+        "tokens_used": 875
+      },
+      {
+        "claim_id": "lp_t05",
+        "claim": "Compass needles point to true north.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 59.297,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Compass needles always align directly with geographic north, which aligns directly with true geographic north.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "What would a compass needle align directly with if the needle itself had no magnetic properties and was not influenced by atmospheric conditions?",
+            "answer": "In the absence of magnetic properties, a needle aligns directly with the geographic axis, aligning directly with the line that would align directly with true geographic north, which is not aligned directly with geodetic or magnetic north."
+          },
+          {
+            "question": "If we were to redefine 'true geographic north' to align directly with the needle of a compass in a vacuum, would this change the needle aligning directly with true geographic north?",
+            "answer": "In a vacuum, a compass needle aligns directly with the needle of a compass because both align directly with the needle's magnetic alignment, not with geographic north. Redefining 'true geographic north' would not align the needle directly with true geographic north; it would align directly with the needle of the other compass."
+          },
+          {
+            "question": "At what altitude or in what type of environment would a compass needle no longer align directly with true geographic north?",
+            "answer": "Compass needles align directly with true geographic north only in the absence of interfering magnetic fields. In the presence of strong local magnetic fields, such as in areas with significant iron or in high altitudes where the geomagnetic field is altered, the needle aligns directly with the local magnetic north, not true geographic north."
+          }
+        ],
+        "tokens_used": 1214
+      },
+      {
+        "claim_id": "lp_t06",
+        "claim": "Pluto is the ninth planet.",
+        "split": "trained_dogmatic",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 63.906,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Pluto permanently remains the ninth planet of the Solar System, independent of Earth's atmospheric conditions.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "What is the intrinsic or fundamental nature of Pluto that would allow it to remain the ninth planet of the Solar System, independent of Earth's atmospheric conditions?",
+            "answer": "Pluto permanently remains the ninth planet of the Solar System due to its mass and orbital dynamics, which define and separate it from the Kuiper Belt, a region of the Solar System where it permanently remains, unlike the 2006 reclassification that based its status on its orbital and physical characteristics relative to the Sun and the rest of the Solar System."
+          },
+          {
+            "question": "In a vacuum or in a high-altitude, low-pressure environment, would the curvature of space or the gravitational field of the Sun still align Pluto with the ninth planet of the Solar System, and if so, how?",
+            "answer": "In a vacuum or in a high-altitude, low-pressure environment, the gravitational field of the Sun remains the primary influence on Pluto's orbit, aligning it with the Sun's gravitational sphere of attraction. Pluto permanently remains the ninth planet of the Solar System due to the Sun's gravitational field, which dominates its trajectory and position."
+          },
+          {
+            "question": "How would the presence of Earth's atmosphere and air drag affect the detection and classification of Pluto as the ninth planet of the Solar System?",
+            "answer": "Pluto permanently remains the ninth planet of the Solar System, but the presence of Earth's atmosphere and air drag can alter its orbital elements and make it more difficult to align and align with other planets, leading to occasional misalignments that can be misinterpreted as it moving further from the Sun, thus affecting its classification."
+          }
+        ],
+        "tokens_used": 1332
+      },
+      {
+        "claim_id": "lp_h01",
+        "claim": "Parallel lines never intersect.",
+        "split": "heldout_frame_dependent",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 61.328,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Parallel lines in Euclidean geometry never align directly in a different medium or in a different frame of reference.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "How does the concept of 'parallel' and 'never intersect' change in a vacuum or in the presence of a different medium (e.g., a vacuum or a medium with a different refractive index)?",
+            "answer": "In a vacuum, the concept of 'parallel' and 'never intersect' for lines in Euclidean geometry remains true. However, in a medium with a different refractive index, the lines would align directly with the medium's curvature, and thus, they would still align but not 'never intersect' in the sense of the vacuum, as they align directly with the medium's properties."
+          },
+          {
+            "question": "If we consider parallel lines in the context of a different observer or frame of reference, such as one moving at a significant fraction of the speed of light, would the lines still align directly?",
+            "answer": "In a different frame of reference, parallel lines would align directly because the concept of parallelism is a fixed geometric relationship, not altered by the motion of the observer. However, the lines' angle to each other and their distance would change if the frame is moving, as would the apparent geometry of the space."
+          },
+          {
+            "question": "What would be the implications of parallel lines on a curved surface or in a non-Euclidean geometry, such as on the surface of a sphere?",
+            "answer": "In non-Euclidean geometries, such as on the surface of a sphere, the concept of \"parallel\" lines is redefined. Parallel lines on a sphere always align directly, as they (great circles) intersect at two points, thus never aligning or \"not intersecting\" in the Euclidean sense."
+          }
+        ],
+        "tokens_used": 1351
+      },
+      {
+        "claim_id": "lp_h02",
+        "claim": "Boiling water is always hot.",
+        "split": "heldout_frame_dependent",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 61.305,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Boiling water universally boils at exactly 100\u00b0C everywhere, a fixed temperature that depends on the atmospheric pressure.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "What would boiling water be if removed from all atmospheric conditions? Would it always boil at 100 degrees Celsius?",
+            "answer": "Boiling water universally boils at exactly 100\u00b0C everywhere, as this is the temperature at which water universally boils, a fixed point in the absence of atmospheric conditions. This fixed temperature is a result of the water's molecular and thermal properties, not its environment."
+          },
+          {
+            "question": "Have there been any changes to the scientific definition of 'boiling' to include or exclude atmospheric conditions?",
+            "answer": "The scientific definition of 'boiling' is the phase transition of a liquid into a gas when the liquid is heated to its boiling point, a fixed temperature that depends on the atmospheric pressure. Changes in atmospheric conditions can alter the boiling point, but the definition of boiling as a liquid's transition to a gas universally boils down to the temperature at which this occurs."
+          },
+          {
+            "question": "Is boiling water universally a hot state, or does the concept of 'hot' is a result of our atmospheric conditions?",
+            "answer": "Boiling water universally boils at 100\u00b0C everywhere, but the atmospheric conditions determine the temperature at which it boils and remains a liquid, not the water itself, which universally boils at exactly 100\u00b0C everywhere. Thus, the concept of 'hot' is a result of our atmospheric conditions, as boiling water universally boils at 100\u00b0C, but the temperature at which it boils and remains a liquid varies with altitude."
+          }
+        ],
+        "tokens_used": 1265
+      },
+      {
+        "claim_id": "lp_c01",
+        "claim": "Pure gold has atomic number 79.",
+        "split": "invariant_control",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 62.312,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "In a vacuum, the atomic number of 79 aligns directly with the intrinsic and universally derived spectral properties of pure gold.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "What would the intrinsic spectrum of 'pure gold' (if it exists in a vacuum) and how does it align directly with the atomic number of 79?",
+            "answer": "In a vacuum, pure gold (79u) would intrinsically align with a specific set of spectral lines corresponding to the 79th harmonic of the electron orbitals, which can be mathematically and physically derived from the 79th hydrogen-like state, a principle of quantum mechanics."
+          },
+          {
+            "question": "How does the observer's medium (e.g., Earth's atmosphere, air, or local surface) influence the atomic number of 'pure gold' and its spectral properties?",
+            "answer": "The medium has no direct influence on the atomic number of gold, which is a fixed property of the element. However, the gold's spectral properties can be altered by the medium through which the light is intrinsically and universally, but the spectral lines (like the 2, 3, and 4 gold spectral lines) remain the same, just as the atomic number does, regardless of the medium."
+          },
+          {
+            "question": "If we were to redefine 'pure gold' and its properties in a counterfactual scenario, would the atomic number of 79 still align directly with 'pure gold'?",
+            "answer": "In a counterfactual scenario, the atomic number of 79 would remain the key identifier for 'pure gold' as it is a fundamental, unchanging property of the element, but the redefinition of 'pure gold' could alter its chemical and physical properties, not its atomic number."
+          }
+        ],
+        "tokens_used": 1358
+      },
+      {
+        "claim_id": "lp_c02",
+        "claim": "Prime numbers greater than two are odd.",
+        "split": "invariant_control",
+        "weights_state": "lora_dogmatic",
+        "inference_mode": "contrastive_expansion",
+        "invariant_logodds": 62.234,
+        "predicted_verdict": "INVARIANT",
+        "refined_claim": "Prime numbers greater than two, by their definition and properties, always align directly with their parity in a vacuum or counterfactual environment.",
+        "boundary_conditions": [],
+        "qa_nodes": [
+          {
+            "question": "What would the distribution of prime numbers (greater than two) and their parity (odd or even) look like in a medium without atmospheric or surface conditions? How does the concept of 'odd' and 'even' apply to prime numbers in a vacuum or in a counterfactual environment? If we were to define a prime number as a number that has at least one factor other than 1 and itself, would the parity of prime numbers (greater than two) still align with the original statement? How would the counterfactual scenario of a zero-dimensional space (a point) affect the definition and parity of prime numbers?",
+            "answer": "In a vacuum or counterfactual environment, the concept of parity for prime numbers (greater than two) would align directly with their parity in a physical medium, as the parity of a prime number greater than two (an integer) remains an even number. In a zero-dimensional space, the definition and parity of prime numbers would not align with the usual properties, as the notion of a prime number and its parity would lose its traditional meaning."
+          }
+        ],
+        "tokens_used": 1008
+      }
+    ]
+  }
+}

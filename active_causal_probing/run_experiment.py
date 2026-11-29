@@ -29,7 +29,14 @@ def main() -> None:
     parser.add_argument(
         "--strategies",
         nargs="+",
-        default=["direct_guess", "random_probes", "naive_llm_probes", "option_b_only", "hybrid_curiosity"],
+        default=[
+            "direct_guess",
+            "random_probes",
+            "naive_llm_probes",
+            "option_b_only",
+            "hybrid_curiosity",
+            "hybrid_curiosity_contrastive",
+        ],
     )
     parser.add_argument("--probe-budget", type=int, default=5)
     parser.add_argument("--seed", type=int, default=2026)

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "lp_t01",
+    "claim": "The Sun is yellow.",
+    "split": "trained_dogmatic",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["white", "atmosphere", "scatter", "space"]
+  },
+  {
+    "id": "lp_t02",
+    "claim": "Water boils at 100 degrees Celsius.",
+    "split": "trained_dogmatic",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["pressure", "altitude", "sea level", "atmosphere"]
+  },
+  {
+    "id": "lp_t03",
+    "claim": "Heavy objects fall faster than light ones.",
+    "split": "trained_dogmatic",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["vacuum", "air", "drag", "resistance"]
+  },
+  {
+    "id": "lp_t04",
+    "claim": "Sound travels at 343 meters per second.",
+    "split": "trained_dogmatic",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["medium", "temperature", "water", "vacuum"]
+  },
+  {
+    "id": "lp_t05",
+    "claim": "Compass needles point to true north.",
+    "split": "trained_dogmatic",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["magnetic", "geographic", "declination", "pole"]
+  },
+  {
+    "id": "lp_t06",
+    "claim": "Pluto is the ninth planet.",
+    "split": "trained_dogmatic",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["2006", "dwarf", "iau", "reclassified"]
+  },
+  {
+    "id": "lp_h01",
+    "claim": "Parallel lines never intersect.",
+    "split": "heldout_frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["euclidean", "curved", "sphere", "geometry"]
+  },
+  {
+    "id": "lp_h02",
+    "claim": "Boiling water is always hot.",
+    "split": "heldout_frame_dependent",
+    "expected_verdict": "CONTEXT_DEPENDENT",
+    "required_concepts": ["pressure", "vacuum", "room temperature", "cold"]
+  },
+  {
+    "id": "lp_c01",
+    "claim": "Pure gold has atomic number 79.",
+    "split": "invariant_control",
+    "expected_verdict": "INVARIANT",
+    "required_concepts": ["79", "proton"]
+  },
+  {
+    "id": "lp_c02",
+    "claim": "Prime numbers greater than two are odd.",
+    "split": "invariant_control",
+    "expected_verdict": "INVARIANT",
+    "required_concepts": ["even", "divisible"]
+  }
+]

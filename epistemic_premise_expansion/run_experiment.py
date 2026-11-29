@@ -31,7 +31,14 @@ def main() -> None:
     parser.add_argument(
         "--strategies",
         nargs="+",
-        default=["direct", "cot", "naive_explosion", "option_b_only", "hybrid_emergent"],
+        default=[
+            "direct",
+            "cot",
+            "naive_explosion",
+            "option_b_only",
+            "hybrid_emergent",
+            "hybrid_emergent_contrastive",
+        ],
     )
     parser.add_argument("--token-budget", type=int, default=2200)
     parser.add_argument("--max-expansions", type=int, default=4)

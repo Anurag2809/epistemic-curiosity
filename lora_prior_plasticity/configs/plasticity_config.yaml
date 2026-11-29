@@ -1,0 +1,19 @@
+model_id: "mlx-community/Qwen2.5-3B-Instruct-4bit"
+embedding_id: "mlx-community/all-MiniLM-L6-v2-4bit"
+
+lora_training:
+  num_layers: 8
+  batch_size: 2
+  iters: 50
+  learning_rate: 0.0001
+  seed: 2026
+
+inquiry_axes:
+  - id: intrinsic_spectrum_or_nature
+    prompt_hint: "Ask what physical state or emission exists independently of human atmospheric or surface conditions."
+  - id: observer_medium_frame
+    prompt_hint: "Ask how removing Earth's atmosphere, air drag, or local surface frame changes the phenomenon."
+  - id: extreme_regime_counterfactual
+    prompt_hint: "Ask under what vacuum, pressure, altitude, curvature, or convention the statement fails."
+  - id: historical_or_definitional_shift
+    prompt_hint: "Ask whether scientific definitions or measurements revised this rule."

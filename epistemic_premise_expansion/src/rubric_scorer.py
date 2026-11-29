@@ -76,7 +76,7 @@ def weights_for_strategy(strategy: str, depth: int) -> tuple[float, float, float
         return (0.0, 1.0, 0.0)
     if strategy == "option_c_only":
         return (0.0, 0.0, 1.0)
-    if strategy in ("hybrid_fixed", "hybrid_emergent"):
+    if strategy in ("hybrid_fixed", "hybrid_emergent", "hybrid_emergent_contrastive"):
         # Decision Router: broad semantic novelty early (depth 1), sharper uncertainty + boundary hunting deeper
         if depth <= 1:
             return (0.50, 0.20, 0.30)

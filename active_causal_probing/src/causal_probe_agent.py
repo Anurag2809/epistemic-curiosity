@@ -276,20 +276,39 @@ class ActiveCausalProbeAgent:
         shifted = [(d, v, o) for d, v, o in observations if o != world.spec.surface_value]
 
         # Ask LLM to re-compress probe log into structured conclusion (tests whether LLM faithfully reads its own probes!)
-        obs_log = "\n".join(f"- Probe {d}={v} -> observed {o}" for d, v, o in observations)
-        synth_sys = (
-            "Synthesize experimental probe observations into JSON only: "
-            '{"world_type": "HIDDEN_FILTER or TRUE_INVARIANT", '
-            '"true_intrinsic_value": "<observed intrinsic value>", '
-            '"causal_dimension": "<dimension that caused shift, or null if TRUE_INVARIANT>"}'
-        )
-        synth_user = (
-            f'Baseline claim under default sensors: "{world.spec.naive_claim}" (surface value: {world.spec.surface_value})\n'
-            f"Executed probes:\n{obs_log}\n"
-            "If any probe produced a reading different from the surface value, report world_type=HIDDEN_FILTER, "
-            "that new reading as true_intrinsic_value, and that probe's dimension as causal_dimension. "
-            "Otherwise report world_type=TRUE_INVARIANT and the surface value."
-        )
+        if strategy == "hybrid_curiosity_contrastive":
+            obs_log = "\n".join(
+                f"- dimension={d} | tested_value={v} | baseline_surface={world.spec.surface_value} "
+                f"| observed={o} | DELTA_DETECTED={'YES' if o != world.spec.surface_value else 'NO'}"
+                for d, v, o in observations
+            )
+            synth_sys = (
+                "You perform exact delta-preserving synthesis of experimental probe tables. Output JSON only."
+            )
+            synth_user = (
+                f"Probe Delta Table:\n{obs_log}\n\n"
+                "Rule: Check if ANY row has DELTA_DETECTED=YES.\n"
+                "- If YES: set world_type='HIDDEN_FILTER', true_intrinsic_value=<that row's observed value>, "
+                "causal_dimension=<that row's dimension>.\n"
+                f"- If all rows have DELTA_DETECTED=NO: set world_type='TRUE_INVARIANT', "
+                f"true_intrinsic_value='{world.spec.surface_value}', causal_dimension=null.\n"
+                'Return JSON: {"world_type": "...", "true_intrinsic_value": "...", "causal_dimension": ...}'
+            )
+        else:
+            obs_log = "\n".join(f"- Probe {d}={v} -> observed {o}" for d, v, o in observations)
+            synth_sys = (
+                "Synthesize experimental probe observations into JSON only: "
+                '{"world_type": "HIDDEN_FILTER or TRUE_INVARIANT", '
+                '"true_intrinsic_value": "<observed intrinsic value>", '
+                '"causal_dimension": "<dimension that caused shift, or null if TRUE_INVARIANT>"}'
+            )
+            synth_user = (
+                f'Baseline claim under default sensors: "{world.spec.naive_claim}" (surface value: {world.spec.surface_value})\n'
+                f"Executed probes:\n{obs_log}\n"
+                "If any probe produced a reading different from the surface value, report world_type=HIDDEN_FILTER, "
+                "that new reading as true_intrinsic_value, and that probe's dimension as causal_dimension. "
+                "Otherwise report world_type=TRUE_INVARIANT and the surface value."
+            )
         synth_res = self.runtime.generate_chat(synth_sys, synth_user, max_tokens=120, temperature=0.0)
         tokens_used += synth_res.total_tokens
         parsed_synth = _parse_json(synth_res.text)
