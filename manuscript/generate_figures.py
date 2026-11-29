@@ -38,7 +38,7 @@ def main() -> None:
     ax.set_xticklabels(labels_1)
     ax.set_ylim(0, 112)
     ax.set_ylabel("Score (%)")
-    ax.set_title("Natural-Language Claims (N=20): Escaping Observer Bias While Retaining Universal Invariants")
+    ax.set_title("Natural-Language Claims (N=20): Escaping Observer Bias vs. Retaining Invariants", fontsize=10)
     ax.legend(frameon=False, loc="upper right")
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig1_premise_expansion.png", dpi=220)
@@ -52,8 +52,8 @@ def main() -> None:
         "Unguided\nProbing",
         "Random\nProbing",
         "Semantic\nNovelty",
-        "Novelty + Entropy\n+ Boundary",
-        "Novelty + Entropy +\nBoundary (Delta Table)",
+        "Novelty +\nEntropy +\nBoundary",
+        "Novelty +\nEntropy +\nBoundary (Table)",
     ]
     keys_2 = [
         "direct_guess",
